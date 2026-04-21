@@ -1,45 +1,54 @@
-import java.util.ArrayList;
+import java.util.*;
 
 public class Graph{
+    //Weighted, undirected graph that stores strings
+    //is implemented using a adjacency matrix
+
     //Chosen to use adjacency matrix -> slower to build & add nodes, but
     //for user experience, will be more efficient once loaded
     // - querying will take O(1) instead of adjacency list's O(n)
     private Integer vertexCount = 0;
-    private ArrayList<String> verticies = new ArrayList<String>();
-    private ArrayList<ArrayList<Integer>> graph = new ArrayList<>();
+    private ArrayList<String> verticies;
+    private ArrayList<ArrayList<Integer>> graph;
 
     private Integer getVertexIndex(String vertexName){
         //search verticies array for vertexName & 
         //return the location index
         for (int i = 0 ; i < vertexCount; i++)
-            if (vertexName == this.ArrayList[i])
+            if (vertexName == this.verticies.get(i))
                 return i;
+        return -1;
     }
 
     public Graph(){
+        verticies = new ArrayList<String>();
+        graph = new ArrayList<ArrayList<Integer>>();
     }
 
     public void addVertex(String vertexName){
         this.vertexCount++;
         verticies.add(vertexName);
 
-        if (vertexCount == 1){
-            // initialise graph arraylist
-            graph = new ArrayList[1][1];
-        }
+        //add extra column to each existing arraylist row (initialise with 0)
+        for (int i=0; i<vertexCount-1;i++)
+            graph.get(i).add(0);
 
-        //add extra row to both arrays of graph?
+        //then add extra row with size equal to updated vertexCount (initialise all elements to 0)
+        graph.add(new ArrayList<Integer>(Collections.nCopies(vertexCount, 0)));
     }
 
     public void addEdge(Integer weight, String vertexFrom, String vertexTo){
-        this.graph[vertexFrom][vertexTo] = weight;
-        this.graph[vertexTo][vertexFrom] = weight;
+        //this.graph.get(getVertexIndex(vertexFrom)).get(getVertexIndex(vertexTo)) = weight;
+        //this.graph.get(getVertexIndex(vertexTo)).get(getVertexIndex(vertexFrom)) = weight;
     };
 
     public void print(){
-        for (int i = 0 ; i<=vertexCount ;i++){
-            for (int j = 0 ; j<=vertexCount ;j++){
-                System.out.printf("Hello World!", array[i][j]);
+        System.out.printf("size of array is %d\n", graph.size());
+        System.out.printf("size of first row is %d\n", graph.get(0).size());
+
+        for (int i = 0 ; i<vertexCount ;i++){
+            for (int j = 0 ; j<vertexCount ;j++){
+                System.out.printf("%d, ", graph.get(i).get(j));
             }
             System.out.printf("\n");
         }
