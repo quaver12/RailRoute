@@ -44,8 +44,12 @@ public class Graph{
 
     public void print(){
         System.out.printf("size of array is %d\n", graph.size());
-        System.out.printf("size of first row is %d\n", graph.get(0).size());
 
+        System.out.println("Graph Verticies:");
+        for (int i = 0 ; i<vertexCount ;i++)
+            System.out.println(" - "+ verticies.get(i));
+
+        System.out.println("Graph edges matrix:");
         for (int i = 0 ; i<vertexCount ;i++){
             for (int j = 0 ; j<vertexCount ;j++){
                 System.out.printf("%d, ", graph.get(i).get(j));
