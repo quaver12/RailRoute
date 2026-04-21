@@ -38,9 +38,27 @@ public class Graph<T>{
         graph.add(new ArrayList<Integer>(Collections.nCopies(vertexCount, 0)));
     }
 
+    public int removeVertex(T vertexId){
+        int vertexIndex;
+        if ((vertexIndex = findVertexIndex(vertexId))==-1)
+            return -1;
+
+        for (int i = 0 ; i<vertexCount ; i++)
+            graph.get(i).remove(vertexIndex);
+        graph.remove(vertexIndex);
+        vertexCount--;
+
+        return 0;
+    }
+
     public void addEdge(Integer weight, T vertexFrom, T vertexTo){
         graph.get(findVertexIndex(vertexFrom)).set(findVertexIndex(vertexTo),weight);
         graph.get(findVertexIndex(vertexTo)).set(findVertexIndex(vertexFrom),weight);
+    }
+
+    public void removeEdge(T vertexFrom, T vertexTo){
+        graph.get(findVertexIndex(vertexFrom)).set(findVertexIndex(vertexTo),0);
+        graph.get(findVertexIndex(vertexTo)).set(findVertexIndex(vertexFrom),0);
     }
 
     public void print(){
@@ -58,6 +76,4 @@ public class Graph<T>{
             System.out.printf("\n");
         }
     }
-
-
 }
