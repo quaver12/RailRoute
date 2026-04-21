@@ -11,7 +11,8 @@ public class Graph{
     private ArrayList<String> verticies;
     private ArrayList<ArrayList<Integer>> graph;
 
-    private Integer getVertexIndex(String vertexName){
+    private Integer findVertexIndex(String vertexName){
+        //linear search
         //search verticies array for vertexName & 
         //return the location index
         for (int i = 0 ; i < vertexCount; i++)
@@ -38,9 +39,9 @@ public class Graph{
     }
 
     public void addEdge(Integer weight, String vertexFrom, String vertexTo){
-        //this.graph.get(getVertexIndex(vertexFrom)).get(getVertexIndex(vertexTo)) = weight;
-        //this.graph.get(getVertexIndex(vertexTo)).get(getVertexIndex(vertexFrom)) = weight;
-    };
+        graph.get(findVertexIndex(vertexFrom)).set(findVertexIndex(vertexTo),weight);
+        graph.get(findVertexIndex(vertexTo)).set(findVertexIndex(vertexFrom),weight);
+    }
 
     public void print(){
         System.out.printf("size of array is %d\n", graph.size());
