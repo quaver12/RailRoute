@@ -11,12 +11,12 @@ public class Graph<T>{
     private ArrayList<T> verticies;
     private ArrayList<ArrayList<Integer>> graph;
 
-    private Integer findVertexIndex(T vertexId){
+    private Integer findVertexIndex(T vertex){
         //linear search
-        //search verticies array for vertexId & 
+        //search verticies array for vertex& 
         //return the location index
         for (int i = 0 ; i < vertexCount; i++)
-            if (vertexId == this.verticies.get(i))
+            if (vertex == this.verticies.get(i))
                 return i;
         return -1;
     }
@@ -26,9 +26,9 @@ public class Graph<T>{
         graph = new ArrayList<ArrayList<Integer>>();
     }
 
-    public void addVertex(T vertexId){
+    public void addVertex(T vertex){
         this.vertexCount++;
-        verticies.add(vertexId);
+        verticies.add(vertex);
 
         //add extra column to each existing arraylist row (initialise with 0)
         for (int i=0; i<vertexCount-1;i++)
@@ -38,9 +38,9 @@ public class Graph<T>{
         graph.add(new ArrayList<Integer>(Collections.nCopies(vertexCount, 0)));
     }
 
-    public int removeVertex(T vertexId){
+    public int removeVertex(T vertex){
         int vertexIndex;
-        if ((vertexIndex = findVertexIndex(vertexId))==-1)
+        if ((vertexIndex = findVertexIndex(vertex))==-1)
             return -1;
 
         for (int i = 0 ; i<vertexCount ; i++)
@@ -59,6 +59,12 @@ public class Graph<T>{
     public void removeEdge(T vertexFrom, T vertexTo){
         graph.get(findVertexIndex(vertexFrom)).set(findVertexIndex(vertexTo),0);
         graph.get(findVertexIndex(vertexTo)).set(findVertexIndex(vertexFrom),0);
+    }
+
+    public boolean adjacent(T vertexFrom, T vertexTo){
+        if ((0!=graph.get(findVertexIndex(vertexFrom)).get(findVertexIndex(vertexTo))) || (0!=graph.get(findVertexIndex(vertexTo)).get(findVertexIndex(vertexFrom))))
+            return true;
+        return false;
     }
 
     public void print(){
