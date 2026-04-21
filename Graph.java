@@ -35,4 +35,15 @@ public class Graph{
         this.graph[vertexFrom][vertexTo] = weight;
         this.graph[vertexTo][vertexFrom] = weight;
     };
+
+    public void print(){
+        for (int i = 0 ; i<=vertexCount ;i++){
+            for (int j = 0 ; j<=vertexCount ;j++){
+                System.out.printf("Hello World!", array[i][j]);
+            }
+            System.out.printf("\n");
+        }
+    }
+
+
 }
