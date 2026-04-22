@@ -1,4 +1,8 @@
 import java.util.*;
+//import java.util.HashMap;
+//import java.util.Map;
+
+
 
 public class Graph{
 
@@ -15,9 +19,11 @@ public class Graph{
     private String name;
     private Integer vertexCount = 0;
     private ArrayList<ArrayList<Float>> graph;
+    private HashMap<Integer, Vertex> verticies;
 
     public Graph(String graphName){
         this.name = graphName;
+        this.verticies = new HashMap<Integer, Vertex>();
         graph = new ArrayList<ArrayList<Float>>();
     }
 
@@ -34,6 +40,7 @@ public class Graph{
         //then add extra row with size equal to updated vertexCount (initialise all elements to 0)
         graph.add(new ArrayList<Float>(Collections.nCopies(vertexCount, 0f)));
         v.addIndex(this, vertexCount-1);
+        verticies.put(vertexCount-1,v);
     }
 
     public void removeVertex(Vertex v){
@@ -44,7 +51,7 @@ public class Graph{
         for (int i = 0 ; i<vertexCount ; i++)
             graph.get(i).remove(vertexIndex);
         graph.remove(vertexIndex);
-
+        verticies.remove(vertexIndex);
         vertexCount--;
     }
 
@@ -68,9 +75,10 @@ public class Graph{
     public void print(){
         System.out.printf("size of array is %d\n", graph.size());
 
-        //System.out.println("Graph Verticies:");
-        //for (int i = 0 ; i<vertexCount ;i++)
-            //System.out.println(" - "+ verticies.get(i));
+        System.out.println("Graph Verticies:");
+        for (int i = 0 ;i<this.vertexCount;i++){
+            System.out.println(" - "+verticies.get(i)+" - index: "+i+" - "+verticies.get(i).getName());
+        }
 
         System.out.println("Graph edges matrix:");
         for (int i = 0 ; i<vertexCount ;i++){

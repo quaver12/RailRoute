@@ -109,8 +109,8 @@ public class StationMap{
         }
         //printStations();
 
-        //for (Graph g : ColouredLines)
-            //g.print();
+        for (Graph g : ColouredLines)
+            g.print();
     }
 
     public void printStations(){
