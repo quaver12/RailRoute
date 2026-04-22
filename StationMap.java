@@ -9,11 +9,11 @@ public class StationMap{
     private ArrayList<Vertex> Stations;
     private ArrayList<Graph> ColouredLines;
 
-    public StationMap() {
+    public StationMap(String filePath) {
         Stations = new ArrayList<Vertex>();
         ColouredLines = new ArrayList<Graph>();
 
-        mapData = new File("Metrolink_times_linecolour.csv");
+        mapData = new File(filePath);
 
         try (Scanner fileReader = new Scanner(mapData)){
 
@@ -24,7 +24,7 @@ public class StationMap{
                 String line = fileReader.nextLine();
 
                 //System.out.printf("%s\n",line.substring(0, 5));
-                System.out.printf("Read-in line is : %s\n",line);
+                //System.out.printf("Read-in line is : %s\n",line);
                 //System.out.printf("%d\n",line.indexOf(',',5));
                 //System.out.printf("%s\n",line.substring(0, 5));
 
@@ -54,26 +54,26 @@ public class StationMap{
 
                 if (val[1]==null && val[2]==null){ //if line is in the form string,empty,empty
                     //add new graph to ColouredLines and name the line word
-                    System.out.println("adding new line");
+                    //System.out.println("adding new line");
                     currentLine = new Graph(val[0]);
                     ColouredLines.add(currentLine);
-                    printColouredLines();
-                    System.out.println("current line is:"+ currentLine.getName());
+                    //printColouredLines();
+                    //System.out.println("current line is:"+ currentLine.getName());
                 } 
                 else{
-                    System.out.println("name of current line is" + currentLine.getName());
-                    System.out.println("comparing to null = "+currentLine.getName().compareTo("NULL"));
+                    //System.out.println("name of current line is" + currentLine.getName());
+                    //System.out.println("comparing to null = "+currentLine.getName().compareTo("NULL"));
                     if (currentLine.getName().compareTo("NULL")!=0){
                         //add val[0] and [1] as stations if not already present in stations arraylist
                         Vertex station1 = new Vertex(val[0]);
                         Vertex station2 = new Vertex(val[1]);
                         if (!stationsContains(station1.getName())){
                             Stations.add(station1);
-                            System.out.println(station1.getName()+" added to stations");
+                            //System.out.println(station1.getName()+" added to stations");
                         }
                         if (!stationsContains(station2.getName())){
                             Stations.add(station2);
-                            System.out.println(station2.getName()+" added to stations");
+                            //System.out.println(station2.getName()+" added to stations");
                         }
 
                         //then add the stations + edge between stations to the graph
@@ -107,10 +107,10 @@ public class StationMap{
         catch (FileNotFoundException ex){
             System.out.println("File not found");
         }
-        printStations();
+        //printStations();
 
-        for (Graph g : ColouredLines)
-            g.print();
+        //for (Graph g : ColouredLines)
+            //g.print();
     }
 
     public void printStations(){

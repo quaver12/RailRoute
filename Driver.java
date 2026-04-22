@@ -32,6 +32,8 @@ public class Driver {
         //System.out.println("Please enter where you would like to travel to");
         //String input2 = System.in.read();
 
-        StationMap ManchesterMap = new StationMap();
+        StationMap ManchesterMap = new StationMap("Metrolink_times_linecolour.csv");
+
+
     }
 }
