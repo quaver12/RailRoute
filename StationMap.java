@@ -28,25 +28,27 @@ public class StationMap{
 
                 int fromIndex = 0;
                 int toIndex = line.indexOf(',');
+
                 for (int i = 0 ; i<3 ; i++){
+                    //System.out.printf("i = %d, fromIndex %d= and toIndex =%d\n",i,fromIndex,toIndex);
+
                     if (fromIndex==toIndex){
                         System.out.printf("nulled\n");
                         val[i]=null;
-                    }
-                    else{
+                    } else {
                         //System.out.printf("substring(%d,%d)\n",fromIndex,toIndex);
                         val[i] = line.substring(fromIndex, toIndex);
                     }
-                    fromIndex=toIndex+1;
+
                     System.out.printf("val[%d] = %s\n",i,val[i]);
+
+                    //update from and to index for next time round
+                    fromIndex=toIndex+1;
                     if (i<1)
                         toIndex=line.indexOf(',',fromIndex);
-                    else{
-                        System.out.printf("got to if - \n");
+                    else
                         toIndex=line.length();
-                    }
 
-                    System.out.printf("i = %d, fromIndex %d= and toIndex =%d\n\n",i,fromIndex,toIndex);
 
                 }
 
