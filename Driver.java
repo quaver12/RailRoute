@@ -1,5 +1,8 @@
+import java.io.IOException;
+
 public class Driver {
     public static void main (String[] args) {
+        /*
         Graph g = new Graph("Pink Line");
 
         Vertex v1 = new Vertex("Manchester");
@@ -22,5 +25,13 @@ public class Driver {
         g.print();
         g.removeVertex(v3);
         g.print();
+        */
+        //System.out.println("Please enter where you would like to travel from");
+        //String input1 = System.in.read();
+
+        //System.out.println("Please enter where you would like to travel to");
+        //String input2 = System.in.read();
+
+        StationMap ManchesterMap = new StationMap();
     }
 }
