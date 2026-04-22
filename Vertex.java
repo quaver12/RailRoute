@@ -27,4 +27,7 @@ public class Vertex{
         this.graphIndicies.remove(g);
     }
 
+    public boolean ismemberof(Graph g){
+        return this.graphIndicies.containsKey(g);
+    }
 }
