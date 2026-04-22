@@ -9,9 +9,6 @@ public class StationMap{
     private ArrayList<Vertex> Stations;
     private ArrayList<Graph> ColouredLines;
 
-
-
-
     public StationMap() {
         Stations = new ArrayList<Vertex>();
         ColouredLines = new ArrayList<Graph>();
@@ -19,7 +16,11 @@ public class StationMap{
         mapData = new File("Metrolink_times_linecolour.csv");
 
         try (Scanner fileReader = new Scanner(mapData)){
+
+            Graph currentLine = new Graph("NULL");
+
             while(fileReader.hasNextLine()){
+
                 String line = fileReader.nextLine();
 
                 //System.out.printf("%s\n",line.substring(0, 5));
@@ -53,23 +54,30 @@ public class StationMap{
 
                 if (val[1]==null && val[2]==null){ //if line is in the form string,empty,empty
                     //add new graph to ColouredLines and name the line word
-                    ColouredLines.add(new Graph(val[0]));
+                    System.out.println("adding new line");
+                    currentLine = new Graph(val[0]);
+                    ColouredLines.add(currentLine);
+                    printColouredLines();
+                    System.out.println("current line is:"+ currentLine.getName());
                 } 
                 else{
-                    //add those strings as stations if not already present in stations arraylist
+                    System.out.println("name of current line is" + currentLine.getName());
+                    System.out.println("comparing to null = "+currentLine.getName().compareTo("NULL"));
+                    if (currentLine.getName().compareTo("NULL")!=0){
+                        //add val[0] and [1] as stations if not already present in stations arraylist
+                        if (!stationsContains(val[0])){
+                            Stations.add(new Vertex(val[0]));
+                            System.out.println(val[0]+" added to stations");
+                        }
+                        if (!stationsContains(val[1])){
+                            Stations.add(new Vertex(val[1]));
+                            System.out.println(val[1]+" added to stations");
+                        }
+                        //then add the edge between those stations
 
-                    //if statiosn contains a vertex with the name of val0
 
-                    if (!stationsContains(val[0])){
-                        Stations.add(new Vertex(val[0]));
-                        System.out.println(val[0]+" added to stations");
                     }
-                    if (!stationsContains(val[1])){
-                        Stations.add(new Vertex(val[1]));
-                        System.out.println(val[1]+" added to stations");
-                    }
 
-                    //add that as an edge between those stations
                 }
 
 
@@ -95,17 +103,15 @@ public class StationMap{
             System.out.println(s.getName());
     }
 
+    public void printColouredLines(){
+        for (Graph g : this.ColouredLines)
+            System.out.println(g.getName());
+    }
 
     public boolean stationsContains(String stationName){
-        //System.out.println("does stations contain "+stationName+"?");
-        for (Vertex s : Stations){
-            //System.out.println(s.getName());
-            if (0==s.getName().compareTo(stationName)){
-                //System.out.println("yes");
+        for (Vertex s : Stations)
+            if (0==s.getName().compareTo(stationName))
                 return true;
-            }
-        }
-        //System.out.println("no");
         return false;
     }
 }
