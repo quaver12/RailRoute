@@ -11,6 +11,10 @@ public class Vertex{
         this.graphIndicies = new HashMap<>();
     }
 
+    public String getName(){
+        return this.name;
+    }
+
     public Integer getIndex(Graph g){
         return this.graphIndicies.get(g);
     }

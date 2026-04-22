@@ -9,6 +9,9 @@ public class StationMap{
     private ArrayList<Vertex> Stations;
     private ArrayList<Graph> ColouredLines;
 
+
+
+
     public StationMap() {
         Stations = new ArrayList<Vertex>();
         ColouredLines = new ArrayList<Graph>();
@@ -32,25 +35,44 @@ public class StationMap{
                 for (int i = 0 ; i<3 ; i++){
                     //System.out.printf("i = %d, fromIndex %d= and toIndex =%d\n",i,fromIndex,toIndex);
 
-                    if (fromIndex==toIndex){
-                        System.out.printf("nulled\n");
+                    if (fromIndex==toIndex)
                         val[i]=null;
-                    } else {
-                        //System.out.printf("substring(%d,%d)\n",fromIndex,toIndex);
+                     else
                         val[i] = line.substring(fromIndex, toIndex);
-                    }
 
-                    System.out.printf("val[%d] = %s\n",i,val[i]);
+                    //System.out.printf("val[%d] = %s\n",i,val[i]);
 
-                    //update from and to index for next time round
+                    //update fromIndex and toIndex for next time round
                     fromIndex=toIndex+1;
                     if (i<1)
                         toIndex=line.indexOf(',',fromIndex);
                     else
                         toIndex=line.length();
-
-
                 }
+
+
+                if (val[1]==null && val[2]==null){ //if line is in the form string,empty,empty
+                    //add new graph to ColouredLines and name the line word
+                    ColouredLines.add(new Graph(val[0]));
+                } 
+                else{
+                    //add those strings as stations if not already present in stations arraylist
+
+                    //if statiosn contains a vertex with the name of val0
+
+                    if (!stationsContains(val[0])){
+                        Stations.add(new Vertex(val[0]));
+                        System.out.println(val[0]+" added to stations");
+                    }
+                    if (!stationsContains(val[1])){
+                        Stations.add(new Vertex(val[1]));
+                        System.out.println(val[1]+" added to stations");
+                    }
+
+                    //add that as an edge between those stations
+                }
+
+
 
                 //use String.indexOf(',')
                 //and use public String substring(int beginIndex, int endIndex)
@@ -65,5 +87,25 @@ public class StationMap{
         catch (FileNotFoundException ex){
             System.out.println("File not found");
         }
+        printStations();
+    }
+
+    public void printStations(){
+        for (Vertex s : Stations)
+            System.out.println(s.getName());
+    }
+
+
+    public boolean stationsContains(String stationName){
+        //System.out.println("does stations contain "+stationName+"?");
+        for (Vertex s : Stations){
+            //System.out.println(s.getName());
+            if (0==s.getName().compareTo(stationName)){
+                //System.out.println("yes");
+                return true;
+            }
+        }
+        //System.out.println("no");
+        return false;
     }
 }
