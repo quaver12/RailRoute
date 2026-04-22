@@ -6,12 +6,12 @@ import java.util.ArrayList;
 public class StationMap{
 
     private File mapData;
-    private ArrayList<Vertex> Stations;
-    private ArrayList<Graph> ColouredLines;
+    private ArrayList<Vertex> stations;
+    private ArrayList<Graph> colouredLines;
 
     public StationMap(String filePath) {
-        Stations = new ArrayList<Vertex>();
-        ColouredLines = new ArrayList<Graph>();
+        stations = new ArrayList<Vertex>();
+        colouredLines = new ArrayList<Graph>();
 
         mapData = new File(filePath);
 
@@ -56,7 +56,7 @@ public class StationMap{
                     //add new graph to ColouredLines and name the line word
                     //System.out.println("adding new line");
                     currentLine = new Graph(val[0]);
-                    ColouredLines.add(currentLine);
+                    colouredLines.add(currentLine);
                     //printColouredLines();
                     //System.out.println("current line is:"+ currentLine.getName());
                 } 
@@ -64,28 +64,44 @@ public class StationMap{
                     //System.out.println("name of current line is" + currentLine.getName());
                     //System.out.println("comparing to null = "+currentLine.getName().compareTo("NULL"));
                     if (currentLine.getName().compareTo("NULL")!=0){
-                        //add val[0] and [1] as stations if not already present in stations arraylist
+
                         Vertex station1 = new Vertex(val[0]);
                         Vertex station2 = new Vertex(val[1]);
+
+                        //add the stations + edge between stations to the graph
+                        //current line is not going to contain station 1 -> i need to check if current line contains a vertex with matching name
+                        //so I need to check if one of this attribute's stations with the matching name is a memember of currentline                       
+                        //station1.getName()
+                        //
+                        //if (!station1.isMemberOf(currentLine)){
+                        if (null!=this.getStation(station1.getName())){
+                            if (this.getStation(station1.getName()).isMemberOf(currentLine)){
+                                System.out.println(station1.getName()+" added to graph");
+                                currentLine.addVertex(station1);
+                            }
+                        }
+                        //if (!station2.isMemberOf(currentLine)){
+                        if (null!=this.getStation(station2.getName())){
+                            if (this.getStation(station2.getName()).isMemberOf(currentLine)){
+                                System.out.println(station2.getName()+" added to graph");
+                                currentLine.addVertex(station2);
+                            }
+                        }
+                        currentLine.addEdge(Float.parseFloat(val[2]),station1,station2);
+
+                        //add val[0] and [1] as stations if not already present in stations arraylist
                         if (!stationsContains(station1.getName())){
-                            Stations.add(station1);
+                        //if (!stationsContains(val[0])){
+                            stations.add(station1);
+                            //stations.add(new Vertex(val[0]);
                             //System.out.println(station1.getName()+" added to stations");
                         }
                         if (!stationsContains(station2.getName())){
-                            Stations.add(station2);
+                        //if (!stationsContains(val[1])){
+                            stations.add(station2);
+                           // stations.add(new Vertex(val[1]);
                             //System.out.println(station2.getName()+" added to stations");
                         }
-
-                        //then add the stations + edge between stations to the graph
-                        if (!station1.isMemberOf(currentLine)){
-                            //System.out.println(station1.getName()+" added to graph");
-                            currentLine.addVertex(station1);
-                        }
-                        if (!station2.isMemberOf(currentLine)){
-                            //System.out.println(station2.getName()+" added to graph");
-                            currentLine.addVertex(station2);
-                        }
-                        currentLine.addEdge(Float.parseFloat(val[2]),station1,station2);
 
                     }
 
@@ -107,24 +123,31 @@ public class StationMap{
         catch (FileNotFoundException ex){
             System.out.println("File not found");
         }
-        //printStations();
+        printStations();
 
-        for (Graph g : ColouredLines)
+        for (Graph g : colouredLines)
             g.print();
     }
 
     public void printStations(){
-        for (Vertex s : Stations)
+        for (Vertex s : stations)
             System.out.println(s.getName());
     }
 
     public void printColouredLines(){
-        for (Graph g : this.ColouredLines)
+        for (Graph g : this.colouredLines)
             System.out.println(g.getName());
     }
 
+    public Vertex getStation(String stationName){
+        for (int i = 0 ; i<stations.size(); i++)
+            if(0==stations.get(i).getName().compareTo(stationName))
+                return stations.get(i);
+        return null;
+    }
+
     public boolean stationsContains(String stationName){
-        for (Vertex s : Stations)
+        for (Vertex s : stations)
             if (0==s.getName().compareTo(stationName))
                 return true;
         return false;

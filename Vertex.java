@@ -68,4 +68,5 @@ public class Vertex{
     public boolean isMemberOf(Graph g){
         return this.graphIndicies.containsKey(g);
     }
+
 }

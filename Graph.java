@@ -64,6 +64,7 @@ public class Graph{
         graph.get(from.getIndex(this)).set(to.getIndex(this),0f);
         graph.get(to.getIndex(this)).set(from.getIndex(this),0f);
     }
+
 /*
     public boolean adjacent(T vertexFrom, T vertexTo){
         if ((0!=graph.get(findVertexIndex(vertexFrom)).get(findVertexIndex(vertexTo))) || (0!=graph.get(findVertexIndex(vertexTo)).get(findVertexIndex(vertexFrom))))
