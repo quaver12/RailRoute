@@ -14,11 +14,11 @@ public class Graph{
     // - querying will take O(1) instead of adjacency list's O(n)
     private String name;
     private Integer vertexCount = 0;
-    private ArrayList<ArrayList<Integer>> graph;
+    private ArrayList<ArrayList<Float>> graph;
 
     public Graph(String graphName){
         this.name = graphName;
-        graph = new ArrayList<ArrayList<Integer>>();
+        graph = new ArrayList<ArrayList<Float>>();
     }
 
     public String getName(){
@@ -29,10 +29,10 @@ public class Graph{
         this.vertexCount++;
         //add extra column to each existing arraylist row (initialise with 0)
         for (int i=0; i<vertexCount-1;i++)
-            graph.get(i).add(0);
+            graph.get(i).add(0f);
 
         //then add extra row with size equal to updated vertexCount (initialise all elements to 0)
-        graph.add(new ArrayList<Integer>(Collections.nCopies(vertexCount, 0)));
+        graph.add(new ArrayList<Float>(Collections.nCopies(vertexCount, 0f)));
         v.addIndex(this, vertexCount-1);
     }
 
@@ -48,14 +48,14 @@ public class Graph{
         vertexCount--;
     }
 
-    public void addEdge(Integer weight, Vertex from, Vertex to){
+    public void addEdge(Float weight, Vertex from, Vertex to){
         graph.get(from.getIndex(this)).set(to.getIndex(this),weight);
         graph.get(to.getIndex(this)).set(from.getIndex(this),weight);
     }
 
     public void removeEdge(Vertex from, Vertex to){
-        graph.get(from.getIndex(this)).set(to.getIndex(this),0);
-        graph.get(to.getIndex(this)).set(from.getIndex(this),0);
+        graph.get(from.getIndex(this)).set(to.getIndex(this),0f);
+        graph.get(to.getIndex(this)).set(from.getIndex(this),0f);
     }
 /*
     public boolean adjacent(T vertexFrom, T vertexTo){
@@ -75,7 +75,7 @@ public class Graph{
         System.out.println("Graph edges matrix:");
         for (int i = 0 ; i<vertexCount ;i++){
             for (int j = 0 ; j<vertexCount ;j++){
-                System.out.printf("%d, ", graph.get(i).get(j));
+                System.out.printf("%f, ", graph.get(i).get(j));
             }
             System.out.printf("\n");
         }
