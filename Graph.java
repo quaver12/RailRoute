@@ -12,11 +12,17 @@ public class Graph{
     //Chosen to use adjacency matrix -> slower to build & add nodes, but
     //for user experience, will be more efficient once loaded
     // - querying will take O(1) instead of adjacency list's O(n)
+    private String name;
     private Integer vertexCount = 0;
     private ArrayList<ArrayList<Integer>> graph;
 
-    public Graph(){
+    public Graph(String graphName){
+        this.name = graphName;
         graph = new ArrayList<ArrayList<Integer>>();
+    }
+
+    public String getName(){
+        return name;
     }
 
     public void addVertex(Vertex v){

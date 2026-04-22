@@ -1,6 +1,6 @@
 public class Driver {
     public static void main (String[] args) {
-        Graph g = new Graph();
+        Graph g = new Graph("Pink Line");
 
         Vertex v1 = new Vertex("Manchester");
         Vertex v2 = new Vertex("London");
