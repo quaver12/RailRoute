@@ -1,6 +1,11 @@
 import java.util.*;
 
 public class Graph{
+
+    // rewriting to use vertex class is good BUT the graph will no longer know the names of the nodes it contains hm
+
+
+
     //Weighted, undirected graph that stores strings
     //is implemented using a adjacency matrix
 
@@ -8,44 +13,32 @@ public class Graph{
     //for user experience, will be more efficient once loaded
     // - querying will take O(1) instead of adjacency list's O(n)
     private Integer vertexCount = 0;
-    //private ArrayList<T> verticies;
     private ArrayList<ArrayList<Integer>> graph;
-/*j
-    private Integer findVertexIndex(T vertex){
-        //linear search
-        //search verticies array for vertex& 
-        //return the location index
-        for (int i = 0 ; i < vertexCount; i++)
-            if (vertex == this.verticies.get(i))
-                return i;
-        return -1;
-    }
-    */
 
     public Graph(){
-        //verticies = new ArrayList<T>();
         graph = new ArrayList<ArrayList<Integer>>();
     }
 
     public void addVertex(Vertex v){
         this.vertexCount++;
-        //verticies.add(vertex);
         //add extra column to each existing arraylist row (initialise with 0)
         for (int i=0; i<vertexCount-1;i++)
             graph.get(i).add(0);
 
         //then add extra row with size equal to updated vertexCount (initialise all elements to 0)
         graph.add(new ArrayList<Integer>(Collections.nCopies(vertexCount, 0)));
-        v.addIndex(this, vertexCount);
+        v.addIndex(this, vertexCount-1);
     }
 
     public void removeVertex(Vertex v){
         int vertexIndex; 
         vertexIndex = v.getIndex(this);
+        System.out.printf("Removing Vertex: index is %d\n",vertexIndex);
 
         for (int i = 0 ; i<vertexCount ; i++)
             graph.get(i).remove(vertexIndex);
         graph.remove(vertexIndex);
+
         vertexCount--;
     }
 
