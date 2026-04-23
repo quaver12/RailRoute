@@ -129,9 +129,12 @@ public class StationMap{
 
         //activeNode = unvisited node with least dist to source
 
-        for (Graph g: activeVertex.getParentGraphs())
-            System.out.println(g.getName());
-
+        for (Graph g: activeVertex.getParentGraphs()){
+            System.out.println(g.getName()+":");
+            for (Vertex v: g.getVerticies()){
+                System.out.println(v.getName()+":");
+            }
+        }
     }
 }
 

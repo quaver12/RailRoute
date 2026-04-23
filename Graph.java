@@ -17,7 +17,7 @@ public class Graph{
     //for user experience, will be more efficient once loaded
     // - querying will take O(1) instead of adjacency list's O(n)
     private String name;
-    private Integer vertexCount = 0;
+    private int vertexCount = 0;
     private ArrayList<ArrayList<Float>> graph;
     private HashMap<Integer, Vertex> verticies;
 
@@ -55,6 +55,14 @@ public class Graph{
         vertexCount--;
     }
 
+    public int getVertexCount(){
+        return this.vertexCount;
+    }
+
+    public Collection<Vertex> getVerticies(){
+        return verticies.values();
+    }
+
     public void addEdge(Float weight, Vertex from, Vertex to){
         graph.get(from.getIndex(this)).set(to.getIndex(this),weight);
         graph.get(to.getIndex(this)).set(from.getIndex(this),weight);
@@ -69,13 +77,11 @@ public class Graph{
         return graph.get(from.getIndex(this)).get(to.getIndex(this));
     }
 
-/*
-    public boolean adjacent(T vertexFrom, T vertexTo){
-        if ((0!=graph.get(findVertexIndex(vertexFrom)).get(findVertexIndex(vertexTo))) || (0!=graph.get(findVertexIndex(vertexTo)).get(findVertexIndex(vertexFrom))))
+    public boolean adjacent(Vertex from, Vertex to){
+        if ((0f!=graph.get(to.getIndex(this)).get(from.getIndex(this))) || (0f!=graph.get(from.getIndex(this)).get(to.getIndex(this))))
             return true;
         return false;
     }
-    */
 
     public void print(){
         System.out.printf("size of array is %d\n", graph.size());
