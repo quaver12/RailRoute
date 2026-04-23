@@ -132,7 +132,9 @@ public class StationMap{
         for (Graph g: activeVertex.getParentGraphs()){
             System.out.println(g.getName()+":");
             for (Vertex v: g.getVerticies()){
-                System.out.println(v.getName()+":");
+                System.out.println("edge between "+activeVertex.getName()+" and "+v.getName()+" = "+ g.adjacent(activeVertex,v));
+                if (g.adjacent(activeVertex,v))
+                    System.out.println("distance: "+g.getEdge(activeVertex,v));
             }
         }
     }
