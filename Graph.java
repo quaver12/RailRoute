@@ -65,6 +65,10 @@ public class Graph{
         graph.get(to.getIndex(this)).set(from.getIndex(this),0f);
     }
 
+    public Float getEdge(Vertex from, Vertex to){
+        return graph.get(from.getIndex(this)).get(to.getIndex(this));
+    }
+
 /*
     public boolean adjacent(T vertexFrom, T vertexTo){
         if ((0!=graph.get(findVertexIndex(vertexFrom)).get(findVertexIndex(vertexTo))) || (0!=graph.get(findVertexIndex(vertexTo)).get(findVertexIndex(vertexFrom))))
