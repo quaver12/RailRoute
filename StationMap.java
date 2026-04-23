@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner; 
 import java.util.ArrayList;
+import java.util.*;
 
 
 public class StationMap{
@@ -120,21 +121,39 @@ public class StationMap{
     }
 
     public void shortestPath(String fromStationName, String toStationName){
-        Vertex activeVertex = this.getStationWithName(fromStationName);
-        Vertex toStation = this.getStationWithName(fromStationName);
 
-        boolean[] visited = new boolean[stations.size()];
-        int[] distanceToSource = new int[stations.size()];
-        Vertex[] previousVertex = new Vertex[stations.size()];
+        Float VERYFARAWAY = 99999999f;
+
+        Vertex fromStation = this.getStationWithName(fromStationName);
+        Vertex toStation = this.getStationWithName(fromStationName);
+        Vertex activeVertex = fromStation;
+
+        HashMap<Vertex,Boolean> visited = new HashMap<Vertex,Boolean>(stations.size());
+        for (Vertex v : stations)
+            visited.put(v,false);
+        visited.put(fromStation, true);
+
+        HashMap<Vertex,Float> distanceToSource = new HashMap<Vertex,Float>(stations.size());
+        for (Vertex v : stations)
+            distanceToSource.put(v,VERYFARAWAY);
+        distanceToSource.put(fromStation, 0f);
+
+        //Vertex[] previousVertex = new Vertex[stations.size()];
 
         //activeNode = unvisited node with least dist to source
 
-        for (Graph g: activeVertex.getParentGraphs()){
-            System.out.println(g.getName()+":");
-            for (Vertex v: g.getVerticies()){
-                System.out.println("edge between "+activeVertex.getName()+" and "+v.getName()+" = "+ g.adjacent(activeVertex,v));
-                if (g.adjacent(activeVertex,v))
+        for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
+            //System.out.println(g.getName()+":");
+            for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
+                //System.out.println("edge between "+activeVertex.getName()+" and "+v.getName()+" = "+ g.adjacent(activeVertex,v));
+                if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
                     System.out.println("distance: "+g.getEdge(activeVertex,v));
+                    //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
+                    if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
+                        //then replace it with the new one
+                        distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+                    }
+                }
             }
         }
     }
