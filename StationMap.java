@@ -5,18 +5,12 @@ import java.util.ArrayList;
 
 public class StationMap{
 
-    private File mapData;
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
 
-    public StationMap(String filePath) {
-        stations = new ArrayList<Vertex>();
-        colouredLines = new ArrayList<Graph>();
-        mapData = new File(filePath);
-
-        try (Scanner fileReader = new Scanner(mapData)){
+    private int processCsv(File f){
+        try (Scanner fileReader = new Scanner(f)){
             Graph currentLine = new Graph("NULL");
-
             while(fileReader.hasNextLine()){
                 String line = fileReader.nextLine();
                 String[] csvLinePart = new String[3];
@@ -50,7 +44,7 @@ public class StationMap{
                 //NOTE: any line that is not in for string,null,null, will be assumed to hold data
                 //consider change this in the future to prevent errors on, for example, blank lines
                 //being added to the csv
-                else{                  
+                else{
                     if (currentLine.getName().compareTo("NULL")!=0){ // currentLine begins with default name "NULL"
                         // -> this if() will not run if data is trying to be added, but not yet assigned to a colouredLine (graph)
 
@@ -83,10 +77,21 @@ public class StationMap{
                     }
                 }
             }
+            return 0;
         }
         catch (FileNotFoundException ex){
             System.out.println("File not found");
+            return -1;
         }
+    }
+
+    public StationMap(String filePath) {
+        stations = new ArrayList<Vertex>();
+        colouredLines = new ArrayList<Graph>();
+
+        File mapData = new File(filePath);
+        processCsv(mapData);
+
         printStations();
 
         for (Graph g : colouredLines)
@@ -112,4 +117,5 @@ public class StationMap{
         }
         return null;
     }
+
 }
