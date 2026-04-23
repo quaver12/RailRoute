@@ -93,10 +93,10 @@ public class StationMap{
         File mapData = new File(filePath);
         processCsv(mapData);
 
-        printStations();
+        //printStations();
 
-        for (Graph g : colouredLines)
-            g.print();
+        //for (Graph g : colouredLines)
+            //g.print();
     }
 
     public void printStations(){
@@ -120,10 +120,25 @@ public class StationMap{
     }
 
     public void shortestPath(String fromStationName, String toStationName){
-        Vertex fromStation = this.getStationWithName(fromStationName);
+        Vertex activeVertex = this.getStationWithName(fromStationName);
         Vertex toStation = this.getStationWithName(fromStationName);
 
+        boolean[] visited = new boolean[stations.size()];
+        int[] distanceToSource = new int[stations.size()];
+        Vertex[] previousVertex = new Vertex[stations.size()];
+
+        //activeNode = unvisited node with least dist to source
+
+        for (Graph g: activeVertex.getParentGraphs())
+            System.out.println(g.getName());
 
     }
-
 }
+
+
+
+
+
+
+
+

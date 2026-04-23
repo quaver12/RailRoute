@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.*;
 
 /**
 * The Vertex class represents one vertex of a graph using an adjacency matrix
@@ -68,6 +69,15 @@ public class Vertex{
     **/
     public boolean isMemberOf(Graph g){
         return this.graphIndicies.containsKey(g);
+    }
+
+    /**
+    * Identifies which graphs this vertex belongs to. Returns an output of these
+    * as a set.
+    * @return Set containing each graph this vertex has been added to
+    **/
+    public Set<Graph> getParentGraphs(){
+        return this.graphIndicies.keySet();
     }
 
 }
