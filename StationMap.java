@@ -3,6 +3,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner; 
 import java.util.ArrayList;
 
+
 public class StationMap{
 
     private ArrayList<Vertex> stations;
@@ -116,6 +117,13 @@ public class StationMap{
             }
         }
         return null;
+    }
+
+    public void shortestPath(String fromStationName, String toStationName){
+        Vertex fromStation = this.getStationWithName(fromStationName);
+        Vertex toStation = this.getStationWithName(fromStationName);
+
+
     }
 
 }
