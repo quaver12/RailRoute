@@ -33,10 +33,11 @@ public class Vertex{
     * If this vertex has been added to the Graph g, this method is used to
     * get the location index of this vertex in Graph g's adjacency matrix.
     * This method is necessary to retrieve information about what edges this vertex has.
+    * Will return null if vertex not present in graph.
     * @param g the graph you would like this vertex's index for.
-    * @return the location index of this vertex in that graph's adjacency matrix
+    * @return the location index of this vertex in that graph's adjacency matrix. null if not present
     **/
-    public Integer getIndex(Graph g){
+    public int getIndex(Graph g){
         return this.graphIndicies.get(g);
     }
 
