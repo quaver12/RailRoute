@@ -68,27 +68,30 @@ public class StationMap{
                         Vertex station1 = new Vertex(val[0]);
                         Vertex station2 = new Vertex(val[1]);
 
-                        //add the stations + edge between stations to the graph
-                        //current line is not going to contain station 1 -> i need to check if current line contains a vertex with matching name
-                        //so I need to check if one of this attribute's stations with the matching name is a memember of currentline                       
-                        //station1.getName()
-                        //
-                        //if (!station1.isMemberOf(currentLine)){
-                        if (null!=this.getStation(station1.getName())){
-                            if (this.getStation(station1.getName()).isMemberOf(currentLine)){
-                                System.out.println(station1.getName()+" added to graph");
-                                currentLine.addVertex(station1);
-                            }
-                        }
-                        //if (!station2.isMemberOf(currentLine)){
-                        if (null!=this.getStation(station2.getName())){
-                            if (this.getStation(station2.getName()).isMemberOf(currentLine)){
-                                System.out.println(station2.getName()+" added to graph");
-                                currentLine.addVertex(station2);
-                            }
-                        }
+                        //if a vertex with matching name is not already present, add station1 and station2 to this object's arraylist of stations
+                        //but if one is, change station1/2 to equal that vertex
+                        if (getStationWithName(station1.getName())==null)
+                            stations.add(station1);
+                        else
+                            station1 = getStationWithName(station1.getName());
+
+                        if (getStationWithName(station2.getName())==null)
+                            stations.add(station2);
+                        else
+                            station2 = getStationWithName(station2.getName());
+
+                        //then, for the currentLine, check if station1 and station2 are present in it
+                        //if one is not, then add it
+                        if (!station1.isMemberOf(currentLine))
+                            currentLine.addVertex(station1);
+
+                        if (!station2.isMemberOf(currentLine))
+                            currentLine.addVertex(station2);
+
+                        //then add an edge to the currentLine between the stations
                         currentLine.addEdge(Float.parseFloat(val[2]),station1,station2);
 
+                        /*
                         //add val[0] and [1] as stations if not already present in stations arraylist
                         if (!stationsContains(station1.getName())){
                         //if (!stationsContains(val[0])){
@@ -102,6 +105,63 @@ public class StationMap{
                            // stations.add(new Vertex(val[1]);
                             //System.out.println(station2.getName()+" added to stations");
                         }
+
+                        //add the stations + edge between stations to the graph
+                        //current line is not going to contain station 1 -> i need to check if current line contains a vertex with matching name
+                        //so I need to check if one of this attribute's stations with the matching name is a memember of currentline                       
+                        //station1.getName()
+                        //
+                        //if (!station1.isMemberOf(currentLine)){
+                        //
+                        System.out.println("station1 = "+station1.getName());
+
+                        if (null!=this.getStationWithName(station1.getName())){
+                            if (!this.getStationWithName(station1.getName()).isMemberOf(currentLine)){
+                                System.out.println("Adding station1 to ArrayList stations");
+                                System.out.println("pre adding: station1.getName() = " + station1.getName());
+                                System.out.println("pre adding: isMemberOf() = " + this.getStationWithName(station1.getName()).isMemberOf(currentLine));
+                                System.out.println("pre adding: station1 = " + station1);
+                                System.out.println("pre adding: getStationWithName() = " + this.getStationWithName(station1.getName()));
+                                System.out.println("pre adding: getStationWithName(john) = " + this.getStationWithName("John"));
+                                System.out.println("pre adding: station1.isMemberOf() = " + station1.isMemberOf(currentLine));
+                                System.out.println("pre adding: this.getStationWithName(station1.getName()).isMemberOf() = " + this.getStationWithName(station1.getName()).isMemberOf(currentLine));
+
+                                //System.out.println("gothere");
+                                currentLine.addVertex(station1);
+                                System.out.println(station1.getName()+" added to graph" + currentLine.getName());
+                                System.out.println("post adding: this.getStationWithName(station1.getName()).isMemberOf("+currentLine.getName()+") = " + this.getStationWithName(station1.getName()).isMemberOf(currentLine));
+                                System.out.println("post adding: station1.isMemberOf("+currentLine.getName()+") = " + station1.isMemberOf(currentLine));
+                            }
+                            System.out.println("");
+                        }
+
+
+                        System.out.println("station2 = "+station2.getName());
+
+                        //if (!station2.isMemberOf(currentLine)){
+                        if (null!=this.getStationWithName(station2.getName())){
+                            if (!this.getStationWithName(station2.getName()).isMemberOf(currentLine)){
+                                System.out.println("Adding station2 to ArrayList stations");
+                                System.out.println("pre adding: station2.getName() = " + station2.getName());
+                                System.out.println("pre adding: isMemberOf() = " + this.getStationWithName(station2.getName()).isMemberOf(currentLine));
+                                System.out.println("pre adding: station2 = " + station2);
+                                System.out.println("pre adding: getStationWithName() = " + this.getStationWithName(station2.getName()));
+                                System.out.println("pre adding: getStationWithName(john) = " + this.getStationWithName("John"));
+                                System.out.println("pre adding: station2.isMemberOf() = " + station2.isMemberOf(currentLine));
+                                System.out.println("pre adding: this.getStationWithName(station2.getName()).isMemberOf() = " + this.getStationWithName(station2.getName()).isMemberOf(currentLine));
+
+                                System.out.println(station2.getName()+" added to graph" + currentLine.getName());
+                                currentLine.addVertex(station2);
+                                //System.out.println("this.getStationWithName(station2.getName()).isMemberOf("+currentLine.getName()+") = " + this.getStationWithName(station2.getName()).isMemberOf(currentLine));
+                                System.out.println("post adding: this.getStationWithName(station2.getName()).isMemberOf("+currentLine.getName()+") = " + this.getStationWithName(station2.getName()).isMemberOf(currentLine));
+                                System.out.println("post adding station2.isMemberOf("+currentLine.getName()+") = " + station2.isMemberOf(currentLine));
+                            }
+                            System.out.println("");
+                        }
+                        //station1 and 2 have to be added to currentLine
+                        //currentLine.addEdge(Float.parseFloat(val[2]),station1,station2);
+
+                        */
 
                     }
 
@@ -139,10 +199,13 @@ public class StationMap{
             System.out.println(g.getName());
     }
 
-    public Vertex getStation(String stationName){
-        for (int i = 0 ; i<stations.size(); i++)
-            if(0==stations.get(i).getName().compareTo(stationName))
+    public Vertex getStationWithName(String stationName){
+        for (int i = 0 ; i<stations.size(); i++){
+            if(0==stations.get(i).getName().compareTo(stationName)){
+                //System.out.println("getStation("+stationName+") returns station with name:"+stations.get(i).getName());
                 return stations.get(i);
+            }
+        }
         return null;
     }
 
