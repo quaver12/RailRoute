@@ -1,21 +1,13 @@
 import java.util.*;
-//import java.util.HashMap;
-//import java.util.Map;
-
-
 
 public class Graph{
-
-    // rewriting to use vertex class is good BUT the graph will no longer know the names of the nodes it contains hm
-
-
-
     //Weighted, undirected graph that stores strings
     //is implemented using a adjacency matrix
 
     //Chosen to use adjacency matrix -> slower to build & add nodes, but
     //for user experience, will be more efficient once loaded
     // - querying will take O(1) instead of adjacency list's O(n)
+
     private String name;
     private int vertexCount = 0;
     private ArrayList<ArrayList<Float>> graph;

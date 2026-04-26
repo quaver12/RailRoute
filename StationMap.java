@@ -1,7 +1,5 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.Scanner; 
-import java.util.ArrayList;
 import java.util.*;
 
 
@@ -95,7 +93,6 @@ public class StationMap{
         processCsv(mapData);
 
         //printStations();
-
         //for (Graph g : colouredLines)
             //g.print();
     }
@@ -111,14 +108,12 @@ public class StationMap{
     }
 
     public Vertex getStationWithName(String stationName){
-        for (int i = 0 ; i<stations.size(); i++){
-            if(0==stations.get(i).getName().compareTo(stationName)){
-                //System.out.println("getStation("+stationName+") returns station with name:"+stations.get(i).getName());
-                return stations.get(i);
-            }
-        }
+        for (Vertex v: stations)
+            if (0==v.getName().compareTo(stationName))
+                return v;
         return null;
     }
+
 
     public void shortestPath(String fromStationName, String toStationName){
 
@@ -128,7 +123,7 @@ public class StationMap{
         Vertex fromStation = this.getStationWithName(fromStationName);
         Vertex toStation = this.getStationWithName(toStationName);
         Vertex activeVertex = fromStation;
-        Graph activeLine = new Graph("Placeholder - to be destroyed");
+        Graph activeLine = new Graph("Placeholder");
 
         HashMap<Vertex,Boolean> visited = new HashMap<Vertex,Boolean>(stations.size());
         for (Vertex v : stations)
@@ -142,10 +137,7 @@ public class StationMap{
 
         HashMap<Vertex,Vertex> previousVertex = new HashMap<Vertex,Vertex>(stations.size());
 
-        //activeNode = unvisited node with least dist to source
-
         while (activeVertex != toStation){
-        //for (int i = 0;i<2;i++){
             // update distance to unvisited neighbours
             for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
                 for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
@@ -175,9 +167,7 @@ public class StationMap{
                     if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
                         smallestYet = distanceToSource.get(v);
                         activeVertex = v;
-                        //System.out.println("from "+activeLine.getName());
                         activeLine = g;
-                        //System.out.println("to "+activeLine.getName());
                     }
                 }
             }
