@@ -127,6 +127,7 @@ public class StationMap{
         Vertex fromStation = this.getStationWithName(fromStationName);
         Vertex toStation = this.getStationWithName(toStationName);
         Vertex activeVertex = fromStation;
+        Graph activeLine = new Graph("Placeholder - to be destroyed");
 
         HashMap<Vertex,Boolean> visited = new HashMap<Vertex,Boolean>(stations.size());
         for (Vertex v : stations)
@@ -149,30 +150,39 @@ public class StationMap{
             // update distance to unvisited neighbours
             for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
                 for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
-                    //System.out.println("graph = "+g.getName());
                     if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
                         //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
                         if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
                             //then replace it with the new one
-                            //System.out.println("distanceToSource for "+v.getName()+" was "+distanceToSource.get(v));
-                            previousVertex.put(v,activeVertex);
-                            distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
-                            //System.out.println("replaced with "+distanceToSource.get(v));
+                            if (g!=activeLine){
+                                Vertex changeLinePlaceholder = new Vertex(" ** Change to "+ g.getName() +" line. **");
+                                previousVertex.put(v,changeLinePlaceholder);
+                                previousVertex.put(changeLinePlaceholder,activeVertex);
+                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+                                //System.out.println("line change!");
+                            } else {
+                                previousVertex.put(v,activeVertex);
+                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+                            }
                         }
                     }
                 }
+
             }
             //then visit the node with the smallest distance to source among unvisited nodes (and is adjacent?)
             Float smallestYet = VERYFARAWAY;
-            for (Vertex v : stations){
-                if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
-                    smallestYet = distanceToSource.get(v);
-                    activeVertex = v;
+            for (Graph g: colouredLines){
+                for (Vertex v : g.getVerticies()){
+                    if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
+                        smallestYet = distanceToSource.get(v);
+                        activeVertex = v;
+                        //System.out.println("from "+activeLine.getName());
+                        activeLine = g;
+                        //System.out.println("to "+activeLine.getName());
+                    }
                 }
             }
             visited.put(activeVertex,true);
-
-            //System.out.println("activeVertex.getName() = "+activeVertex.getName());
         }
 
         System.out.println("journey takes "+distanceToSource.get(activeVertex)+" minutes");
