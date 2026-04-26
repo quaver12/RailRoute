@@ -1,4 +1,4 @@
-//import java.io.IOException;
+import java.util.Scanner;
 
 //fragen
 //
@@ -7,9 +7,18 @@
 public class Driver {
     public static void main (String[] args) {
 
-        StationMap ManchesterMap = new StationMap("Metrolink_times_linecolour.csv");
+        //StationMap ManchesterMap = new StationMap("Metrolink_times_linecolour.csv");
 
-        ManchesterMap.shortestPath("Sale","Newbold");
+        Scanner userIn = new Scanner(System.in);
+
+        System.out.println("Please enter your starting station.");
+        String fromIn= userIn.nextLine();
+        System.out.println("Please enter your final destination.");
+        String toIn= userIn.nextLine();
+
+        System.out.println("from: "+fromIn +" to: "+toIn);
+
+        //ManchesterMap.shortestPath("Freehold","Rochdale Station");
 
         //take fromStation and toStation as user input
         //validate user input
