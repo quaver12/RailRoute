@@ -186,20 +186,17 @@ public class StationMap{
             visited.put(activeVertex,true);
         }
 
-        System.out.println("journey takes "+distanceToSource.get(activeVertex)+" minutes");
-        //print journey
-        Vertex tempV = toStation;
-        System.out.println(" - "+ tempV.getName());
-        while ((tempV = previousVertex.get(tempV))!=fromStation)
-            System.out.println(" - "+ tempV.getName());
-        System.out.println(" - "+ tempV.getName());
+        System.out.println("Journey takes "+distanceToSource.get(activeVertex)+" minutes.");
+
+        printRoute(previousVertex, fromStation, toStation);
+    }
+
+    //could remove from station input by getting info straight from previousVertex
+    private void printRoute(HashMap<Vertex,Vertex> previousVertex, Vertex fromStation, Vertex toStation){
+        if (toStation!=fromStation)
+            printRoute(previousVertex, fromStation, previousVertex.get(toStation));
+        System.out.println(" - "+ toStation.getName());
     }
 }
-
-
-
-
-
-
 
 
