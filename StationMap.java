@@ -142,8 +142,6 @@ public class StationMap{
 
         HashMap<Vertex,Vertex> previousVertex = new HashMap<Vertex,Vertex>(stations.size());
 
-        System.out.println("activeVertex.getName() = "+activeVertex.getName());
-        //Vertex[] previousVertex = new Vertex[stations.size()];
         //activeNode = unvisited node with least dist to source
 
         while (activeVertex != toStation){
@@ -156,7 +154,7 @@ public class StationMap{
                         if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
                             //then replace it with the new one
                             if (g!=activeLine){
-                                Vertex changeLinePlaceholder = new Vertex(" ** Change to "+ g.getName() +" line. **");
+                                Vertex changeLinePlaceholder = new Vertex(" ** Take the "+ g.getName() +" line **");
                                 previousVertex.put(v,changeLinePlaceholder);
                                 previousVertex.put(changeLinePlaceholder,activeVertex);
                                 distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME);
@@ -186,9 +184,10 @@ public class StationMap{
             visited.put(activeVertex,true);
         }
 
-        System.out.println("Journey takes "+distanceToSource.get(activeVertex)+" minutes.");
-
+        System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
         printRoute(previousVertex, fromStation, toStation);
+        System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
+
     }
 
     //could remove from station input by getting info straight from previousVertex
