@@ -22,8 +22,7 @@ public class Driver {
             System.out.println("Station not found, please try again.");
         }
 
-        System.out.println("from: "+fromIn +" to: "+toIn);
-        //ManchesterMap.shortestPath("Freehold","Rochdale Station");
+        ManchesterMap.shortestPath(fromIn,toIn);
 
         //take fromStation and toStation as user input
         //validate user input
