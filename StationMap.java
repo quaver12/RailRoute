@@ -125,7 +125,7 @@ public class StationMap{
         Float VERYFARAWAY = 99999999f;
 
         Vertex fromStation = this.getStationWithName(fromStationName);
-        Vertex toStation = this.getStationWithName(fromStationName);
+        Vertex toStation = this.getStationWithName(toStationName);
         Vertex activeVertex = fromStation;
 
         HashMap<Vertex,Boolean> visited = new HashMap<Vertex,Boolean>(stations.size());
@@ -138,24 +138,50 @@ public class StationMap{
             distanceToSource.put(v,VERYFARAWAY);
         distanceToSource.put(fromStation, 0f);
 
-        //Vertex[] previousVertex = new Vertex[stations.size()];
+        HashMap<Vertex,Vertex> previousVertex = new HashMap<Vertex,Vertex>(stations.size());
 
+        System.out.println("activeVertex.getName() = "+activeVertex.getName());
+        //Vertex[] previousVertex = new Vertex[stations.size()];
         //activeNode = unvisited node with least dist to source
 
-        for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
-            //System.out.println(g.getName()+":");
-            for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
-                //System.out.println("edge between "+activeVertex.getName()+" and "+v.getName()+" = "+ g.adjacent(activeVertex,v));
-                if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
-                    System.out.println("distance: "+g.getEdge(activeVertex,v));
-                    //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
-                    if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
-                        //then replace it with the new one
-                        distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+        while (activeVertex != toStation){
+        //for (int i = 0;i<2;i++){
+            // update distance to unvisited neighbours
+            for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
+                for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
+                    //System.out.println("graph = "+g.getName());
+                    if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
+                        //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
+                        if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
+                            //then replace it with the new one
+                            //System.out.println("distanceToSource for "+v.getName()+" was "+distanceToSource.get(v));
+                            previousVertex.put(v,activeVertex);
+                            distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+                            //System.out.println("replaced with "+distanceToSource.get(v));
+                        }
                     }
                 }
             }
+            //then visit the node with the smallest distance to source among unvisited nodes (and is adjacent?)
+            Float smallestYet = VERYFARAWAY;
+            for (Vertex v : stations){
+                if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
+                    smallestYet = distanceToSource.get(v);
+                    activeVertex = v;
+                }
+            }
+            visited.put(activeVertex,true);
+
+            //System.out.println("activeVertex.getName() = "+activeVertex.getName());
         }
+
+        System.out.println("journey takes "+distanceToSource.get(activeVertex)+" minutes");
+        //print journey
+        Vertex tempV = toStation;
+        System.out.println(" - "+ tempV.getName());
+        while ((tempV = previousVertex.get(tempV))!=fromStation)
+            System.out.println(" - "+ tempV.getName());
+        System.out.println(" - "+ tempV.getName());
     }
 }
 
