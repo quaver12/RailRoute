@@ -123,6 +123,7 @@ public class StationMap{
     public void shortestPath(String fromStationName, String toStationName){
 
         Float VERYFARAWAY = 99999999f;
+        Float CHANGEOVERTIME= 2f;
 
         Vertex fromStation = this.getStationWithName(fromStationName);
         Vertex toStation = this.getStationWithName(toStationName);
@@ -158,7 +159,7 @@ public class StationMap{
                                 Vertex changeLinePlaceholder = new Vertex(" ** Change to "+ g.getName() +" line. **");
                                 previousVertex.put(v,changeLinePlaceholder);
                                 previousVertex.put(changeLinePlaceholder,activeVertex);
-                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME);
                                 //System.out.println("line change!");
                             } else {
                                 previousVertex.put(v,activeVertex);
