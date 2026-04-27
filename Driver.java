@@ -1,7 +1,14 @@
 import java.util.Scanner;
+
 // Questions
-//
 // - this.exampleMethod() or exampleMethod() ?
+// - is my method (primary of storing a bunch of arrays/hashmaps of verticies & graphs) inefficient?
+
+// TODOS
+// - output amount of line changes
+// - Swing ui
+// - evaulate big O of different methods?
+
 
 public class Driver {
     public static void main (String[] args) {
