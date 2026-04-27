@@ -2,7 +2,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
 
-
 /**
 * The StationMap class represents a map of train/tram stations. This map can contain multiple different tram/railway lines,
 * and stations are able to be added to multiple lines at once. This class also has methods to compute different paths between
@@ -24,8 +23,18 @@ public class StationMap{
         colouredLines = new ArrayList<Graph>();
 
         File mapData = new File(filePath);
-        processCsv(mapData); // check if fails!!
 
+        switch(processCsv(mapData)) {
+          case 0:
+            System.out.println("File read in successfully!");
+            breaka
+          case 1:
+            System.out.println("File read in, but some data may have been lost.");
+            break;
+          case -1:
+            System.out.println("Unable to process that file.");
+            break;
+        }
         //printStations();
         //for (Graph g : colouredLines)
             //g.print();
@@ -79,10 +88,12 @@ public class StationMap{
     * - colouredLine fomat in csv: "colour,,").
     *
     * @param f the .csv file containing map data
-    * @return 0 on success, -1 on fail
+    * @return 0 on success reading entire file, 1 if one or more lines of the csv have failed to be read in correctly, or -1 on fail
     */
     private int processCsv(File f){
+        int returnCode = 0;
         try (Scanner fileReader = new Scanner(f)){
+
 
             Graph currentLine = new Graph("NULL");
             while(fileReader.hasNextLine()){
@@ -145,11 +156,17 @@ public class StationMap{
                             currentLine.addVertex(station2);
 
                         //Then add an edge to the currentLine between the stations.
-                        currentLine.addEdge(Float.parseFloat(csvLinePart[2]),station1,station2);
+                        try{
+                            currentLine.addEdge(Float.parseFloat(csvLinePart[2]),station1,station2);
+                        } catch(NullPointerException ep){
+                            returnCode = 1;
+                        } catch(NumberFormatException en){
+                            returnCode = 1;
+                        }
                     }
                 }
             }
-            return 0;
+            return returnCode;
         }
         catch (FileNotFoundException ex){
             System.out.println("File not found");

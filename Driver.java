@@ -9,6 +9,8 @@ import java.util.Scanner;
 // - output amount of line changes
 // - Swing ui
 // - evaulate big O of different methods?
+// - adding better returning/tracking of errors
+// - try throw exceptions?
 
 
 public class Driver {
