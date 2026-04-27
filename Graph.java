@@ -2,11 +2,11 @@ import java.util.*;
 
 /**
 * The Graph class represents a weighted, undirected graph that
-* stores verticies of type Vertex: implemented using a adjacency matrix.
-**/ 
+* stores verticies of type Vertex. It is implemented using an adjacency matrix.
+*/ 
 public class Graph{
 
-    //Chosen to use adjacency matrix -> slower to build & add nodes, but
+    //Chosen to use adjacency matrix -> slower to build and add nodes, but
     //for user experience, will be more efficient once loaded
     // - querying will take O(1) instead of adjacency list's O(n)
 
@@ -16,9 +16,10 @@ public class Graph{
     private HashMap<Integer, Vertex> verticies;
 
     /**
-    * Class constructor
+    * Class constructor - initialises an empty graph (0 verticies and 0 edges).
+    *
     * @param graphName the name of the graph
-    **/
+    */
     public Graph(String graphName){
         this.name = graphName;
         this.verticies = new HashMap<Integer, Vertex>();
@@ -27,16 +28,18 @@ public class Graph{
 
     /**
     * Gets the name of the graph.
+    *
     * @return the name of this graph
-    **/
+    */
     public String getName(){
         return name;
     }
 
     /**
-    * Adds a vertex to the graph
+    * Adds a vertex to the graph.
+    *
     * @param v the vertex to be added to the graph
-    **/
+    */
     public void addVertex(Vertex v){
         this.vertexCount++;
         //add extra column to each existing arraylist row (initialise with 0)
@@ -50,9 +53,10 @@ public class Graph{
     }
 
     /**
-    * Removes a vertex (& all associated edges) from the graph.
+    * Removes a vertex (and all associated edges) from the graph.
+    *
     * @param v the vertex you would like to remove from the graph
-    **/
+    */
     public void removeVertex(Vertex v){
         int vertexIndex; 
         vertexIndex = v.getIndex(this);
@@ -67,37 +71,41 @@ public class Graph{
 
     /**
     * Identifies how many verticies this graph has.
-    * @return vertex count (as int)
-    **/
+    *
+    * @return the amount of verticies added to the graph
+    */
     public int getVertexCount(){
         return this.vertexCount;
     }
 
     /**
     * Returns an iterable Collection of all the verticies added to this graph.
+    *
     * @return a Collection of all verticies that belong to this graph
-    **/
+    */
     public Collection<Vertex> getVerticies(){
         return verticies.values();
     }
 
     /**
-    * Adds a weighted edge to the graph between two verticies. This graph is
-    * undirected, so from and to verticies can be reverse with same result.
-    * @param weight edge weight you would like the edge to have
-    * @param from the first vertex you would like the edge to be connected
-    * @param to the second vertex you would like the edge to be connected
-    **/
+    * Adds a weighted edge to the graph between two verticies - this graph is
+    * undirected, so from and to verticies can be reverses with same result.
+    *
+    * @param weight the edge weight you would like the edge to have
+    * @param from the first vertex you would like the edge to be connected to
+    * @param to the second vertex you would like the edge to be connected to
+    */
     public void addEdge(Float weight, Vertex from, Vertex to){
         graph.get(from.getIndex(this)).set(to.getIndex(this),weight);
         graph.get(to.getIndex(this)).set(from.getIndex(this),weight);
     }
 
     /**
-    * Remove edge between to verticies. Due to the implementation, this is the same as addEdge(0, from, to).
-    * @param from the first vertex you would like the edge to be removed from
-    * @param to the second vertex you would like the edge to be removed from
-    **/
+    * Remove edge between two verticies. Due to the implementation, this is the same as addEdge(0f, from, to).
+    *
+    * @param from the first vertex the edge you would like to remove is connected to
+    * @param to the second vertex the edge you would like to remove is connected to
+    */
     public void removeEdge(Vertex from, Vertex to){
         graph.get(from.getIndex(this)).set(to.getIndex(this),0f);
         graph.get(to.getIndex(this)).set(from.getIndex(this),0f);
@@ -105,20 +113,23 @@ public class Graph{
 
     /**
     * Identifies the weight of an edge connecting two verticies: 0 if no edge is present.
-    * @param from the first vertex the edge connects
-    * @param to the second vertex the edge connects
+    *
+    * @param from the first vertex the edge connects to
+    * @param to the second vertex the edge connects to
     * @return the weight of the edge - 0 if not present.
-    **/
+    */
     public Float getEdge(Vertex from, Vertex to){
         return graph.get(from.getIndex(this)).get(to.getIndex(this));
     }
 
     /**
-    * Identifies if two verticies are adjacent/neighbours (connected by an edge).
+    * Identifies if two verticies are adjacent/neighbours (connected by an edge) - 
+    * as this graph is unweighted, from and to can be reversed for the same result.
+    *
     * @param from the first vertex the edge connects
     * @param to the second vertex the edge connects
     * @return true if verticies are connected, false if not
-    **/
+    */
     public boolean adjacent(Vertex from, Vertex to){
         if ((0f!=graph.get(to.getIndex(this)).get(from.getIndex(this))) || (0f!=graph.get(from.getIndex(this)).get(to.getIndex(this))))
             return true;
@@ -127,7 +138,7 @@ public class Graph{
 
     /**
     * Prints information about the graph to console including vertex count, all added verticies and the complete edge adjacency matrix.
-    **/
+    */
     public void print(){
         System.out.printf("Amount of added verticies %d\n", graph.size());
 

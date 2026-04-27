@@ -3,6 +3,7 @@ import java.util.Scanner;
 // Questions
 // - this.exampleMethod() or exampleMethod() ?
 // - is my method (primary of storing a bunch of arrays/hashmaps of verticies & graphs) inefficient?
+// - graph VertexCount - calculated or attribute
 
 // TODOS
 // - output amount of line changes
