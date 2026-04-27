@@ -3,39 +3,69 @@ import java.io.FileNotFoundException;
 import java.util.*;
 
 
+/**
+* The StationMap class represents a map of train/tram stations. This map can contain multiple different tram/railway lines,
+* and stations are able to be added to multiple lines at once. This class also has methods to compute different paths between
+* the stations.
+*/
 public class StationMap{
 
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
 
+    /**
+    * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
+    * train/tram lines connecting them.
+    *
+    * @param filePath the file path to the .csv to be imported into the StationMap
+    */
     public StationMap(String filePath) {
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
 
         File mapData = new File(filePath);
-        processCsv(mapData);
+        processCsv(mapData); // check if fails!!
 
         //printStations();
         //for (Graph g : colouredLines)
             //g.print();
     }
 
-    private void printRoute(HashMap<Vertex,Vertex> previousVertex, Vertex toStation){
-        if (previousVertex.get(toStation) != null)
-            printRoute(previousVertex, previousVertex.get(toStation));
-        System.out.println(" - "+ toStation.getName());
+    /**
+    * After calculating a route (eg shortestPath), this prints the route, inclduing all stations
+    * and line changes.
+    *
+    * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
+    * @param finalStation the final destination (vertex) of the route to be printed
+    */
+    private void printRoute(HashMap<Vertex,Vertex> route, Vertex finalStation){
+        if (route.get(finalStation) != null)
+            printRoute(route, route.get(finalStation));
+        System.out.println(" - "+ finalStation.getName());
     }
 
+    /**
+    * Prints the names of all stations that have been added to the map to the console.
+    */
     public void printStations(){
         for (Vertex s : stations)
             System.out.println(s.getName());
     }
 
+    /**
+    * Prints the names of all train/tram lines that have been added to the map to the console.
+    */
     public void printColouredLines(){
         for (Graph g : this.colouredLines)
             System.out.println(g.getName());
     }
 
+    /**
+    * Searches this StationMap for a station with the name stationName and returns it.
+    *
+    * @param stationName the name of the station to be obtained
+    * @return the station, or null if it cannot be found
+    */
     public Vertex getStationWithName(String stationName){
         for (Vertex v: stations)
             if (0==v.getName().compareTo(stationName))
@@ -43,14 +73,23 @@ public class StationMap{
         return null;
     }
 
+    /**
+    * Takes a .csv file input and processes it, identifying each station, edge, and coloured Line
+    * in it and adding them to to this object (edge format in csv:"station1,station2,journey time"
+    * - colouredLine fomat in csv: "colour,,").
+    *
+    * @param f the .csv file containing map data
+    * @return 0 on success, -1 on fail
+    */
     private int processCsv(File f){
         try (Scanner fileReader = new Scanner(f)){
+
             Graph currentLine = new Graph("NULL");
             while(fileReader.hasNextLine()){
                 String line = fileReader.nextLine();
                 String[] csvLinePart = new String[3];
 
-                //Separate out each field of csv file for easier use later.
+                //Separate out each field of csv file line
                 //Stores each field as string in csvLinePart array.
                 int fromIndex = 0;
                 int toIndex = line.indexOf(',');
@@ -66,8 +105,8 @@ public class StationMap{
                         toIndex=line.length();
                 }
 
-                //if line is in the form string,null,null, then string will be the name of a colouredLine
-                // -> add new graph to colouredLines called string
+                //If the line is in the form string,null,null, then string will be assumed to be the
+                //name of a colouredLine. Therefore, add new graph to colouredLine with that name
                 if (csvLinePart[1]==null && csvLinePart[2]==null){
                     currentLine = new Graph(csvLinePart[0]);
                     colouredLines.add(currentLine);
@@ -75,10 +114,8 @@ public class StationMap{
                     //System.out.println("current line is:"+ currentLine.getName());
                 } 
 
-                //otherwise then the line will be holding place & edge weight data
-                //NOTE: any line that is not in for string,null,null, will be assumed to hold data
-                //consider change this in the future to prevent errors on, for example, blank lines
-                //being added to the csv
+                //If any line of the csv is not in the above format, it will then be assumed to hold data
+                //about stations and the edges connected the station.
                 else{
                     if (currentLine.getName().compareTo("NULL")!=0){ // currentLine begins with default name "NULL"
                         // -> this if() will not run if data is trying to be added, but not yet assigned to a colouredLine (graph)
@@ -120,6 +157,13 @@ public class StationMap{
         }
     }
 
+    /**
+    * Implements Dijkstra's algorithm to locate the shortest path between two stations, printing
+    * the journey (each station and all line changes) and journey time to the console.
+    *
+    * @param fromStationName the name of the station you would like begin the path finder from
+    * @param toStationName the name of the station you would like end the path finder at
+    */
     public void shortestPath(String fromStationName, String toStationName){
 
         Float VERYFARAWAY = 99999999f;
@@ -140,13 +184,17 @@ public class StationMap{
             distanceToSource.put(v,VERYFARAWAY);
         distanceToSource.put(fromStation, 0f);
 
+        //A trace of each stations that comes before one another used to print route upon algorithm completion.
+        //Essentially a singly linked list -> hashmap takes vertex input and ouputs the vertex that came before
+        //it in the route -> use that vertex as input the get the vertex that came before, etc. - until result = null
         HashMap<Vertex,Vertex> previousVertex = new HashMap<Vertex,Vertex>(stations.size());
 
+        //execute Dijkstra's algorithm:
         while (activeVertex != toStation){
             // update distance to unvisited neighbours
-            for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
-                for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
-                    if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
+            for (Graph g: activeVertex.getParentGraphs()) // for each graph the active vertex is a member of
+                for (Vertex v: g.getVerticies()) // and for each vertex of that graph
+                    if (g.adjacent(activeVertex,v) && !visited.get(v)) // if that vertex is adjacent to the active vertex AND unvisited
                         //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
                         if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
                             //then replace it with the new one
@@ -155,27 +203,24 @@ public class StationMap{
                                 previousVertex.put(v,changeLinePlaceholder);
                                 previousVertex.put(changeLinePlaceholder,activeVertex);
                                 distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME);
-                                //System.out.println("line change!");
                             } else {
                                 previousVertex.put(v,activeVertex);
                                 distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
                             }
                         }
-                    }
-                }
 
-            }
-            //then visit the node with the smallest distance to source among unvisited nodes (and is adjacent?)
+            //then visit the node with the smallest distance to source among unvisited nodes, ready to begin loop again
+            //does not check if adjacent at the moment - consider if it should
+            //also update activeLine if the colouredLine has changed
             Float smallestYet = VERYFARAWAY;
-            for (Graph g: colouredLines){
-                for (Vertex v : g.getVerticies()){
+            for (Graph g: colouredLines)
+                for (Vertex v : g.getVerticies())
                     if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
                         smallestYet = distanceToSource.get(v);
                         activeVertex = v;
                         activeLine = g;
                     }
-                }
-            }
+            //finally, mark the newly visited vertex as such
             visited.put(activeVertex,true);
         }
 
