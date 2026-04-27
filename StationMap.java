@@ -8,6 +8,41 @@ public class StationMap{
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
 
+    public StationMap(String filePath) {
+        stations = new ArrayList<Vertex>();
+        colouredLines = new ArrayList<Graph>();
+
+        File mapData = new File(filePath);
+        processCsv(mapData);
+
+        //printStations();
+        //for (Graph g : colouredLines)
+            //g.print();
+    }
+
+    private void printRoute(HashMap<Vertex,Vertex> previousVertex, Vertex toStation){
+        if (previousVertex.get(toStation) != null)
+            printRoute(previousVertex, previousVertex.get(toStation));
+        System.out.println(" - "+ toStation.getName());
+    }
+
+    public void printStations(){
+        for (Vertex s : stations)
+            System.out.println(s.getName());
+    }
+
+    public void printColouredLines(){
+        for (Graph g : this.colouredLines)
+            System.out.println(g.getName());
+    }
+
+    public Vertex getStationWithName(String stationName){
+        for (Vertex v: stations)
+            if (0==v.getName().compareTo(stationName))
+                return v;
+        return null;
+    }
+
     private int processCsv(File f){
         try (Scanner fileReader = new Scanner(f)){
             Graph currentLine = new Graph("NULL");
@@ -85,36 +120,6 @@ public class StationMap{
         }
     }
 
-    public StationMap(String filePath) {
-        stations = new ArrayList<Vertex>();
-        colouredLines = new ArrayList<Graph>();
-
-        File mapData = new File(filePath);
-        processCsv(mapData);
-
-        //printStations();
-        //for (Graph g : colouredLines)
-            //g.print();
-    }
-
-    public void printStations(){
-        for (Vertex s : stations)
-            System.out.println(s.getName());
-    }
-
-    public void printColouredLines(){
-        for (Graph g : this.colouredLines)
-            System.out.println(g.getName());
-    }
-
-    public Vertex getStationWithName(String stationName){
-        for (Vertex v: stations)
-            if (0==v.getName().compareTo(stationName))
-                return v;
-        return null;
-    }
-
-
     public void shortestPath(String fromStationName, String toStationName){
 
         Float VERYFARAWAY = 99999999f;
@@ -175,16 +180,8 @@ public class StationMap{
         }
 
         System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
-        printRoute(previousVertex, fromStation, toStation);
+        printRoute(previousVertex, toStation);
         System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
-
-    }
-
-    //could remove from station input by getting info straight from previousVertex
-    private void printRoute(HashMap<Vertex,Vertex> previousVertex, Vertex fromStation, Vertex toStation){
-        if (toStation!=fromStation)
-            printRoute(previousVertex, fromStation, previousVertex.get(toStation));
-        System.out.println(" - "+ toStation.getName());
     }
 }
 
