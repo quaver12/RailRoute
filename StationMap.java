@@ -21,7 +21,7 @@ public class StationMap{
     private Vertex routeStart; // mapped to the first station/vertex of that route
     private Vertex routeEnd; // mapped to the final station/vertex of that route
     private Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
-    private Vertex routeChangeovers; // mapped to a vertex with nae = to the amount of line changes in the route (as a String)
+    private Vertex routeChangeovers; // mapped to a vertex with name = to the amount of line changes in the route (as a String)
 
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
@@ -185,7 +185,6 @@ public class StationMap{
     * and line changes.
     *
     * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
-    * @param finalStation the final destination (vertex) of the route to be printed
     */
     public void printRoute(HashMap<Vertex,Vertex> route){
         printRoutePart(route, route.get(routeEnd));
@@ -207,8 +206,8 @@ public class StationMap{
     * routeChangeovers attributes from this class will also be added to the keys of the hashmap, to
     * retrieve extra information
     *
-    * @param fromStationName the name of the station you would like begin the path finder from
-    * @param toStationName the name of the station you would like end the path finder at
+    * @param fromStation the station vertex you would like begin the path finder from
+    * @param toStation the station vertex you would like end the path finder at
     * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
     * contains line changes)
     */
@@ -278,8 +277,7 @@ public class StationMap{
         route.put(routeStart,fromStation);
         route.put(routeEnd,toStation);
         route.put(routeDuration, new Vertex(distanceToSource.get(activeVertex).toString()));
-
-        route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString()));
+        route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString())); // has to be done last
 
         //System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
         //System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
@@ -302,12 +300,16 @@ public class StationMap{
         return changeovers-1;
     }
 
-    public void leastChangesPath(){
+    /**
+    * WIP
+    *
+    * @return a route with the least changes
+    */
+    public HashMap<Vertex,Vertex> leastChangeoversPath(){
+        HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>();
 
-
-
+        return route;
     }
-
 
 }
 

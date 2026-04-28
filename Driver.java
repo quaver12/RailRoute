@@ -2,10 +2,14 @@ import java.util.Scanner;
 
 // Questions
 // - this.exampleMethod() or exampleMethod() ?
+// - should you wirte javadoc comments for private methods?
 // - is my method (primary of storing a bunch of arrays/hashmaps of verticies & graphs) inefficient?
 // - graph VertexCount - calculated or attribute
 
 // TODOS
+// - unify naming for
+//  - coloured lines
+//  - vertex -> station
 // - change getRouteStart etc to not have getmethods?
 // - output amount of line changes
 // - Swing ui
@@ -14,7 +18,16 @@ import java.util.Scanner;
 // - try throw exceptions?
 
 
+/**
+* Driver
+*/
 public class Driver {
+
+    /**
+    * main method
+    *
+    * @param args input arguments
+    */
     public static void main (String[] args) {
 
         StationMap ManchesterMap = new StationMap("Metrolink_times_linecolour.csv");
