@@ -1,26 +1,50 @@
 import java.util.Scanner;
-// Questions
-//
-// - this.exampleMethod() or exampleMethod() ?
 
+// Questions
+// - this.exampleMethod() or exampleMethod() ?
+// - should you wirte javadoc comments for private methods?
+// - is my method (primary of storing a bunch of arrays/hashmaps of verticies & graphs) inefficient?
+// - graph VertexCount - calculated or attribute
+
+// TODOS
+// - unify naming for
+//  - coloured lines
+//  - vertex -> station
+// - change getRouteStart etc to not have getmethods?
+// - output amount of line changes
+// - Swing ui
+// - evaulate big O of different methods?
+// - adding better returning/tracking of errors
+// - try throw exceptions?
+
+
+/**
+* Driver
+*/
 public class Driver {
+
+    /**
+    * main method
+    *
+    * @param args input arguments
+    */
     public static void main (String[] args) {
 
         StationMap ManchesterMap = new StationMap("Metrolink_times_linecolour.csv");
         Scanner userIn = new Scanner(System.in);
-        String from=null, to=null;
+        Vertex from=null, to=null;
 
         //take start and finish user input & validate user input
         System.out.println("Please enter your starting station:");
-        while(null==ManchesterMap.getStationWithName(from = userIn.nextLine()))
+        while(null==(from=ManchesterMap.getStationWithName(userIn.nextLine())))
             System.out.println("Station not found, please try again:");
 
         System.out.println("Please enter your final destination:");
-        while(null==ManchesterMap.getStationWithName(to= userIn.nextLine()))
+        while(null==(to=ManchesterMap.getStationWithName(userIn.nextLine())))
             System.out.println("Station not found, please try again:");
 
         //compute a valid route using an algorithm
         //print the stops of the route
-        ManchesterMap.shortestPath(from,to);
+        ManchesterMap.printRoute(ManchesterMap.shortestPath(from,to));
     }
 }
