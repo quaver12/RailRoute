@@ -1,5 +1,4 @@
 import java.util.Scanner;
-
 // Questions
 // - this.exampleMethod() or exampleMethod() ?
 // - should you wirte javadoc comments for private methods?
@@ -34,6 +33,9 @@ public class Driver {
         Scanner userIn = new Scanner(System.in);
         Vertex from=null, to=null;
 
+        Gui testGui = new Gui();
+
+        /*
         //take start and finish user input & validate user input
         System.out.println("Please enter your starting station:");
         while(null==(from=ManchesterMap.getStationWithName(userIn.nextLine())))
@@ -46,5 +48,7 @@ public class Driver {
         //compute a valid route using an algorithm
         //print the stops of the route
         ManchesterMap.printRoute(ManchesterMap.shortestPath(from,to));
+        */
+
     }
 }
