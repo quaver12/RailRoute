@@ -31,6 +31,6 @@ public class Driver {
 
         //compute a valid route using an algorithm
         //print the stops of the route
-        ManchesterMap.shortestPath(from,to);
+        ManchesterMap.printRoute(ManchesterMap.shortestPath(from,to), to);
     }
 }

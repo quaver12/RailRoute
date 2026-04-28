@@ -22,6 +22,10 @@ public class StationMap{
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
 
+        stations.add(new Vertex("getRouteDuration"));
+        stations.add(new Vertex("getFromStation"));
+        stations.add(new Vertex("getToStation"));
+
         File mapData = new File(filePath);
 
         //for future: should I do this using return codes, or should I be throwing exceptions?
@@ -170,9 +174,15 @@ public class StationMap{
     * @param finalStation the final destination (vertex) of the route to be printed
     */
     public void printRoute(HashMap<Vertex,Vertex> route, Vertex finalStation){
-        if (route.get(finalStation) != null)
+
+        if (route.get(finalStation) != null) {
             printRoute(route, route.get(finalStation));
+        } else {
+            System.out.println("Journey from "+route.get(this.getStationWithName("getFromStation")).getName()+" to "+route.get(this.getStationWithName("getToStation")).getName());
+            System.out.println("Duration: "+route.get(this.getStationWithName("getRouteDuration")).getName()+" minutes");
+        }
         System.out.println(" - "+ finalStation.getName());
+
     }
 
     /**
@@ -203,7 +213,7 @@ public class StationMap{
         //A trace of each stations that comes before one another used to print route upon algorithm completion.
         //Essentially a singly linked list -> hashmap takes vertex input and ouputs the vertex that came before
         //it in the route -> use that vertex as input the get the vertex that came before, etc. - until result = null
-        HashMap<Vertex,Vertex> previousVertex = new HashMap<Vertex,Vertex>(stations.size());
+        HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>(stations.size());
 
         //execute Dijkstra's algorithm:
         while (activeVertex != toStation){
@@ -216,11 +226,11 @@ public class StationMap{
                             //then replace it with the new one
                             if (g!=activeLine){
                                 Vertex changeLinePlaceholder = new Vertex(" ** Take the "+ g.getName() +" line **");
-                                previousVertex.put(v,changeLinePlaceholder);
-                                previousVertex.put(changeLinePlaceholder,activeVertex);
+                                route.put(v,changeLinePlaceholder);
+                                route.put(changeLinePlaceholder,activeVertex);
                                 distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME);
                             } else {
-                                previousVertex.put(v,activeVertex);
+                                route.put(v,activeVertex);
                                 distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
                             }
                         }
@@ -240,10 +250,14 @@ public class StationMap{
             visited.put(activeVertex,true);
         }
 
-        System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
-        printRoute(previousVertex, toStation);
-        System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
-        return previousVertex;
+
+        route.put(this.getStationWithName("getFromStation"),fromStation);
+        route.put(this.getStationWithName("getToStation"),toStation);
+        route.put(this.getStationWithName("getRouteDuration"), new Vertex(distanceToSource.get(activeVertex).toString()));
+
+        //System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
+        //System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
+        return route;
     }
 
     public void leastChangesPath(){
