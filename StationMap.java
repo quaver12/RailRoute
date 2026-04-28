@@ -11,6 +11,11 @@ public class StationMap{
 
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
+    private ArrayList<Vertex> colouredLineNameTags;
+
+    private Vertex routeStart;
+    private Vertex routeEnd;
+    private Vertex routeDuration;
 
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
@@ -22,9 +27,11 @@ public class StationMap{
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
 
-        stations.add(new Vertex("getRouteDuration"));
-        stations.add(new Vertex("getFromStation"));
-        stations.add(new Vertex("getToStation"));
+        //used to identify extra info once a route has been calculated (e.g. shortestPath)
+        //see getRouteStart() and shortestPath() methods for more info
+        routeStart = new Vertex("routeStart");
+        routeEnd = new Vertex("routeEnd");
+        routeDuration = new Vertex("routeDuration");
 
         File mapData = new File(filePath);
 
@@ -73,6 +80,38 @@ public class StationMap{
                 return v;
         return null;
     }
+
+    /**
+    * Once a route has been calculated, searching the route HashMap for the return value of this
+    * method will obtain the first station of that route.
+    *
+    * @return a vertex that will be mapped to the start station in a route
+    */
+    private Vertex getRouteStart(){
+        return routeStart;
+    }
+
+    /**
+    * Once a route has been calculated, searching the route HashMap for the return value of this
+    * method will obtain the final station of that route.
+    *
+    * @return a vertex that will be mapped to the final station in a route
+    */
+    private Vertex getRouteEnd(){
+        return routeEnd;
+    }
+
+    /**
+    * Once a route has been calculated, searching the route HashMap for the return value of this
+    * method will obtain a vertex with name = to the duration of the route (as a String).
+    *
+    * @return a vertex that will be mapped to a vertex in a route with name = duration of the route
+    */
+    private Vertex getRouteDuration(){
+        return routeDuration;
+    }
+
+
 
     /**
     * Takes a .csv file input and processes it, identifying each station, edge, and coloured Line
@@ -173,24 +212,30 @@ public class StationMap{
     * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
     * @param finalStation the final destination (vertex) of the route to be printed
     */
-    public void printRoute(HashMap<Vertex,Vertex> route, Vertex finalStation){
-
-        if (route.get(finalStation) != null) {
-            printRoute(route, route.get(finalStation));
-        } else {
-            System.out.println("Journey from "+route.get(this.getStationWithName("getFromStation")).getName()+" to "+route.get(this.getStationWithName("getToStation")).getName());
-            System.out.println("Duration: "+route.get(this.getStationWithName("getRouteDuration")).getName()+" minutes");
-        }
-        System.out.println(" - "+ finalStation.getName());
-
+    public void printRoute(HashMap<Vertex,Vertex> route){
+        printRoutePart(route, route.get(getRouteEnd()));
+        System.out.println("Journey from "+route.get(getRouteStart()).getName()+" to "+route.get(getRouteEnd()).getName());
+        System.out.println("Duration: "+route.get(getRouteDuration()).getName()+" minutes");
     }
 
+    //only called from printRoute -> just done recursively to flip the way it prints the stations
+    private void printRoutePart(HashMap<Vertex,Vertex> r, Vertex fromStation){
+        if (r.get(fromStation) != null)
+            printRoutePart(r, r.get(fromStation));
+        System.out.println(" - "+ fromStation.getName());
+    }
+
+
     /**
-    * Implements Dijkstra's algorithm to locate the shortest path between two stations, printing
-    * the journey (each station and all line changes) and journey time to the console.
+    * Implements Dijkstra's algorithm to locate the shortest path between two stations; returns
+    * HashMap representing singly linked list of the route - verticies with names "getToStation",
+    * "getFromStation", and "getRouteDuration" will also be added to the keys of the hashmap, to
+    * retrieve extra information
     *
     * @param fromStationName the name of the station you would like begin the path finder from
     * @param toStationName the name of the station you would like end the path finder at
+    * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
+    * contains line changes)
     */
     public HashMap<Vertex,Vertex> shortestPath(Vertex fromStation, Vertex toStation){
 
@@ -251,9 +296,9 @@ public class StationMap{
         }
 
 
-        route.put(this.getStationWithName("getFromStation"),fromStation);
-        route.put(this.getStationWithName("getToStation"),toStation);
-        route.put(this.getStationWithName("getRouteDuration"), new Vertex(distanceToSource.get(activeVertex).toString()));
+        route.put(getRouteStart(),fromStation);
+        route.put(getRouteEnd(),toStation);
+        route.put(getRouteDuration(), new Vertex(distanceToSource.get(activeVertex).toString()));
 
         //System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
         //System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
