@@ -6,6 +6,7 @@ import java.util.Scanner;
 // - graph VertexCount - calculated or attribute
 
 // TODOS
+// - change getRouteStart etc to not have getmethods?
 // - output amount of line changes
 // - Swing ui
 // - evaulate big O of different methods?
