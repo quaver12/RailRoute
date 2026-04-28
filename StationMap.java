@@ -13,10 +13,15 @@ public class StationMap{
     private ArrayList<Graph> colouredLines;
     private ArrayList<Vertex> createdChangeOverVerticies;
 
-    private Vertex routeStart;
-    private Vertex routeEnd;
-    private Vertex routeDuration;
-    private Vertex routeChangeovers;
+    /*
+    * These are 'dummy' verticies that get added to a route (HashMap<Vertex,Vertex>) to embed extra information in it.
+    * Once a route has been calculated (e.g. with shortestPath()), each of these verticies will have the following mappings
+    * in the route HashMap:   
+    */
+    private Vertex routeStart; // mapped to the first station/vertex of that route
+    private Vertex routeEnd; // mapped to the final station/vertex of that route
+    private Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
+    private Vertex routeChangeovers; // mapped to a vertex with nae = to the amount of line changes in the route (as a String)
 
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
@@ -30,10 +35,10 @@ public class StationMap{
         createdChangeOverVerticies = new ArrayList<Vertex>();
 
         //used to identify extra info once a route has been calculated (e.g. shortestPath)
-        //see getRouteStart() and shortestPath() methods for more info
         routeStart = new Vertex("routeStart");
         routeEnd = new Vertex("routeEnd");
         routeDuration = new Vertex("routeDuration");
+        routeDuration = new Vertex("routeChangeovers");
 
         File mapData = new File(filePath);
 
@@ -82,48 +87,6 @@ public class StationMap{
                 return v;
         return null;
     }
-
-    /**
-    * Once a route has been calculated, searching the route HashMap for the return value of this
-    * method will obtain the first station of that route.
-    *
-    * @return a vertex that will be mapped to the start station in a route
-    */
-    public Vertex getRouteStart(){
-        return routeStart;
-    }
-
-    /**
-    * Once a route has been calculated, searching the route HashMap for the return value of this
-    * method will obtain the final station of that route.
-    *
-    * @return a vertex that will be mapped to the final station in a route
-    */
-    public Vertex getRouteEnd(){
-        return routeEnd;
-    }
-
-    /**
-    * Once a route has been calculated, searching the route HashMap for the return value of this
-    * method will obtain a vertex with name = to the duration of the route (as a String).
-    *
-    * @return a vertex that will be mapped to a vertex in a route with name = duration of the route
-    */
-    public Vertex getRouteDuration(){
-        return routeDuration;
-    }
-
-    /**
-    * Once a route has been calculated, searching the route HashMap for the return value of this
-    * method will obtain a vertex with name = to the number of line changes (as a String).
-    *
-    * @return a vertex that will be mapped to a vertex in a route with name = number of line changes
-    */
-    public Vertex getRouteChangeovers(){
-        return routeChangeovers;
-    }
-
-
 
     /**
     * Takes a .csv file input and processes it, identifying each station, edge, and coloured Line
@@ -225,9 +188,9 @@ public class StationMap{
     * @param finalStation the final destination (vertex) of the route to be printed
     */
     public void printRoute(HashMap<Vertex,Vertex> route){
-        printRoutePart(route, route.get(getRouteEnd()));
-        System.out.println("Journey from "+route.get(getRouteStart()).getName()+" to "+route.get(getRouteEnd()).getName());
-        System.out.println("Duration: "+route.get(getRouteDuration()).getName()+" minutes with "+route.get(getRouteChangeovers()).getName()+" change(s)");
+        printRoutePart(route, route.get(routeEnd));
+        System.out.println("Journey from "+route.get(routeStart).getName()+" to "+route.get(routeEnd).getName());
+        System.out.println("Duration: "+route.get(routeDuration).getName()+" minutes with "+route.get(routeChangeovers).getName()+" changeover(s)");
     }
 
     //only called from printRoute -> just done recursively to flip the way it prints the stations
@@ -240,8 +203,8 @@ public class StationMap{
 
     /**
     * Implements Dijkstra's algorithm to locate the shortest path between two stations; returns
-    * HashMap representing singly linked list of the route - verticies with names "getToStation",
-    * "getFromStation", and "getRouteDuration" will also be added to the keys of the hashmap, to
+    * HashMap representing singly linked list of the route - routeEnd routeStart routeDuration and
+    * routeChangeovers attributes from this class will also be added to the keys of the hashmap, to
     * retrieve extra information
     *
     * @param fromStationName the name of the station you would like begin the path finder from
@@ -312,11 +275,11 @@ public class StationMap{
 
 
         //finally, add extra information and data to the route hashmap
-        route.put(getRouteStart(),fromStation);
-        route.put(getRouteEnd(),toStation);
-        route.put(getRouteDuration(), new Vertex(distanceToSource.get(activeVertex).toString()));
+        route.put(routeStart,fromStation);
+        route.put(routeEnd,toStation);
+        route.put(routeDuration, new Vertex(distanceToSource.get(activeVertex).toString()));
 
-        route.put(getRouteChangeovers(), new Vertex(calculateChangeovers(route).toString()));
+        route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString()));
 
         //System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
         //System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
@@ -327,9 +290,8 @@ public class StationMap{
     //only ever have to be ran once for each route being made
     private Integer calculateChangeovers(HashMap<Vertex,Vertex> route){
         Integer changeovers = 0;
-        Vertex activeVertex = route.get(getRouteEnd());
+        Vertex activeVertex = route.get(routeEnd);
         while (route.get(activeVertex)!=null){
-            //System.out.println("gothere");
             for (Vertex v: this.createdChangeOverVerticies)
                 if (0==v.getName().compareTo(activeVertex.getName())){
                     changeovers++;
