@@ -24,10 +24,11 @@ public class StationMap{
 
         File mapData = new File(filePath);
 
+        //for future: should I do this using return codes, or should I be throwing exceptions?
         switch(processCsv(mapData)) {
           case 0:
             System.out.println("File read in successfully!");
-            breaka
+            break;
           case 1:
             System.out.println("File read in, but some data may have been lost.");
             break;
@@ -38,19 +39,6 @@ public class StationMap{
         //printStations();
         //for (Graph g : colouredLines)
             //g.print();
-    }
-
-    /**
-    * After calculating a route (eg shortestPath), this prints the route, inclduing all stations
-    * and line changes.
-    *
-    * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
-    * @param finalStation the final destination (vertex) of the route to be printed
-    */
-    private void printRoute(HashMap<Vertex,Vertex> route, Vertex finalStation){
-        if (route.get(finalStation) != null)
-            printRoute(route, route.get(finalStation));
-        System.out.println(" - "+ finalStation.getName());
     }
 
     /**
@@ -175,19 +163,30 @@ public class StationMap{
     }
 
     /**
+    * After calculating a route (eg shortestPath), this prints the route, inclduing all stations
+    * and line changes.
+    *
+    * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
+    * @param finalStation the final destination (vertex) of the route to be printed
+    */
+    public void printRoute(HashMap<Vertex,Vertex> route, Vertex finalStation){
+        if (route.get(finalStation) != null)
+            printRoute(route, route.get(finalStation));
+        System.out.println(" - "+ finalStation.getName());
+    }
+
+    /**
     * Implements Dijkstra's algorithm to locate the shortest path between two stations, printing
     * the journey (each station and all line changes) and journey time to the console.
     *
     * @param fromStationName the name of the station you would like begin the path finder from
     * @param toStationName the name of the station you would like end the path finder at
     */
-    public void shortestPath(String fromStationName, String toStationName){
+    public HashMap<Vertex,Vertex> shortestPath(Vertex fromStation, Vertex toStation){
 
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
 
-        Vertex fromStation = this.getStationWithName(fromStationName);
-        Vertex toStation = this.getStationWithName(toStationName);
         Vertex activeVertex = fromStation;
         Graph activeLine = new Graph("Placeholder");
 
@@ -244,7 +243,16 @@ public class StationMap{
         System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
         printRoute(previousVertex, toStation);
         System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
+        return previousVertex;
     }
+
+    public void leastChangesPath(){
+
+
+
+    }
+
+
 }
 
 

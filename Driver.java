@@ -18,15 +18,15 @@ public class Driver {
 
         StationMap ManchesterMap = new StationMap("Metrolink_times_linecolour.csv");
         Scanner userIn = new Scanner(System.in);
-        String from=null, to=null;
+        Vertex from=null, to=null;
 
         //take start and finish user input & validate user input
         System.out.println("Please enter your starting station:");
-        while(null==ManchesterMap.getStationWithName(from = userIn.nextLine()))
+        while(null==(from=ManchesterMap.getStationWithName(userIn.nextLine())))
             System.out.println("Station not found, please try again:");
 
         System.out.println("Please enter your final destination:");
-        while(null==ManchesterMap.getStationWithName(to= userIn.nextLine()))
+        while(null==(to=ManchesterMap.getStationWithName(userIn.nextLine())))
             System.out.println("Station not found, please try again:");
 
         //compute a valid route using an algorithm
