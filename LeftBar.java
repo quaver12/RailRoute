@@ -35,6 +35,10 @@ class LeftBar extends JPanel{
         Box routePrefs = routePrefsSetup(); // a button select the bottom
 
         setLayout(new BoxLayout(this,1)); //why can't i use Y_AXIS const? ->> just error atm
+
+        //there may be a better method to do so, but the following dimensions ensure that the 
+        //stationsList always fills the screen (vertically), and searchBars + routePrefs are just
+        //pushed to the smallest they can
         searchBars.setPreferredSize(new Dimension(500, 100));
         stationsList.setPreferredSize(new Dimension(500, 1000000));
         routePrefs.setPreferredSize(new Dimension(500, 100));
@@ -76,21 +80,27 @@ class LeftBar extends JPanel{
         //route preferences (radiobuttons)
         JRadioButton b1 = new JRadioButton("Fastest route");
         JRadioButton b2 = new JRadioButton("Least changeovers");
+        JButton searchB = new JButton("Search...");
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
         b1.setFont(bodyFont);
         b2.setFont(bodyFont);
+        searchB.setFont(bodyFont);
 
         ButtonGroup bg = new ButtonGroup();
         bg.add(b1);
         bg.add(b2);
         b1.setSelected(true); // set top option to selected by default
 
-        Box box = Box.createVerticalBox();
-        box.add(b1);
-        box.add(b2);
+        Box radioButtons = Box.createVerticalBox();
+        radioButtons.add(b1);
+        radioButtons.add(b2);
 
-        return box;
+        Box fullBox = Box.createHorizontalBox();
+        fullBox.add(radioButtons);
+        fullBox.add(searchB);
+
+        return fullBox;
     }
 }
 
