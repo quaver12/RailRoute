@@ -60,6 +60,16 @@ public class StationMap{
     }
 
     /**
+    * Get each station that is present in this map
+    *
+    * @return a list of stations in this map
+    */
+    public ArrayList<Vertex> getStations(){
+        return stations;
+    }
+
+
+    /**
     * Prints the names of all stations that have been added to the map to the console.
     */
     public void printStations(){
@@ -98,7 +108,7 @@ public class StationMap{
     * @param f the .csv file containing map data
     * @return 0 on success reading entire file, 1 if one or more lines of the csv have failed to be read in correctly, or -1 on fail
     */
-    private int processCsv(File f){
+    public int processCsv(File f){
         int returnCode = 0;
         try (Scanner fileReader = new Scanner(f)){
 
