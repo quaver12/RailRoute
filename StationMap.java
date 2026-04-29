@@ -60,7 +60,7 @@ public class StationMap{
     }
 
     /**
-    * Get each station that is present in this map
+    * Get each station(vertex) that is present in this map
     *
     * @return a list of stations in this map
     */
@@ -68,6 +68,17 @@ public class StationMap{
         return stations;
     }
 
+    /**
+    * Get the name of each stations that has been added to this map
+    *
+    * @return a list of all stations names in this map
+    */
+    public String[] getStationNames(){
+        String[] arr = new String[stations.size()];
+            for (int i=0 ; i<arr.length; i++)
+                arr[i] = stations.get(i).getName();
+        return arr;
+    }
 
     /**
     * Prints the names of all stations that have been added to the map to the console.

@@ -10,7 +10,7 @@ public class Gui{
         JPanel fullPane = new JPanel();
         JPanel mapPane  = new JPanel();
         JPanel routePane = new JPanel();
-        LeftBar chooserPane = new LeftBar(map.getStations());
+        LeftBar chooserPane = new LeftBar(map.getStationNames());
 
         BorderLayout layout = new BorderLayout();
 
