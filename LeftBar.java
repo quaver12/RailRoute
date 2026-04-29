@@ -8,9 +8,15 @@ class LeftBar extends JPanel{
     private JScrollPane stationsList;
     private Box routePrefs;
 
+    private static String fontName = "Arial";
+    private static int fontSize = 30;
+
+    //private Font bodyFont;
+
     private String[] stations;
 
     public LeftBar(String[] stations){
+
         this.stations = stations;
 
         //LeftBar is broken into three vertical sections:
@@ -19,10 +25,12 @@ class LeftBar extends JPanel{
         Box routePrefs = routePrefsSetup(); // a button select the bottom
 
         setLayout(new BoxLayout(this,1)); //why can't i use Y_AXIS const? ->> just error atm
+        searchBars.setPreferredSize(new Dimension(500, 200));
         add(searchBars);
+        stationsList.setPreferredSize(new Dimension(500, 1000));
         add(stationsList);
+        routePrefs.setPreferredSize(new Dimension(500, 200));
         add(routePrefs);
-
     }
 
     private Box searchBarsSetup(){
@@ -30,16 +38,25 @@ class LeftBar extends JPanel{
         JTextField s1 = new JTextField(20); 
         JTextField s2 = new JTextField(20); 
 
+        Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
+        s1.setFont(bodyFont);
+        s2.setFont(bodyFont);
+
         Box box = Box.createVerticalBox();
         box.add(s1);
         box.add(s2);
+        //box.setPreferredSize(new Dimension(200, 50)); not working yet
 
         return box;
     }
 
-
     private JScrollPane stationsListSetup(){
+
         JList l  = new JList(stations);
+
+        Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
+        l.setFont(bodyFont);
+
         JScrollPane pane = new JScrollPane(l);
         return pane;
     }
@@ -48,6 +65,10 @@ class LeftBar extends JPanel{
         //route preferences (radiobuttons)
         JRadioButton b1 = new JRadioButton("Fastest route");
         JRadioButton b2 = new JRadioButton("Least changeovers");
+
+        Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
+        b1.setFont(bodyFont);
+        b2.setFont(bodyFont);
 
         ButtonGroup bg = new ButtonGroup();
         bg.add(b1);
@@ -58,10 +79,8 @@ class LeftBar extends JPanel{
         box.add(b1);
         box.add(b2);
 
-        //
         return box;
     }
-
 }
 
 

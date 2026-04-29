@@ -7,19 +7,20 @@ public class Gui{
     public Gui(StationMap map){
         JFrame frame = new JFrame();
 
-        JPanel fullPane = new JPanel();
+        JPanel fullPane= new JPanel();
+        fullPane.setLayout(new BorderLayout());
+
         JPanel mapPane  = new JPanel();
         JPanel routePane = new JPanel();
         LeftBar chooserPane = new LeftBar(map.getStationNames());
 
-        BorderLayout layout = new BorderLayout();
+        chooserPane.setPreferredSize(new Dimension(500, 1100));
+        mapPane.setPreferredSize(new Dimension(200, 100));
+        routePane.setPreferredSize(new Dimension(200, 100));
 
-        //chooserPane
-   
-        fullPane.setLayout(layout);
-        fullPane.add("West", chooserPane);
-        fullPane.add("Center", mapPane);
-        fullPane.add("East", routePane);
+        fullPane.add(chooserPane,BorderLayout.LINE_START);
+        fullPane.add(mapPane,BorderLayout.CENTER);
+        fullPane.add(routePane,BorderLayout.LINE_END);
 
         JButton b = new JButton("Press!"); 
 
