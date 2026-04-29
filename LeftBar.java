@@ -10,30 +10,34 @@ import java.util.ArrayList;
 //  - you can click option in list
 
 
-class LeftBar extends JPanel implements ActionListener {
+class LeftBar extends JPanel implements ActionListener, FocusListener {
 
     private static String fontName = "Arial";
     private static int fontSize = 30;
-
     private String[] stations;
     private int currentPathPref; //0 for fastest route, 1 for least changeovers
 
-    private Box searchBars;
 
+    //top elements
+    private Box searchBars;
+    private JTextField searchField1;
+    private JTextField searchField2;
+    private JTextField activeSearchField;
+    private Color activeSearchFieldColour; // change colour in constructor
+
+    //middle elements
     private JScrollPane listPane;
     private JList stationsList;
 
+    //bottom elements
     private Box routePrefs;
     private JRadioButton rb1;
     private JRadioButton rb2;
     private JButton searchB;
 
-
-    //private Font bodyFont;
-
-
     public LeftBar(String[] stations){
 
+        activeSearchFieldColour = new Color(201,229,252);
         this.stations = stations;
 
         //LeftBar is broken into three vertical sections:
@@ -57,16 +61,23 @@ class LeftBar extends JPanel implements ActionListener {
 
     private Box searchBarsSetup(){
 
-        JTextField s1 = new JTextField(20); 
-        JTextField s2 = new JTextField(20); 
+        searchField1 = new JTextField(20); 
+        searchField2 = new JTextField(20); 
+
+        activeSearchField = searchField1;
+        activeSearchField.setBackground(activeSearchFieldColour);
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
-        s1.setFont(bodyFont);
-        s2.setFont(bodyFont);
+        searchField1.setFont(bodyFont);
+        searchField2.setFont(bodyFont);
 
         Box box = Box.createVerticalBox();
-        box.add(s1);
-        box.add(s2);
+        box.add(searchField1);
+        box.add(searchField2);
+
+        //setup listeners
+        searchField1.addFocusListener(this);
+        searchField2.addFocusListener(this);
 
         return box;
     }
@@ -121,11 +132,31 @@ class LeftBar extends JPanel implements ActionListener {
             currentPathPref = 0;
         if (e.getSource() == rb2)
             currentPathPref = 1;
-        if (e.getSource() == searchB)
-            System.out.println("currentPathPref = "+currentPathPref);
+        if (e.getSource() == searchB){ // search has been clicked
+            String fromStation = searchField1.getText();
+            String toStation = searchField2.getText();
 
+            System.out.println("currentPathPref = "+currentPathPref);
+            System.out.println("Journey from: "+fromStation+" to: "+toStation);
+        }
     }
 
+    //focusGained and Lost listeners highlight focussed search field
+    public void focusGained(FocusEvent e) {
+        if (e.getSource()==searchField1)
+            activeSearchField=searchField1;
+        if (e.getSource()==searchField2)
+            activeSearchField=searchField2;
+
+        activeSearchField.setBackground(activeSearchFieldColour);
+    }
+
+    public void focusLost(FocusEvent e) {
+        if (e.getSource()==searchField1)
+            searchField1.setBackground(Color.WHITE);
+        if (e.getSource()==searchField2)
+            searchField2.setBackground(Color.WHITE);
+    }
 }
 
 
