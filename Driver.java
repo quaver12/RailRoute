@@ -15,6 +15,7 @@ import java.util.Scanner;
 // - evaulate big O of different methods?
 // - adding better returning/tracking of errors
 // - try throw exceptions?
+//  - change file read in from using error codes to using exceptions
 
 
 /**
@@ -33,7 +34,7 @@ public class Driver {
         Scanner userIn = new Scanner(System.in);
         Vertex from=null, to=null;
 
-        Gui testGui = new Gui();
+        Gui testGui = new Gui(ManchesterMap);
 
         /*
         //take start and finish user input & validate user input
