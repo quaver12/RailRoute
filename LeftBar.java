@@ -18,9 +18,10 @@ class LeftBar extends JPanel{
         JScrollPane stationsList = stationsListSetup(); // a list of stations in the middle
         Box routePrefs = routePrefsSetup(); // a button select the bottom
 
+        setLayout(new BoxLayout(this,1)); //why can't i use Y_AXIS const? ->> just error atm
         add(searchBars);
-        add(routePrefs);
         add(stationsList);
+        add(routePrefs);
 
     }
 
