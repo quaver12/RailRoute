@@ -2,6 +2,16 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
+
+    // LeftBar Todos:
+//  - make list alphabetical?
+//  - make list resize, not serach bar with window resize
+//  - select one search bar at time
+//  - you can click option in list
+//
+//  - "find journey" button
+
+
 class LeftBar extends JPanel{
 
     private Box searchBars;
@@ -25,11 +35,12 @@ class LeftBar extends JPanel{
         Box routePrefs = routePrefsSetup(); // a button select the bottom
 
         setLayout(new BoxLayout(this,1)); //why can't i use Y_AXIS const? ->> just error atm
-        searchBars.setPreferredSize(new Dimension(500, 200));
+        searchBars.setPreferredSize(new Dimension(500, 100));
+        stationsList.setPreferredSize(new Dimension(500, 1000000));
+        routePrefs.setPreferredSize(new Dimension(500, 100));
+
         add(searchBars);
-        stationsList.setPreferredSize(new Dimension(500, 1000));
         add(stationsList);
-        routePrefs.setPreferredSize(new Dimension(500, 200));
         add(routePrefs);
     }
 
