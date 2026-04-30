@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 
     // LeftBar Todos:
@@ -42,6 +43,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
         activeSearchFieldColour = new Color(201,229,252);
         this.stations = stations;
+        Arrays.sort(this.stations); // make sure in alphabetical
 
         //LeftBar is broken into three vertical sections:
         this.searchBars = searchBarsSetup(); // two search bars to select start and finish stations
@@ -95,6 +97,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     private JScrollPane listPaneSetup(){
 
         listModel = new DefaultListModel();
+
 
         //read data from array into the list model
         for (String s: stations)
