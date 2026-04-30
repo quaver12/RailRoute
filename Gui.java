@@ -26,7 +26,7 @@ public class Gui{
 
         frame.setContentPane(fullPane);
         //chooserPane.add(b);
-        frame.setTitle("Test");
+        frame.setTitle("RailRoute");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
         frame.pack();
         frame.setVisible(true);

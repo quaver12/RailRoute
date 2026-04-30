@@ -10,18 +10,18 @@ import java.util.Scanner;
 //  - coloured lines
 //  - vertex -> station
 // - change getRouteStart etc to not have getmethods?
-// - output amount of line changes
 // - Swing ui
 // - evaulate big O of different methods?
 // - adding better returning/tracking of errors
 // - try throw exceptions?
-//  - change file read in from using error codes to using exceptions
+// - change file read in from using error codes to using exceptions
+// - reduce imports to only required packages
 
 
 /**
 * Driver
 */
-public class Driver {
+public class RailRoute{
 
     /**
     * main method

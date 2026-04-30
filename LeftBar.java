@@ -7,13 +7,13 @@ import java.util.ArrayList;
     // LeftBar Todos:
 //  - make list alphabetical
 //  - clicking option in list will fill active search bar with that option
-//  - searching in a searchfield will reduce options available in the list
 //  - actually make it work when you press search
 
-class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListener {
+class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListener{
 
     private static String fontName = "Arial";
     private static int fontSize = 30;
+    //private static Colour
     private String[] stations;
     private int currentPathPref; //0 for fastest route, 1 for least changeovers
 
@@ -21,6 +21,8 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     private Box searchBars;
     private JTextField searchField1;
     private JTextField searchField2;
+    private boolean sf1Editted;
+    private boolean sf2Editted;
     private JTextField activeSearchField;
     private Color activeSearchFieldColour; // change colour in constructor
 
@@ -28,6 +30,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     private JScrollPane listPane;
     private JList stationsList;
     private DefaultListModel<String> listModel;
+    private String listSelection;
 
     //bottom elements
     private Box routePrefs;
@@ -63,9 +66,13 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
         searchField1 = new JTextField(20); 
         searchField2 = new JTextField(20); 
+        sf1Editted = false;
+        sf2Editted = false;
+
+        searchField1.setText("Search start..."); 
+        searchField2.setText("Search destination..."); 
 
         activeSearchField = searchField1;
-        activeSearchField.setBackground(activeSearchFieldColour);
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
         searchField1.setFont(bodyFont);
@@ -155,6 +162,8 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     @Override
     public void focusGained(FocusEvent e) {
 
+        activeSearchField.setBackground(Color.WHITE);
+
         if (e.getSource()==searchField1)
             activeSearchField=searchField1;
         if (e.getSource()==searchField2)
@@ -165,14 +174,24 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
     @Override
     public void focusLost(FocusEvent e) {
+    /*
         if (e.getSource()==searchField1)
             searchField1.setBackground(Color.WHITE);
         if (e.getSource()==searchField2)
             searchField2.setBackground(Color.WHITE);
+        */
     }
 
     @Override
     public void keyTyped(KeyEvent e) {
+        if (e.getSource()==searchField1&&!sf1Editted){
+            searchField1.setText("");
+            sf1Editted = true;
+        }
+        if (e.getSource()==searchField2&&!sf2Editted){
+            searchField2.setText("");
+            sf2Editted = true;
+        }
     }
 
     @Override
@@ -182,6 +201,18 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
         for (String s: stations)
             if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))
                 listModel.addElement(s);
+
+        //after that, if search bar is empty add in the search reminder text
+        if(0==activeSearchField.getText().compareTo("")){
+            if (activeSearchField==searchField1){
+                activeSearchField.setText("Search start...");
+                sf1Editted = false;
+            } else if (activeSearchField==searchField2){
+                activeSearchField.setText("Search destination...");
+                sf2Editted = false;
+                activeSearchField.setCaretPosition(0);
+            }
+        }
     }
 
     @Override
@@ -189,5 +220,3 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     }
 
 }
-
-
