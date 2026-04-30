@@ -27,6 +27,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     //middle elements
     private JScrollPane listPane;
     private JList stationsList;
+    private DefaultListModel<String> listModel;
 
     //bottom elements
     private Box routePrefs;
@@ -86,7 +87,13 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
     private JScrollPane listPaneSetup(){
 
-        stationsList = new JList(stations);
+        listModel = new DefaultListModel();
+
+        //read data from array into the list model
+        for (String s: stations)
+            listModel.addElement(s);
+
+        stationsList = new JList(listModel);
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
         stationsList.setFont(bodyFont);
@@ -170,7 +177,11 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
     @Override
     public void keyReleased(KeyEvent e) {
-        System.out.println(activeSearchField.getText());
+        // update jlist to reflect contents of activeSearchField
+        listModel.clear();
+        for (String s: stations)
+            if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))
+                listModel.addElement(s);
     }
 
     @Override
