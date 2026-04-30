@@ -4,7 +4,7 @@ import java.util.*;
 
 public class Gui{
 
-    public SearchPanel LeftBar;
+    public SearchPanel leftBar;
 
     public Gui(StationMap map){
         JFrame frame = new JFrame();
@@ -14,7 +14,7 @@ public class Gui{
 
         JPanel mapPane  = new JPanel();
         JPanel routePane = new JPanel();
-        SearchPanel leftBar= new SearchPanel(map.getStationNames());
+        leftBar= new SearchPanel(map.getStationNames());
 
 
         leftBar.setPreferredSize(new Dimension(500, 1100));
@@ -33,10 +33,5 @@ public class Gui{
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
         frame.pack();
         frame.setVisible(true);
-
     }
-
-    
-
 }
-
