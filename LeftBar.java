@@ -5,18 +5,17 @@ import java.util.ArrayList;
 
 
     // LeftBar Todos:
-//  - make list alphabetical?
-//  - select one search bar at time
-//  - you can click option in list
+//  - make list alphabetical
+//  - clicking option in list will fill active search bar with that option
+//  - searching in a searchfield will reduce options available in the list
+//  - actually make it work when you press search
 
-
-class LeftBar extends JPanel implements ActionListener, FocusListener {
+class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListener {
 
     private static String fontName = "Arial";
     private static int fontSize = 30;
     private String[] stations;
     private int currentPathPref; //0 for fastest route, 1 for least changeovers
-
 
     //top elements
     private Box searchBars;
@@ -79,6 +78,9 @@ class LeftBar extends JPanel implements ActionListener, FocusListener {
         searchField1.addFocusListener(this);
         searchField2.addFocusListener(this);
 
+        searchField1.addKeyListener(this);
+        searchField2.addKeyListener(this);
+
         return box;
     }
 
@@ -126,6 +128,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener {
         return fullBox;
     }
 
+    @Override
     public void actionPerformed(ActionEvent e){
 
         if (e.getSource() == rb1)
@@ -142,7 +145,9 @@ class LeftBar extends JPanel implements ActionListener, FocusListener {
     }
 
     //focusGained and Lost listeners highlight focussed search field
+    @Override
     public void focusGained(FocusEvent e) {
+
         if (e.getSource()==searchField1)
             activeSearchField=searchField1;
         if (e.getSource()==searchField2)
@@ -151,12 +156,27 @@ class LeftBar extends JPanel implements ActionListener, FocusListener {
         activeSearchField.setBackground(activeSearchFieldColour);
     }
 
+    @Override
     public void focusLost(FocusEvent e) {
         if (e.getSource()==searchField1)
             searchField1.setBackground(Color.WHITE);
         if (e.getSource()==searchField2)
             searchField2.setBackground(Color.WHITE);
     }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        System.out.println(activeSearchField.getText());
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+    }
+
 }
 
 
