@@ -4,6 +4,8 @@ import java.util.*;
 
 public class Gui{
 
+    public SearchPanel LeftBar;
+
     public Gui(StationMap map){
         JFrame frame = new JFrame();
 
@@ -12,13 +14,14 @@ public class Gui{
 
         JPanel mapPane  = new JPanel();
         JPanel routePane = new JPanel();
-        LeftBar chooserPane = new LeftBar(map.getStationNames());
+        SearchPanel leftBar= new SearchPanel(map.getStationNames());
 
-        chooserPane.setPreferredSize(new Dimension(500, 1100));
+
+        leftBar.setPreferredSize(new Dimension(500, 1100));
         mapPane.setPreferredSize(new Dimension(200, 100));
         routePane.setPreferredSize(new Dimension(200, 100));
 
-        fullPane.add(chooserPane,BorderLayout.LINE_START);
+        fullPane.add(leftBar,BorderLayout.LINE_START);
         fullPane.add(mapPane,BorderLayout.CENTER);
         fullPane.add(routePane,BorderLayout.LINE_END);
 
@@ -32,6 +35,8 @@ public class Gui{
         frame.setVisible(true);
 
     }
+
+    
 
 }
 

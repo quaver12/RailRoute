@@ -6,12 +6,11 @@ import java.util.Arrays;
 
 
     // LeftBar Todos:
-//  - clicking option in list will fill active search bar with that option
 //  - actually make it work when you press search
 //  - have "search destination..." be different colour?
 //  - private/public perms?
 
-class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListener, MouseListener{
+class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyListener, MouseListener{
 
     private static String fontName = "Arial";
     private static int fontSize = 30;
@@ -40,7 +39,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     private JRadioButton rb2;
     private JButton searchB;
 
-    public LeftBar(String[] stations){
+    public SearchPanel(String[] stations){
 
         activeSearchFieldColour = new Color(201,229,252);
         this.stations = stations;
@@ -149,6 +148,13 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
         return fullBox;
     }
 
+    // called by mouseListener and KeyListener to fill a search field
+    // with the selected entry from the stationsList jList
+    private void updateSearchFieldToSelection(){
+        activeSearchField.setText(stationsList.getSelectedValue());
+    }
+
+
     @Override
     public void actionPerformed(ActionEvent e){
 
@@ -231,11 +237,6 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
             }
         }
     }
-
-    private void updateSearchFieldToSelection(){
-        activeSearchField.setText(stationsList.getSelectedValue());
-    }
-
     @Override
     public void mousePressed(MouseEvent e){
     }
