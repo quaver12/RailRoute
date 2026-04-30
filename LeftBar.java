@@ -11,7 +11,7 @@ import java.util.Arrays;
 //  - have "search destination..." be different colour?
 //  - private/public perms?
 
-class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListener{
+class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListener, MouseListener{
 
     private static String fontName = "Arial";
     private static int fontSize = 30;
@@ -65,6 +65,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
         add(routePrefs);
     }
 
+
     private Box searchBarsSetup(){
 
         searchField1 = new JTextField(20); 
@@ -106,6 +107,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
         stationsList = new JList<String>(listModel);
         stationsList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         stationsList.addKeyListener(this); // to register if "enter" key is pressed on a selection
+        stationsList.addMouseListener(this); // to register if selection is clicked
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
         stationsList.setFont(bodyFont);
@@ -200,6 +202,10 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
     }
 
     @Override
+    public void keyPressed(KeyEvent e) {
+            }
+
+    @Override
     public void keyReleased(KeyEvent e) {
         if (e.getSource() == stationsList)
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
@@ -226,13 +232,27 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
         }
     }
 
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-            }
-
     private void updateSearchFieldToSelection(){
         activeSearchField.setText(stationsList.getSelectedValue());
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e){
+    }
+    @Override
+    public void mouseReleased(MouseEvent e){
+    }
+    @Override
+    public void mouseEntered(MouseEvent e){
+    }
+    @Override
+    public void mouseExited(MouseEvent e){
+    }
+    @Override
+    public void mouseClicked(MouseEvent e){
+        if (e.getSource() == stationsList)
+            if (e.getClickCount() == 2)
+                updateSearchFieldToSelection();
     }
 
 }
