@@ -6,9 +6,10 @@ import java.util.Arrays;
 
 
     // LeftBar Todos:
-//  - make list alphabetical
 //  - clicking option in list will fill active search bar with that option
 //  - actually make it work when you press search
+//  - have "search destination..." be different colour?
+//  - private/public perms?
 
 class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListener{
 
@@ -29,7 +30,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
     //middle elements
     private JScrollPane listPane;
-    private JList stationsList;
+    private JList<String> stationsList;
     private DefaultListModel<String> listModel;
     private String listSelection;
 
@@ -50,7 +51,7 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
         this.listPane = listPaneSetup(); // a list of stations in the middle
         this.routePrefs = routePrefsSetup(); // a button select the bottom
 
-        setLayout(new BoxLayout(this,1)); //why can't i use Y_AXIS const? ->> just error atm
+        setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
 
         //there may be a better method to do so, but the following dimensions ensure that the 
         //stationsList always fills the screen (vertically), and searchBars + routePrefs are just
@@ -98,12 +99,13 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
         listModel = new DefaultListModel();
 
-
         //read data from array into the list model
         for (String s: stations)
             listModel.addElement(s);
 
-        stationsList = new JList(listModel);
+        stationsList = new JList<String>(listModel);
+        stationsList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        stationsList.addKeyListener(this); // to register if "enter" key is pressed on a selection
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
         stationsList.setFont(bodyFont);
@@ -199,27 +201,38 @@ class LeftBar extends JPanel implements ActionListener, FocusListener, KeyListen
 
     @Override
     public void keyReleased(KeyEvent e) {
-        // update jlist to reflect contents of activeSearchField
-        listModel.clear();
-        for (String s: stations)
-            if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))
-                listModel.addElement(s);
+        if (e.getSource() == stationsList)
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                    this.updateSearchFieldToSelection();
 
-        //after that, if search bar is empty add in the search reminder text
-        if(0==activeSearchField.getText().compareTo("")){
-            if (activeSearchField==searchField1){
-                activeSearchField.setText("Search start...");
-                sf1Editted = false;
-            } else if (activeSearchField==searchField2){
-                activeSearchField.setText("Search destination...");
-                sf2Editted = false;
-                activeSearchField.setCaretPosition(0);
+        // update jlist to reflect contents of activeSearchField
+        if (e.getSource() ==activeSearchField){
+            listModel.clear();
+            for (String s: stations)
+                if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))
+                    listModel.addElement(s);
+
+            //after that, if search bar is empty add in the search reminder text
+            if(0==activeSearchField.getText().compareTo("")){
+                if (activeSearchField==searchField1){
+                    activeSearchField.setText("Search start...");
+                    sf1Editted = false;
+                } else if (activeSearchField==searchField2){
+                    activeSearchField.setText("Search destination...");
+                    sf2Editted = false;
+                    activeSearchField.setCaretPosition(0);
+                }
             }
         }
     }
 
+
     @Override
     public void keyPressed(KeyEvent e) {
+            }
+
+    private void updateSearchFieldToSelection(){
+        activeSearchField.setText(stationsList.getSelectedValue());
     }
 
 }
