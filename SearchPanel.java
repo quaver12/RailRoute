@@ -16,7 +16,6 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     public Gui parent;
     private static String fontName = "Arial";
     private static int fontSize = 30;
-    //private static Colour
     private String[] stations;
     private int currentPathPref; //0 for fastest route, 1 for least changeovers
 
@@ -41,13 +40,9 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     private JRadioButton rb2;
     private JButton searchB;
 
-    //public SearchGoListener sGListener;
-    //private ArrayList<SearchGoListener> sGListeners = new ArrayList<SearchGoListener>();
-
     public SearchPanel(String[] stations, Gui parent){
         this.parent = parent;
 
-        //sGListener = new SearchGoListener();
         activeSearchFieldColour = new Color(201,229,252);
         this.stations = stations;
         Arrays.sort(this.stations); // make sure in alphabetical
@@ -151,10 +146,6 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         rb1.addActionListener(this);
         rb2.addActionListener(this);
         searchB.addActionListener(this);
-        //EventHandler.create(ActionListener.class,RailRoute,"shortestPathSearch");
-
-        //searchB.addActionListener(
-            //(ActionListener)EventHandler.create(ActionListener.class, RailRoute, "shortestPathSearch"));
 
         return fullBox;
     }
@@ -172,11 +163,6 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     public String getToSearchField(){
         return searchField2.getText();
     }
-
-
-    //public void addSearchGoListener(SearchGoListener sGListenerToAdd){
-        //sGListeners.add(sGListenerToAdd);
-    //}
 
     @Override
     public void actionPerformed(ActionEvent e){
