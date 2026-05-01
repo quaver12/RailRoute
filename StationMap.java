@@ -13,16 +13,6 @@ public class StationMap{
     private ArrayList<Graph> colouredLines;
     private ArrayList<Vertex> createdChangeOverVerticies;
 
-    /*
-    * These are 'dummy' verticies that get added to a route (HashMap<Vertex,Vertex>) to embed extra information in it.
-    * Once a route has been calculated (e.g. with shortestPath()), each of these verticies will have the following mappings
-    * in the route HashMap:   
-    */
-    //public Vertex routeStart; // mapped to the first station/vertex of that route
-    //public Vertex routeEnd; // mapped to the final station/vertex of that route
-    //public Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
-    //public Vertex routeChangeovers; // mapped to a vertex with name = to the amount of line changes in the route (as a String)
-
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
     * train/tram lines connecting them.
@@ -296,20 +286,11 @@ public class StationMap{
 
 
         //finally, add extra information and data to the route hashmap
-        //route.put(routeStart,fromStation);
-        //route.put(routeEnd,toStation);
-        //route.put(routeDuration, new Vertex(distanceToSource.get(activeVertex).toString()));
-        //route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString())); // has to be done last
         route.start = fromStation;
         route.end = toStation;
         route.duration = distanceToSource.get(activeVertex);
         route.changeovers = calculateChangeovers(route);
 
-        //route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString())); // has to be done last
-
-
-        //System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
-        //System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
         return route;
     }
 
@@ -334,11 +315,10 @@ public class StationMap{
     *
     * @return a route with the least changes
     */
-    public HashMap<Vertex,Vertex> leastChangeoversPath(){
-        HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>();
-
-        return route;
-    }
+    //public Route leastChangeoversPath(){
+        //Route route = new Route();
+        //return route;
+    //}
 
 }
 
