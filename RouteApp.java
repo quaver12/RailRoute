@@ -1,0 +1,27 @@
+import java.io.File;
+import java.util.*;
+
+public class RouteApp{
+
+    public StationMap activeMap;
+    public Gui mapGui;
+
+    public RouteApp(File mapFile){
+        activeMap = new StationMap(mapFile);
+        mapGui = new Gui(activeMap, this);
+    }
+
+    public void fastestPathSearch(){
+        Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
+        Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
+
+        Route route = activeMap.shortestPath(fromStation, toStation);
+        activeMap.printRoute(route);
+    }
+
+    public void leastRouteChangeoversSearch(){
+        System.out.println("leastRouteChangeoversSearch");
+    }
+
+
+}

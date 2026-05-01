@@ -13,34 +13,22 @@ public class StationMap{
     private ArrayList<Graph> colouredLines;
     private ArrayList<Vertex> createdChangeOverVerticies;
 
-    /*
-    * These are 'dummy' verticies that get added to a route (HashMap<Vertex,Vertex>) to embed extra information in it.
-    * Once a route has been calculated (e.g. with shortestPath()), each of these verticies will have the following mappings
-    * in the route HashMap:   
-    */
-    private Vertex routeStart; // mapped to the first station/vertex of that route
-    private Vertex routeEnd; // mapped to the final station/vertex of that route
-    private Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
-    private Vertex routeChangeovers; // mapped to a vertex with name = to the amount of line changes in the route (as a String)
-
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
     * train/tram lines connecting them.
     *
     * @param filePath the file path to the .csv to be imported into the StationMap
     */
-    public StationMap(String filePath) {
+    public StationMap(File mapData) {
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
         createdChangeOverVerticies = new ArrayList<Vertex>();
 
         //used to identify extra info once a route has been calculated (e.g. shortestPath)
-        routeStart = new Vertex("routeStart");
-        routeEnd = new Vertex("routeEnd");
-        routeDuration = new Vertex("routeDuration");
-        routeDuration = new Vertex("routeChangeovers");
-
-        File mapData = new File(filePath);
+        //routeStart = new Vertex("routeStart");
+        //routeEnd = new Vertex("routeEnd");
+        //routeDuration = new Vertex("routeDuration");
+        //routeDuration = new Vertex("routeChangeovers");
 
         //for future: should I do this using return codes, or should I be throwing exceptions?
         switch(processCsv(mapData)) {
@@ -57,6 +45,27 @@ public class StationMap{
         //printStations();
         //for (Graph g : colouredLines)
             //g.print();
+    }
+
+    /**
+    * Get each station(vertex) that is present in this map
+    *
+    * @return a list of stations in this map
+    */
+    public ArrayList<Vertex> getStations(){
+        return stations;
+    }
+
+    /**
+    * Get the name of each stations that has been added to this map
+    *
+    * @return a list of all stations names in this map
+    */
+    public String[] getStationNames(){
+        String[] arr = new String[stations.size()];
+            for (int i=0 ; i<arr.length; i++)
+                arr[i] = stations.get(i).getName();
+        return arr;
     }
 
     /**
@@ -88,6 +97,8 @@ public class StationMap{
         return null;
     }
 
+
+
     /**
     * Takes a .csv file input and processes it, identifying each station, edge, and coloured Line
     * in it and adding them to to this object (edge format in csv:"station1,station2,journey time"
@@ -96,7 +107,7 @@ public class StationMap{
     * @param f the .csv file containing map data
     * @return 0 on success reading entire file, 1 if one or more lines of the csv have failed to be read in correctly, or -1 on fail
     */
-    private int processCsv(File f){
+    public int processCsv(File f){
         int returnCode = 0;
         try (Scanner fileReader = new Scanner(f)){
 
@@ -186,14 +197,14 @@ public class StationMap{
     *
     * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
     */
-    public void printRoute(HashMap<Vertex,Vertex> route){
-        printRoutePart(route, route.get(routeEnd));
-        System.out.println("Journey from "+route.get(routeStart).getName()+" to "+route.get(routeEnd).getName());
-        System.out.println("Duration: "+route.get(routeDuration).getName()+" minutes with "+route.get(routeChangeovers).getName()+" changeover(s)");
+    public void printRoute(Route route){
+        printRoutePart(route, route.end);
+        System.out.println("Journey from "+route.start.getName()+" to "+route.end.getName());
+        System.out.println("Duration: "+route.duration+" minutes with "+route.changeovers+" changeover(s)");
     }
 
     //only called from printRoute -> just done recursively to flip the way it prints the stations
-    private void printRoutePart(HashMap<Vertex,Vertex> r, Vertex fromStation){
+    private void printRoutePart(Route r, Vertex fromStation){
         if (r.get(fromStation) != null)
             printRoutePart(r, r.get(fromStation));
         System.out.println(" - "+ fromStation.getName());
@@ -211,7 +222,7 @@ public class StationMap{
     * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
     * contains line changes)
     */
-    public HashMap<Vertex,Vertex> shortestPath(Vertex fromStation, Vertex toStation){
+    public Route shortestPath(Vertex fromStation, Vertex toStation){
 
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
@@ -232,7 +243,8 @@ public class StationMap{
         //A trace of each stations that comes before one another used to print route upon algorithm completion.
         //Essentially a singly linked list -> hashmap takes vertex input and ouputs the vertex that came before
         //it in the route -> use that vertex as input the get the vertex that came before, etc. - until result = null
-        HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>(stations.size());
+        //HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>(stations.size());
+        Route route = new Route(stations.size());
 
         //execute Dijkstra's algorithm:
         while (activeVertex != toStation){
@@ -274,21 +286,19 @@ public class StationMap{
 
 
         //finally, add extra information and data to the route hashmap
-        route.put(routeStart,fromStation);
-        route.put(routeEnd,toStation);
-        route.put(routeDuration, new Vertex(distanceToSource.get(activeVertex).toString()));
-        route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString())); // has to be done last
+        route.start = fromStation;
+        route.end = toStation;
+        route.duration = distanceToSource.get(activeVertex);
+        route.changeovers = calculateChangeovers(route);
 
-        //System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
-        //System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
         return route;
     }
 
     //pretty sure this is hugely inefficent, but it should
     //only ever have to be ran once for each route being made
-    private Integer calculateChangeovers(HashMap<Vertex,Vertex> route){
+    private Integer calculateChangeovers(Route route){
         Integer changeovers = 0;
-        Vertex activeVertex = route.get(routeEnd);
+        Vertex activeVertex = route.end;
         while (route.get(activeVertex)!=null){
             for (Vertex v: this.createdChangeOverVerticies)
                 if (0==v.getName().compareTo(activeVertex.getName())){
@@ -305,11 +315,10 @@ public class StationMap{
     *
     * @return a route with the least changes
     */
-    public HashMap<Vertex,Vertex> leastChangeoversPath(){
-        HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>();
-
-        return route;
-    }
+    //public Route leastChangeoversPath(){
+        //Route route = new Route();
+        //return route;
+    //}
 
 }
 

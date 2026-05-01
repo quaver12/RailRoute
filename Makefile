@@ -1,5 +1,5 @@
 JAVAC = javac
-JAVA_FILES = Driver.java Vertex.java Graph.java StationMap.java
+JAVA_FILES = *.java
 
 all: Driver.class
 
