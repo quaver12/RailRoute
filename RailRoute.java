@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 // Questions
 // - this.exampleMethod() or exampleMethod() ?
@@ -31,10 +32,33 @@ public class RailRoute {
     * @param args input arguments
     */
     public static void main (String[] args) {
-        //verify file input
-        File dataFile = new File("Metrolink_times_linecolour.csv");
+        String fileName;
 
-        RouteApp r = new RouteApp(dataFile);
+        //get the csv file path -> either from input args or promt user
+        if(args.length>0)
+            fileName = args[0];
+        else{
+            Scanner userInput = new Scanner(System.in);
+            System.out.println("Please enter file path to map data csv:");
+            fileName = userInput.nextLine();
+        }
+
+        //verify that file's existence
+        File dataFile = new File(fileName);
+        try (Scanner fileVerify = new Scanner(dataFile)){
+            fileVerify.hasNextLine(); // check if FileNotFoundException is thrown
+            RouteApp r = new RouteApp(dataFile);
+
+        }catch(FileNotFoundException e){
+            System.out.println("File not found.");
+        }
     }
-
 }
+
+
+
+
+
+
+
+
