@@ -3,8 +3,9 @@ import java.awt.*;
 import java.util.*;
 
 public class Gui{
-
+    
     public SearchPanel leftBar;
+    public RoutePanel rightBar;
     public RouteApp parent;
 
     public Gui(StationMap map, RouteApp parent){
@@ -15,17 +16,18 @@ public class Gui{
         fullPane.setLayout(new BorderLayout());
 
         JPanel mapPane  = new JPanel();
-        JPanel routePane = new JPanel();
+        //rightBar = new RoutePanel(map.,this);
         leftBar= new SearchPanel(map.getStationNames(),this);
+        rightBar= new RoutePanel(this);
 
 
         leftBar.setPreferredSize(new Dimension(500, 1100));
         mapPane.setPreferredSize(new Dimension(200, 100));
-        routePane.setPreferredSize(new Dimension(200, 100));
+        rightBar.setPreferredSize(new Dimension(200, 100));
 
         fullPane.add(leftBar,BorderLayout.LINE_START);
         fullPane.add(mapPane,BorderLayout.CENTER);
-        fullPane.add(routePane,BorderLayout.LINE_END);
+        fullPane.add(rightBar,BorderLayout.LINE_END);
 
         JButton b = new JButton("Press!"); 
 

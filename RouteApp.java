@@ -3,20 +3,20 @@ import java.util.*;
 
 public class RouteApp{
 
-    StationMap ManchesterMap;
-    Gui mapGui;
+    public StationMap activeMap;
+    public Gui mapGui;
 
     public RouteApp(File mapFile){
-        ManchesterMap = new StationMap(mapFile);
-        mapGui = new Gui(ManchesterMap, this);
+        activeMap = new StationMap(mapFile);
+        mapGui = new Gui(activeMap, this);
     }
 
     public void fastestPathSearch(){
-        Vertex fromStation = ManchesterMap.getStationWithName(mapGui.getFromSearchField());
-        Vertex toStation = ManchesterMap.getStationWithName(mapGui.getToSearchField());
+        Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
+        Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
-        HashMap<Vertex,Vertex> route = ManchesterMap.shortestPath(fromStation, toStation);
-        ManchesterMap.printRoute(route);
+        HashMap<Vertex,Vertex> route = activeMap.shortestPath(fromStation, toStation);
+        activeMap.printRoute(route);
     }
 
     public void leastRouteChangeoversSearch(){

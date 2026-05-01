@@ -18,10 +18,10 @@ public class StationMap{
     * Once a route has been calculated (e.g. with shortestPath()), each of these verticies will have the following mappings
     * in the route HashMap:   
     */
-    private Vertex routeStart; // mapped to the first station/vertex of that route
-    private Vertex routeEnd; // mapped to the final station/vertex of that route
-    private Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
-    private Vertex routeChangeovers; // mapped to a vertex with name = to the amount of line changes in the route (as a String)
+    public Vertex routeStart; // mapped to the first station/vertex of that route
+    public Vertex routeEnd; // mapped to the final station/vertex of that route
+    public Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
+    public Vertex routeChangeovers; // mapped to a vertex with name = to the amount of line changes in the route (as a String)
 
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
