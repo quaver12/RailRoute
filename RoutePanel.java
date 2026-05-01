@@ -16,7 +16,7 @@ class RoutePanel extends JPanel {
     public Gui parent;
     private static String fontName = "Arial";
     private static int fontSize = 30;
-    private HashMap<Vertex,Vertex> route;
+    private Route route;
 
     //top elements
     private JLabel header;

@@ -7,6 +7,7 @@ public class Route extends HashMap<Vertex, Vertex>{
     public Float duration;
     public int changeovers;
 
-    public Route(){
+    public Route(int size){
+        super(size);
     }
 }

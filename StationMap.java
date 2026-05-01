@@ -18,10 +18,10 @@ public class StationMap{
     * Once a route has been calculated (e.g. with shortestPath()), each of these verticies will have the following mappings
     * in the route HashMap:   
     */
-    public Vertex routeStart; // mapped to the first station/vertex of that route
-    public Vertex routeEnd; // mapped to the final station/vertex of that route
-    public Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
-    public Vertex routeChangeovers; // mapped to a vertex with name = to the amount of line changes in the route (as a String)
+    //public Vertex routeStart; // mapped to the first station/vertex of that route
+    //public Vertex routeEnd; // mapped to the final station/vertex of that route
+    //public Vertex routeDuration; // mapped to a vertex with name = to the duration of that route (as a String)
+    //public Vertex routeChangeovers; // mapped to a vertex with name = to the amount of line changes in the route (as a String)
 
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
@@ -35,10 +35,10 @@ public class StationMap{
         createdChangeOverVerticies = new ArrayList<Vertex>();
 
         //used to identify extra info once a route has been calculated (e.g. shortestPath)
-        routeStart = new Vertex("routeStart");
-        routeEnd = new Vertex("routeEnd");
-        routeDuration = new Vertex("routeDuration");
-        routeDuration = new Vertex("routeChangeovers");
+        //routeStart = new Vertex("routeStart");
+        //routeEnd = new Vertex("routeEnd");
+        //routeDuration = new Vertex("routeDuration");
+        //routeDuration = new Vertex("routeChangeovers");
 
         //for future: should I do this using return codes, or should I be throwing exceptions?
         switch(processCsv(mapData)) {
@@ -207,14 +207,14 @@ public class StationMap{
     *
     * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
     */
-    public void printRoute(HashMap<Vertex,Vertex> route){
-        printRoutePart(route, route.get(routeEnd));
-        System.out.println("Journey from "+route.get(routeStart).getName()+" to "+route.get(routeEnd).getName());
-        System.out.println("Duration: "+route.get(routeDuration).getName()+" minutes with "+route.get(routeChangeovers).getName()+" changeover(s)");
+    public void printRoute(Route route){
+        printRoutePart(route, route.end);
+        System.out.println("Journey from "+route.start.getName()+" to "+route.end.getName());
+        System.out.println("Duration: "+route.duration+" minutes with "+route.changeovers+" changeover(s)");
     }
 
     //only called from printRoute -> just done recursively to flip the way it prints the stations
-    private void printRoutePart(HashMap<Vertex,Vertex> r, Vertex fromStation){
+    private void printRoutePart(Route r, Vertex fromStation){
         if (r.get(fromStation) != null)
             printRoutePart(r, r.get(fromStation));
         System.out.println(" - "+ fromStation.getName());
@@ -232,7 +232,7 @@ public class StationMap{
     * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
     * contains line changes)
     */
-    public HashMap<Vertex,Vertex> shortestPath(Vertex fromStation, Vertex toStation){
+    public Route shortestPath(Vertex fromStation, Vertex toStation){
 
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
@@ -253,7 +253,8 @@ public class StationMap{
         //A trace of each stations that comes before one another used to print route upon algorithm completion.
         //Essentially a singly linked list -> hashmap takes vertex input and ouputs the vertex that came before
         //it in the route -> use that vertex as input the get the vertex that came before, etc. - until result = null
-        HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>(stations.size());
+        //HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>(stations.size());
+        Route route = new Route(stations.size());
 
         //execute Dijkstra's algorithm:
         while (activeVertex != toStation){
@@ -295,10 +296,17 @@ public class StationMap{
 
 
         //finally, add extra information and data to the route hashmap
-        route.put(routeStart,fromStation);
-        route.put(routeEnd,toStation);
-        route.put(routeDuration, new Vertex(distanceToSource.get(activeVertex).toString()));
-        route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString())); // has to be done last
+        //route.put(routeStart,fromStation);
+        //route.put(routeEnd,toStation);
+        //route.put(routeDuration, new Vertex(distanceToSource.get(activeVertex).toString()));
+        //route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString())); // has to be done last
+        route.start = fromStation;
+        route.end = toStation;
+        route.duration = distanceToSource.get(activeVertex);
+        route.changeovers = calculateChangeovers(route);
+
+        //route.put(routeChangeovers, new Vertex(calculateChangeovers(route).toString())); // has to be done last
+
 
         //System.out.println("Journey from "+fromStation.getName()+" to "+toStation.getName());
         //System.out.println("Duration: "+distanceToSource.get(activeVertex)+" minutes");
@@ -307,9 +315,9 @@ public class StationMap{
 
     //pretty sure this is hugely inefficent, but it should
     //only ever have to be ran once for each route being made
-    private Integer calculateChangeovers(HashMap<Vertex,Vertex> route){
+    private Integer calculateChangeovers(Route route){
         Integer changeovers = 0;
-        Vertex activeVertex = route.get(routeEnd);
+        Vertex activeVertex = route.end;
         while (route.get(activeVertex)!=null){
             for (Vertex v: this.createdChangeOverVerticies)
                 if (0==v.getName().compareTo(activeVertex.getName())){

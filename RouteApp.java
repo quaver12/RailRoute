@@ -15,7 +15,7 @@ public class RouteApp{
         Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
-        HashMap<Vertex,Vertex> route = activeMap.shortestPath(fromStation, toStation);
+        Route route = activeMap.shortestPath(fromStation, toStation);
         activeMap.printRoute(route);
     }
 
