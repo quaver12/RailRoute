@@ -165,6 +165,15 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         activeSearchField.setText(stationsList.getSelectedValue());
     }
 
+    public String getFromSearchField(){
+        return searchField1.getText();
+    }
+
+    public String getToSearchField(){
+        return searchField2.getText();
+    }
+
+
     //public void addSearchGoListener(SearchGoListener sGListenerToAdd){
         //sGListeners.add(sGListenerToAdd);
     //}

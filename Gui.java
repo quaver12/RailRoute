@@ -36,4 +36,13 @@ public class Gui{
         frame.pack();
         frame.setVisible(true);
     }
+
+    public String getFromSearchField(){
+        return leftBar.getFromSearchField();
+    }
+
+    public String getToSearchField(){
+        return leftBar.getToSearchField();
+    }
+
 }

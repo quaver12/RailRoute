@@ -1,14 +1,22 @@
 import java.io.File;
+import java.util.*;
 
 public class RouteApp{
 
+    StationMap ManchesterMap;
+    Gui mapGui;
+
     public RouteApp(File mapFile){
-        StationMap ManchesterMap = new StationMap(mapFile);
-        Gui mapGui = new Gui(ManchesterMap, this);
+        ManchesterMap = new StationMap(mapFile);
+        mapGui = new Gui(ManchesterMap, this);
     }
 
     public void fastestPathSearch(){
-        System.out.println("shortestpathsearchgo");
+        Vertex fromStation = ManchesterMap.getStationWithName(mapGui.getFromSearchField());
+        Vertex toStation = ManchesterMap.getStationWithName(mapGui.getToSearchField());
+
+        HashMap<Vertex,Vertex> route = ManchesterMap.shortestPath(fromStation, toStation);
+        ManchesterMap.printRoute(route);
     }
 
     public void leastRouteChangeoversSearch(){
