@@ -1,4 +1,6 @@
-import java.util.Scanner;
+import java.io.File;
+import java.io.FileNotFoundException;
+
 // Questions
 // - this.exampleMethod() or exampleMethod() ?
 // - should you wirte javadoc comments for private methods?
@@ -21,7 +23,7 @@ import java.util.Scanner;
 /**
 * Driver
 */
-public class RailRoute{
+public class RailRoute {
 
     /**
     * main method
@@ -29,27 +31,10 @@ public class RailRoute{
     * @param args input arguments
     */
     public static void main (String[] args) {
+        //verify file input
+        File dataFile = new File("Metrolink_times_linecolour.csv");
 
-        StationMap ManchesterMap = new StationMap("Metrolink_times_linecolour.csv");
-        Scanner userIn = new Scanner(System.in);
-        Vertex from=null, to=null;
-
-        Gui testGui = new Gui(ManchesterMap);
-
-        /*
-        //take start and finish user input & validate user input
-        System.out.println("Please enter your starting station:");
-        while(null==(from=ManchesterMap.getStationWithName(userIn.nextLine())))
-            System.out.println("Station not found, please try again:");
-
-        System.out.println("Please enter your final destination:");
-        while(null==(to=ManchesterMap.getStationWithName(userIn.nextLine())))
-            System.out.println("Station not found, please try again:");
-
-        //compute a valid route using an algorithm
-        //print the stops of the route
-        ManchesterMap.printRoute(ManchesterMap.shortestPath(from,to));
-        */
-
+        RouteApp r = new RouteApp(dataFile);
     }
+
 }

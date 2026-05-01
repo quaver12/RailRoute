@@ -29,7 +29,7 @@ public class StationMap{
     *
     * @param filePath the file path to the .csv to be imported into the StationMap
     */
-    public StationMap(String filePath) {
+    public StationMap(File mapData) {
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
         createdChangeOverVerticies = new ArrayList<Vertex>();
@@ -39,8 +39,6 @@ public class StationMap{
         routeEnd = new Vertex("routeEnd");
         routeDuration = new Vertex("routeDuration");
         routeDuration = new Vertex("routeChangeovers");
-
-        File mapData = new File(filePath);
 
         //for future: should I do this using return codes, or should I be throwing exceptions?
         switch(processCsv(mapData)) {

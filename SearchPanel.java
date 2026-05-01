@@ -3,6 +3,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.beans.EventHandler;
 
 
     // LeftBar Todos:
@@ -12,6 +13,7 @@ import java.util.Arrays;
 
 class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyListener, MouseListener{
 
+    public Gui parent;
     private static String fontName = "Arial";
     private static int fontSize = 30;
     //private static Colour
@@ -39,8 +41,13 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     private JRadioButton rb2;
     private JButton searchB;
 
-    public SearchPanel(String[] stations){
+    //public SearchGoListener sGListener;
+    //private ArrayList<SearchGoListener> sGListeners = new ArrayList<SearchGoListener>();
 
+    public SearchPanel(String[] stations, Gui parent){
+        this.parent = parent;
+
+        //sGListener = new SearchGoListener();
         activeSearchFieldColour = new Color(201,229,252);
         this.stations = stations;
         Arrays.sort(this.stations); // make sure in alphabetical
@@ -97,7 +104,7 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
 
     private JScrollPane listPaneSetup(){
 
-        listModel = new DefaultListModel();
+        listModel = new DefaultListModel<String>();
 
         //read data from array into the list model
         for (String s: stations)
@@ -144,6 +151,10 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         rb1.addActionListener(this);
         rb2.addActionListener(this);
         searchB.addActionListener(this);
+        //EventHandler.create(ActionListener.class,RailRoute,"shortestPathSearch");
+
+        //searchB.addActionListener(
+            //(ActionListener)EventHandler.create(ActionListener.class, RailRoute, "shortestPathSearch"));
 
         return fullBox;
     }
@@ -154,6 +165,9 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         activeSearchField.setText(stationsList.getSelectedValue());
     }
 
+    //public void addSearchGoListener(SearchGoListener sGListenerToAdd){
+        //sGListeners.add(sGListenerToAdd);
+    //}
 
     @Override
     public void actionPerformed(ActionEvent e){
@@ -166,8 +180,10 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
             String fromStation = searchField1.getText();
             String toStation = searchField2.getText();
 
-            System.out.println("currentPathPref = "+currentPathPref);
-            System.out.println("Journey from: "+fromStation+" to: "+toStation);
+            if (currentPathPref==0)
+                this.parent.parent.fastestPathSearch();
+            if (currentPathPref==1)
+                this.parent.parent.leastRouteChangeoversSearch();
         }
     }
 

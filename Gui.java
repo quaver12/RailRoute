@@ -5,8 +5,10 @@ import java.util.*;
 public class Gui{
 
     public SearchPanel leftBar;
+    public RouteApp parent;
 
-    public Gui(StationMap map){
+    public Gui(StationMap map, RouteApp parent){
+        this.parent = parent;
         JFrame frame = new JFrame();
 
         JPanel fullPane= new JPanel();
@@ -14,7 +16,7 @@ public class Gui{
 
         JPanel mapPane  = new JPanel();
         JPanel routePane = new JPanel();
-        leftBar= new SearchPanel(map.getStationNames());
+        leftBar= new SearchPanel(map.getStationNames(),this);
 
 
         leftBar.setPreferredSize(new Dimension(500, 1100));

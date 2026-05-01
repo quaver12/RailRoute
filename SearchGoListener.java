@@ -1,4 +1,0 @@
-
-interface SearchGoListener(){
-    void SearchGoRequest();
-}
