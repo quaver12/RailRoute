@@ -20,14 +20,16 @@ import java.util.Scanner;
 // - reduce imports to only required packages
 // - create algorithm to display map of stations
 // - complete leastchangeoverspath
+// - set program "look and feel"
+// - complete all javadoc comments
 
 
 // BUGS
+// - processcsv will fail if there are blank lines in csv
 // - west didsbury to cemetary road -> displays "change to light blue line" twice --> should be fixed but test more
     // - audenshaw to wharfside has same issue
-// - flaw in shortest path logic -> it does the > calculation not taking the linechangeovertime into account, but then adds it afterwards if it's a different line
+// - ashton moss to newbold has large decimal bug
 // - selecting break it stop does in fact break it (no weight value iirc)
-
 
 /**
 * Driver
@@ -41,25 +43,29 @@ public class RailRoute {
     */
     public static void main (String[] args) {
         String fileName;
+        File dataFile;
+        Scanner userInput = new Scanner(System.in);
 
         //get the csv file path -> either from input args or promt user
         if(args.length>0)
             fileName = args[0];
         else{
-            Scanner userInput = new Scanner(System.in);
             System.out.println("Please enter file path to map data csv:");
             fileName = userInput.nextLine();
         }
 
-        //verify that file's existence
-        File dataFile = new File(fileName);
-        try (Scanner fileVerify = new Scanner(dataFile)){
-            fileVerify.hasNextLine(); // check if FileNotFoundException is thrown
-            RouteApp r = new RouteApp(dataFile);
-
-        }catch(FileNotFoundException e){
-            System.out.println("File not found.");
+        while (true){
+            dataFile = new File(fileName);
+            //verify that file's existence
+            try (Scanner fileVerify = new Scanner(dataFile)){
+                fileVerify.hasNextLine(); // check if FileNotFoundException is thrown
+                break;
+            }catch(FileNotFoundException e){
+                System.out.println("File cannot be found, please enter file path again:");
+                fileName = userInput.nextLine();
+            }
         }
+        RouteApp r = new RouteApp(dataFile);
     }
 }
 

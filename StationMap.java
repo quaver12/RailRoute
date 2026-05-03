@@ -231,7 +231,8 @@ public class StationMap{
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
 
-        Integer LINECHANGEPENALTY = 99999*pathType;
+        Integer LINECHANGEPENALTY = 99999*pathType; // if searching for the path with least changes,
+        // apply a penalty to changing lines, during calculation (but then remove it at the end).
 
         Vertex activeVertex = fromStation;
         Graph activeLine = new Graph("Placeholder");

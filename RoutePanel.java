@@ -34,12 +34,12 @@ class RoutePanel extends JPanel {
         this.parent = parent;
 
         //rightBar is broken into three vertical sections:
-        this.header = new JLabel("Once you search for a journey, the route will be displayed here."); // two search bars to select start and finish stations
+        this.header = new JLabel("Please enter start and end stations."); // two search bars to select start and finish stations
         this.header.setFont(bodyFont);
 
         this.listPane = listPaneSetup(); // a list of stations in the middle
         
-        this.footer = new JLabel("Once you search for a journey, extra details will be displayed here."); // a button select the bottom
+        this.footer = new JLabel("Extra details will be displayed here."); // a button select the bottom
         this.footer.setFont(bodyFont);
 
         setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
@@ -58,7 +58,7 @@ class RoutePanel extends JPanel {
 
     private JScrollPane listPaneSetup(){
         listModel = new DefaultListModel<String>();
-        listModel.addElement("bingo");
+        listModel.addElement("Your route will be displayed here.");
 
         routeList = new JList<String>(listModel);
         routeList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
