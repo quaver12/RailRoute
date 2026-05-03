@@ -9,6 +9,10 @@ import java.util.*;
 */
 public class StationMap{
 
+    //constants for searchpath()
+    public static Float FASTEST = 0f; 
+    public static Float LEASTCHANGES = 1f;
+
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
     private ArrayList<Vertex> createdChangeOverVerticies;
@@ -222,10 +226,12 @@ public class StationMap{
     * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
     * contains line changes)
     */
-    public Route shortestPath(Vertex fromStation, Vertex toStation){
+    public Route searchPath(Float pathType, Vertex fromStation, Vertex toStation){
 
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
+
+        Float LINECHANGEPENALTY = 99999*pathType;
 
         Vertex activeVertex = fromStation;
         Graph activeLine = new Graph("Placeholder");
@@ -261,7 +267,7 @@ public class StationMap{
                                 distanceToSource.put(v,newDistanceToSource);
                             }
                         } else {// if a line change is required
-                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME;
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME+LINECHANGEPENALTY;
                             if (distanceToSource.get(v)>newDistanceToSource){
                                 //if a line change is found in the route, add a 'fake' station vertex so when each station is printed,
                                 //the line changes will be too
@@ -297,8 +303,8 @@ public class StationMap{
         //finally, add extra information and data to the route hashmap
         route.start = fromStation;
         route.end = toStation;
-        route.duration = distanceToSource.get(activeVertex);
         route.changeovers = calculateChangeovers(route);
+        route.duration = distanceToSource.get(activeVertex) - ((route.changeovers+1)*LINECHANGEPENALTY);
 
         return route;
     }
@@ -319,14 +325,15 @@ public class StationMap{
         return changeovers-1;
     }
 
-    /**
+    /*
+    /*
     * Same algorithm as shortest path, but changing lines required adding 
     * [an arbitrarily large number] to your time, so it's optimal not to change paths
     *
     * CHANGE ONCE SHORTEST PATH IS WORKING
     *
     * @return a route with the least changes
-    */
+    
     public Route leastChangesPath(Vertex fromStation, Vertex toStation){
         Float LINECHANGEPENALTY = 999999f;
         Float VERYFARAWAY = 99999999f;
@@ -405,6 +412,7 @@ public class StationMap{
         return route;
 
     }
+    */
 
 }
 
