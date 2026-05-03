@@ -21,9 +21,9 @@ public class Gui{
         rightBar= new RoutePanel(this);
 
 
-        leftBar.setPreferredSize(new Dimension(500, 1100));
-        mapPane.setPreferredSize(new Dimension(200, 100));
-        rightBar.setPreferredSize(new Dimension(200, 100));
+        //leftBar.setPreferredSize(new Dimension(500, 1100));
+        //mapPane.setPreferredSize(new Dimension(200, 100));
+        //rightBar.setPreferredSize(new Dimension(200, 100));
 
         fullPane.add(leftBar,BorderLayout.LINE_START);
         fullPane.add(mapPane,BorderLayout.CENTER);

@@ -16,12 +16,16 @@ public class RouteApp{
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
         Route route = activeMap.shortestPath(fromStation, toStation);
-        activeMap.printRoute(route);
+        //activeMap.printRoute(route);
+        displayRouteInfo(route);
     }
 
     public void leastRouteChangeoversSearch(){
         System.out.println("leastRouteChangeoversSearch");
     }
 
+    public void displayRouteInfo (Route r){
+        mapGui.rightBar.updateInfo(r);
+    }
 
 }
