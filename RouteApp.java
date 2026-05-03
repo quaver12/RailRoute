@@ -20,8 +20,13 @@ public class RouteApp{
         displayRouteInfo(route);
     }
 
-    public void leastRouteChangeoversSearch(){
-        System.out.println("leastRouteChangeoversSearch");
+    public void leastChangesSearch(){
+        Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
+        Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
+
+        Route route = activeMap.leastChangesPath(fromStation, toStation);
+        //activeMap.printRoute(route);
+        displayRouteInfo(route);
     }
 
     public void displayRouteInfo (Route r){

@@ -178,7 +178,7 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
             if (currentPathPref==0)
                 this.parent.parent.fastestPathSearch();
             if (currentPathPref==1)
-                this.parent.parent.leastRouteChangeoversSearch();
+                this.parent.parent.leastChangesSearch();
         }
     }
 

@@ -1,5 +1,4 @@
 import java.util.HashMap;
-import java.util.Map;
 
 public class Route extends HashMap<Vertex, Vertex>{
     public Vertex start;

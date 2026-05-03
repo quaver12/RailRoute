@@ -12,13 +12,20 @@ import java.util.Scanner;
 // - unify naming for
 //  - coloured lines
 //  - vertex -> station
-// - change getRouteStart etc to not have getmethods?
 // - Swing ui
 // - evaulate big O of different methods?
 // - adding better returning/tracking of errors
 // - try throw exceptions?
 // - change file read in from using error codes to using exceptions
 // - reduce imports to only required packages
+// - create algorithm to display map of stations
+// - complete leastchangeoverspath
+
+
+// BUGS
+// - west didsbury to cemetary road -> displays "change to light blue line" twice --> should be fixed but test more
+// - flaw in shortest path logic -> it does the > calculation not taking the linechangeovertime into account, but then adds it afterwards if it's a different line
+// - selecting break it stop does in fact break it (no weight value iirc)
 
 
 /**

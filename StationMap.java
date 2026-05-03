@@ -249,25 +249,34 @@ public class StationMap{
         //execute Dijkstra's algorithm:
         while (activeVertex != toStation){
             // update distance to unvisited neighbours
-            for (Graph g: activeVertex.getParentGraphs()) // for each graph the active vertex is a member of
-                for (Vertex v: g.getVerticies()) // and for each vertex of that graph
-                    if (g.adjacent(activeVertex,v) && !visited.get(v)) // if that vertex is adjacent to the active vertex AND unvisited
+            for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
+                for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
+                    if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
+                        if (g==activeLine){//if no line change is requied
                         //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
-                        if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
-                            //then replace it with the new one
-                            if (g!=activeLine){
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v);
+                            if (distanceToSource.get(v)>newDistanceToSource){
+                                //then replace it with the new one
+                                route.put(v,activeVertex);
+                                distanceToSource.put(v,newDistanceToSource);
+                            }
+                        } else {// if a line change is required
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME;
+                            if (distanceToSource.get(v)>newDistanceToSource){
                                 //if a line change is found in the route, add a 'fake' station vertex so when each station is printed,
                                 //the line changes will be too
                                 Vertex changeLinePlaceholder = new Vertex(" ** Take the "+ g.getName() +" line **");
+
                                 route.put(v,changeLinePlaceholder);
                                 route.put(changeLinePlaceholder,activeVertex);
                                 this.createdChangeOverVerticies.add(changeLinePlaceholder);
-                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME);
-                            } else {
-                                route.put(v,activeVertex);
-                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+                                distanceToSource.put(v,newDistanceToSource);
                             }
                         }
+                    }
+                }
+            }
+
 
             //then visit the node with the smallest distance to source among unvisited nodes, ready to begin loop again
             //does not check if adjacent at the moment - consider if it should
@@ -311,14 +320,91 @@ public class StationMap{
     }
 
     /**
-    * WIP
+    * Same algorithm as shortest path, but changing lines required adding 
+    * [an arbitrarily large number] to your time, so it's optimal not to change paths
+    *
+    * CHANGE ONCE SHORTEST PATH IS WORKING
     *
     * @return a route with the least changes
     */
-    //public Route leastChangeoversPath(){
-        //Route route = new Route();
-        //return route;
-    //}
+    public Route leastChangesPath(Vertex fromStation, Vertex toStation){
+        Float LINECHANGEPENALTY = 999999f;
+        Float VERYFARAWAY = 99999999f;
+        Float CHANGEOVERTIME= 2f;
+
+        Vertex activeVertex = fromStation;
+        Graph activeLine = new Graph("Placeholder");
+
+        HashMap<Vertex,Boolean> visited = new HashMap<Vertex,Boolean>(stations.size());
+        for (Vertex v : stations)
+            visited.put(v,false);
+        visited.put(fromStation, true);
+
+        HashMap<Vertex,Float> distanceToSource = new HashMap<Vertex,Float>(stations.size());
+        for (Vertex v : stations)
+            distanceToSource.put(v,VERYFARAWAY);
+        distanceToSource.put(fromStation, 0f);
+
+        //A trace of each stations that comes before one another used to print route upon algorithm completion.
+        //Essentially a singly linked list -> hashmap takes vertex input and ouputs the vertex that came before
+        //it in the route -> use that vertex as input the get the vertex that came before, etc. - until result = null
+        //HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>(stations.size());
+        Route route = new Route(stations.size());
+
+        //execute Dijkstra's algorithm:
+        while (activeVertex != toStation){
+            // update distance to unvisited neighbours
+            for (Graph g: activeVertex.getParentGraphs()) // for each graph the active vertex is a member of
+                for (Vertex v: g.getVerticies()) // and for each vertex of that graph
+                    if (g.adjacent(activeVertex,v) && !visited.get(v)) // if that vertex is adjacent to the active vertex AND unvisited
+                        if (g==activeLine){//if no line change is requied
+                        //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v);
+                            if (distanceToSource.get(v)>newDistanceToSource){
+                                //then replace it with the new one
+                                route.put(v,activeVertex);
+                                distanceToSource.put(v,newDistanceToSource);
+                            }
+                        } else {// if a line change is required
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME+LINECHANGEPENALTY;
+                            if (distanceToSource.get(v)>newDistanceToSource){
+                                //if a line change is found in the route, add a 'fake' station vertex so when each station is printed,
+                                //the line changes will be too
+                                Vertex changeLinePlaceholder = new Vertex(" ** Take the "+ g.getName() +" line **");
+
+                                route.put(v,changeLinePlaceholder);
+                                route.put(changeLinePlaceholder,activeVertex);
+                                this.createdChangeOverVerticies.add(changeLinePlaceholder);
+                                distanceToSource.put(v,newDistanceToSource);
+                            }
+                        }
+
+            //then visit the node with the smallest distance to source among unvisited nodes, ready to begin loop again
+            //does not check if adjacent at the moment - consider if it should
+            //also update activeLine if the colouredLine has changed
+            Float smallestYet = VERYFARAWAY;
+            for (Graph g: colouredLines)
+                for (Vertex v : g.getVerticies())
+                    if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
+                        smallestYet = distanceToSource.get(v);
+                        activeVertex = v;
+                        activeLine = g;
+                    }
+            //finally, mark the newly visited vertex as such
+            visited.put(activeVertex,true);
+        }
+
+
+        //finally, add extra information and data to the route hashmap
+        route.start = fromStation;
+        route.end = toStation;
+        route.changeovers = calculateChangeovers(route);
+
+        route.duration = distanceToSource.get(activeVertex) - (route.changeovers*LINECHANGEPENALTY);
+
+        return route;
+
+    }
 
 }
 
