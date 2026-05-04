@@ -8,7 +8,7 @@ import java.util.*;
 public class GraphPlotter extends JPanel {
 
 
-    ArrayList<Graph> predominantLine;
+    ArrayList<Graph> dedicatedRow;
     ArrayList<ArrayList<Vertex>> grid;
     StationMap map;
     HashMap<Vertex, Boolean> plottedV;
@@ -18,7 +18,7 @@ public class GraphPlotter extends JPanel {
     public GraphPlotter(StationMap mapIn){
 
         map = mapIn;
-        predominantLine = new ArrayList<Graph>();
+        dedicatedRow = new ArrayList<Graph>();
         grid = new ArrayList<ArrayList<Vertex>>();
         grid.add(new ArrayList<Vertex>()); // initialise only 1 row of grid to begin with
 
@@ -38,11 +38,17 @@ public class GraphPlotter extends JPanel {
 
         plotInitialRow(); // plot one initial row
 
-        //now take a plotted vertex
+        //take a plotted & unchecked vertex
         for (Vertex v: map.getStations())
-            if (plottedV.get(v)&&!checkedV.get(v))
-                ;
-
+            if (plottedV.get(v)&&!checkedV.get(v)){
+                //for each unplotted graph from that vertex
+                for (Graph g: v.getParentGraphs())
+                    if (!plottedG.get(g)){
+                    //plot that graph
+                    System.out.println("Plot that graph frfr");
+                    plotGraph(g);
+                    }
+            }
 
     }
 
@@ -63,7 +69,7 @@ public class GraphPlotter extends JPanel {
                     grid.get(row).add(v);
                     break;
                 }
-        predominantLine.add(g);
+        dedicatedRow.add(g);
         //mark each vertex in this graph as plotted
         for (Vertex v:grid.get(row)){
             System.out.println("- "+v.getName());
@@ -72,9 +78,35 @@ public class GraphPlotter extends JPanel {
         plottedG.put(g,true);
     }
 
-    private void addRowAbove(){
+    private void plotGraph(Graph g, int row){
+        //row variable begins as the row that this graph is currently on, and may diverge to a different row
+        //if the line needs to diverge
 
+        //for (each unplotted vertex
+        //add the next vertex -> just has to be adjacent and not already in the list
+        for (int i = 0 ;i<g.getVerticies().size();i++)
+            //locate a unplotted, adjacent (to existing plotted) vertex, not already in the list
+            for (Vertex v: g.getVerticies())
+                if (!plotted.get(v)&&g.adjacent(grid.get(row).get(i),v)&&!grid.get(row).contains(v)){ 
+                    //if this graph doesn't have a dedicated row, add one
+                    if (!dedicatedRow.contains(g)){
+                        dedicatedRow.add(g);
+                        row = dedicatedRow.lastIndexOf(g);
+                        }
+                    //then add the vertex to that dedicated row 
+                grid.get(row).add(v);
+                }
 
     }
+
+
+
+
+
+
+
+
+
+
 
 }
