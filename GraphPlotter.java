@@ -10,7 +10,7 @@ public class GraphPlotter extends JPanel {
 
     ArrayList<Graph> dedicatedRow;
     ArrayList<ArrayList<Vertex>> grid;
-    Vertex PaddingtonStation;
+    Vertex paddingtonStation;
     int graphLength;
     StationMap map;
     HashMap<Vertex, Boolean> plottedV;
@@ -19,7 +19,7 @@ public class GraphPlotter extends JPanel {
 
 
     public GraphPlotter(StationMap mapIn){
-        PaddingtonStation = new Vertex(""); // "dummy" station, just to serve as padding for grid
+        paddingtonStation = new Vertex(""); // "dummy" station, just to serve as padding for grid
         map = mapIn;
         graphLength = 0;
         dedicatedRow = new ArrayList<Graph>();
@@ -98,8 +98,15 @@ public class GraphPlotter extends JPanel {
 
     //private void plotGraph(Graph g, int row){
     private void plotGraph(Graph g, Vertex foundVertex1){
+
+        // absolutely evil method, don't touch it
+
+        if(plottedG.get(g))
+            return;
+
         Vertex foundVertex2 = new Vertex("");
         int foundVertex1XVal;
+        System.out.println("ran: plotGraph("+g.getName()+","+foundVertex1.getName()+")");
 
         //need to identify west leaf specifically ->> generally should help plot the map in visually the right way
         //firstly identify foundVertex1 x value <-- will use to compare further right
@@ -112,11 +119,15 @@ public class GraphPlotter extends JPanel {
         // identify foundvertex1 x value
         foundVertex1XVal = getX(foundVertex1);
 
+        System.out.println("foundVertex1XVal = "+foundVertex1XVal);
+
         //identify a vertex with greater x value, belonging to this graph
         for (ArrayList<Vertex> row: grid)
             for (int i=0;i<row.size();i++)
                 if (g.getVerticies().contains(row.get(i))&&i>foundVertex1XVal)
                     foundVertex2 = row.get(i);
+
+        System.out.println("foundVertex2 identified as: "+foundVertex2.getName());
 
         //traverse from foundVertex2 to a leaf
         boolean foundVertex1Found = false;
@@ -133,10 +144,14 @@ public class GraphPlotter extends JPanel {
                 }
             }
         }
+
+        System.out.println("a leaf was found("+searchVert.getName()+") foundVertex1Found = "+foundVertex1Found);
+
         Vertex westLeaf = new Vertex("");
         if(foundVertex1Found)
             westLeaf = searchVert;
-        else { // traverse the rest of the list until you git a leaf that isn't the east leaf
+        else { // traverse the rest of the list until you get a leaf that isn't the east leaf
+            System.out.println("that was not the west leaf: converting to west leaf");
             for (Vertex v: g.getVerticies())
                 if (g.isLeaf(v)&&v!=searchVert){
                     westLeaf = v;
@@ -145,12 +160,47 @@ public class GraphPlotter extends JPanel {
         }
         System.out.println("plotGraph() ran succesffully -> West Leaf Identified as "+westLeaf.getName());
 
+        //now we have the west leaf identified, we can finally begin to add the vertices of g to the array
+
+        // create a new row for unplotted point to be added to IF ONE DOESNT ALREADY EXIST
+        if (!dedicatedRow.contains(g)){
+            dedicatedRow.add(g); 
+            grid.add(new ArrayList<Vertex>());
+        }
+        int row = dedicatedRow.lastIndexOf(g);
+        // and add the west leaf as element 0 IF IT HASNT BEEN PLOTTED
+        if (!plottedV.get(westLeaf))
+            grid.get(row).add(westLeaf);
+        else
+            grid.get(row).add(paddingtonStation); // if it is plotted, add padding
+
+        seen.clear(); // reduce reuse recyle
+        seen.add(westLeaf);
+
+        searchVert = westLeaf;
+        //then for each vertex in g (IN ORDER)
+        for (int i = 0;i<g.getVerticies().size();i++){
+            //locate the next adjacent & unseen vertex
+            for (Vertex v: g.getVerticies())
+                if(g.adjacent(searchVert,v)&&!seen.contains(v)){
+                    searchVert = v;
+                    break;
+                } // TODO account for leaf?
+            seen.add(searchVert);
+
+            if(!plottedV.get(searchVert)){ // if it isn't plotted,add this vertex to grid row
+                grid.get(row).add(searchVert);
+            }else{ // if it is plotted, we may need to adjust the entire grid to match up rows
+                System.out.println("need to adjust whole grid row. Ich bin kaputt");
+            }
+
+        }
+
+
+
+
 
 /*
-
-        //identify a leaf of g
-        Vertex leaf = new Vertex("");
-
         //row variable begins as the row that this graph is currently on, and may diverge to a different row
         //if the line needs to diverge
         int row = 0;
@@ -161,16 +211,11 @@ public class GraphPlotter extends JPanel {
             for (Vertex v: g.getVerticies())
                 if (!plottedV.get(v)&&g.adjacent(grid.get(row).get(i),v)&&!grid.get(row).contains(v)){ 
                     //if this graph doesn't have a dedicated row, add one
-                    if (!dedicatedRow.contains(g)){
-                        dedicatedRow.add(g);
-                        row = dedicatedRow.lastIndexOf(g);
-                        }
-                    //then add the vertex to that dedicated row 
+                              //then add the vertex to that dedicated row 
                 grid.get(row).add(v);
                 }
 
-        */
-
+*/
     }
 
 
