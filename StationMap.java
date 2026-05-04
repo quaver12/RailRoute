@@ -88,6 +88,12 @@ public class StationMap{
             System.out.println(g.getName());
     }
 
+
+    public ArrayList<Graph> getColouredLines(){
+        return colouredLines;
+    }
+
+
     /**
     * Searches this StationMap for a station with the name stationName and returns it.
     *
@@ -107,9 +113,10 @@ public class StationMap{
         for (Graph g: colouredLines)
             for (Vertex v: g.getVerticies())
                 if (g.adjacent(vertex,v)){
-                    if (neighbourCount == 0)
+                    if (neighbourCount == 0){
                         allowedNeighbour = vertex;
-                    else if (vertex == allowedNeighbour)
+                        neighbourCount++;
+                    } else if (vertex == allowedNeighbour)
                         ;
                     else 
                         return false;

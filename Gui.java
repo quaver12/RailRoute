@@ -17,7 +17,7 @@ public class Gui{
         fullPane.setLayout(new BorderLayout());
 
         leftBar= new SearchPanel(map.getStationNames(),this);
-        mapPane  = new GraphPlotter();
+        mapPane  = new GraphPlotter(map);
         rightBar= new RoutePanel(this);
 
 
