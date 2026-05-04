@@ -49,7 +49,6 @@ public class GraphPlotter extends JPanel {
                 for (Graph g: v.getParentGraphs())
                     if (!plottedG.get(g)){
                         //plot that graph
-                        System.out.println("Plot that graph frfr");
                         plotGraph(g,v);
                         checkedV.put(v,true);
                     }
@@ -115,37 +114,46 @@ public class GraphPlotter extends JPanel {
         //if we did not pass through foundVertex1, then that is the east leaf
         //so traverse for a non-east leaf, leaf
         //either way, we have now found the west leaf (or if there was a problem, then we just use this anyway)
-
-        // identify foundvertex1 x value
-        foundVertex1XVal = getX(foundVertex1);
-
-        System.out.println("foundVertex1XVal = "+foundVertex1XVal);
-
-        //identify a vertex with greater x value, belonging to this graph
-        for (ArrayList<Vertex> row: grid)
-            for (int i=0;i<row.size();i++)
-                if (g.getVerticies().contains(row.get(i))&&i>foundVertex1XVal)
-                    foundVertex2 = row.get(i);
-
-        System.out.println("foundVertex2 identified as: "+foundVertex2.getName());
-
-        //traverse from foundVertex2 to a leaf
-        boolean foundVertex1Found = false;
-        Vertex searchVert = foundVertex2;
+        
+        Vertex searchVert = new Vertex("");
         ArrayList<Vertex> seen = new ArrayList<Vertex>();
-        seen.add(searchVert);
-        while (!g.isLeaf(searchVert)){
-            for (Vertex v: g.getVerticies()){
-                if (g.adjacent(v,searchVert)&&!seen.contains(v)){
-                    searchVert = v;
-                    seen.add(searchVert);
-                    if (searchVert == foundVertex1)
-                        foundVertex1Found = true;
+        boolean foundVertex1Found = false;
+        try { // try and identify a west leaf
+    
+            // identify foundvertex1 x value
+            foundVertex1XVal = getX(foundVertex1);
+
+            System.out.println("foundVertex1XVal = "+foundVertex1XVal);
+
+            //identify a vertex with greater x value, belonging to this graph
+            for (ArrayList<Vertex> row: grid)
+                for (int i=0;i<row.size();i++)
+                    if (g.getVerticies().contains(row.get(i))&&i>foundVertex1XVal)
+                        foundVertex2 = row.get(i);
+
+            System.out.println("foundVertex2 identified as: "+foundVertex2.getName());
+
+            //need to account foudnvertex2
+            //
+            //traverse from foundVertex2 to a leaf
+            //
+            searchVert = foundVertex2;
+            seen.add(searchVert);
+            while (!g.isLeaf(searchVert)){
+                for (Vertex v: g.getVerticies()){
+                    if (g.adjacent(v,searchVert)&&!seen.contains(v)){
+                        searchVert = v;
+                        seen.add(searchVert);
+                        if (searchVert == foundVertex1)
+                            foundVertex1Found = true;
+                    }
                 }
             }
-        }
 
-        System.out.println("a leaf was found("+searchVert.getName()+") foundVertex1Found = "+foundVertex1Found);
+            System.out.println("a leaf was found("+searchVert.getName()+") foundVertex1Found = "+foundVertex1Found);
+        } catch(Exception e){
+            System.out.println("error in finding west leaf-will use any leaf");
+        }
 
         Vertex westLeaf = new Vertex("");
         if(foundVertex1Found)
@@ -158,6 +166,7 @@ public class GraphPlotter extends JPanel {
                     break;
             }
         }
+        
         System.out.println("plotGraph() ran succesffully -> West Leaf Identified as "+westLeaf.getName());
 
         //now we have the west leaf identified, we can finally begin to add the vertices of g to the array
@@ -190,42 +199,35 @@ public class GraphPlotter extends JPanel {
 
             if(!plottedV.get(searchVert)){ // if it isn't plotted,add this vertex to grid row
                 grid.get(row).add(searchVert);
-            }else{ // if it is plotted, we may need to adjust the entire grid to match up rows
-                System.out.println("need to adjust whole grid row. Ich bin kaputt");
-            }
-
-        }
-
-
-
-
-
-/*
-        //row variable begins as the row that this graph is currently on, and may diverge to a different row
-        //if the line needs to diverge
-        int row = 0;
-        //for (each unplotted vertex
-        //add the next vertex -> just has to be adjacent and not already in the list
-        for (int i = 0 ;i<g.getVerticies().size();i++)
-            //locate a unplotted, adjacent (to existing plotted) vertex, not already in the list
-            for (Vertex v: g.getVerticies())
-                if (!plottedV.get(v)&&g.adjacent(grid.get(row).get(i),v)&&!grid.get(row).contains(v)){ 
-                    //if this graph doesn't have a dedicated row, add one
-                              //then add the vertex to that dedicated row 
-                grid.get(row).add(v);
+            }else{ // if it is plotted, we may need to add some padding to make it look nice!
+                System.out.println("may need to adjust whole grid row. Ich bin kaputt");
+                System.out.println("searchVert x = "+i+" plotted x = "+getX(searchVert));
+                if (i<getX(searchVert)){ // if this row is behind the plotted rows
+                    for (int j = 0 ; j< (getX(searchVert)-i) ;j++){ // adjust this row
+                        grid.get(row).add(0,paddingtonStation);
+                        i++;
+                    }
+                }else if (i>getX(searchVert)){ // if the plotted rows are behind this row
+                    for (int j = 0 ; j< (i-getX(searchVert)) ;j++) // adjust everysingle one of the plotted rows
+                        for (ArrayList<Vertex> plottedRow: grid)
+                            if (plottedRow!=grid.get(row))
+                                plottedRow.add(0,paddingtonStation);
                 }
 
-*/
+                System.out.println("adjusted!");
+                System.out.println("searchVert x = "+i+" plotted x = "+getX(searchVert));
+            }
+            plottedV.put(searchVert,true);
+        }
+        plottedG.put(g,true);
+
+        for (ArrayList<Vertex>printRow:grid){
+            System.out.println("NewGrid:");
+            for (Vertex v: printRow)
+                System.out.printf("%s, ",v.getName());
+            System.out.println("");
+        }
+
     }
-
-
-
-
-
-
-
-
-
-
 
 }
