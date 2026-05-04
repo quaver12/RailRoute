@@ -101,6 +101,23 @@ public class StationMap{
         return null;
     }
 
+    public boolean isLeaf(Vertex vertex){
+        Vertex allowedNeighbour = new Vertex("placeholder");
+        int neighbourCount = 0;
+        for (Graph g: colouredLines)
+            for (Vertex v: g.getVerticies())
+                if (g.adjacent(vertex,v)){
+                    if (neighbourCount == 0)
+                        allowedNeighbour = vertex;
+                    else if (vertex == allowedNeighbour)
+                        ;
+                    else 
+                        return false;
+                }
+        if (neighbourCount != 1) 
+            return false;
+        return true;
+    }
 
 
     /**
@@ -231,7 +248,7 @@ public class StationMap{
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
 
-        Integer LINECHANGEPENALTY = 99999*pathType; // if searching for the path with least changes,
+        Integer lineChangePenalty = 99999*pathType; // if searching for the path with least changes,
         // apply a penalty to changing lines, during calculation (but then remove it at the end).
 
         Vertex activeVertex = fromStation;
@@ -268,7 +285,7 @@ public class StationMap{
                                 distanceToSource.put(v,newDistanceToSource);
                             }
                         } else {// if a line change is required
-                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME+LINECHANGEPENALTY;
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME+lineChangePenalty;
                             if (distanceToSource.get(v)>newDistanceToSource){
                                 //if a line change is found in the route, add a 'fake' station vertex so when each station is printed,
                                 //the line changes will be too
@@ -305,7 +322,7 @@ public class StationMap{
         route.start = fromStation;
         route.end = toStation;
         route.changeovers = calculateChangeovers(route);
-        route.duration = distanceToSource.get(activeVertex) - ((route.changeovers+1)*LINECHANGEPENALTY);
+        route.duration = distanceToSource.get(activeVertex) - ((route.changeovers+1)*lineChangePenalty);
 
         return route;
     }

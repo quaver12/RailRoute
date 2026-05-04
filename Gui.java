@@ -6,6 +6,7 @@ public class Gui{
     
     public SearchPanel leftBar;
     public RoutePanel rightBar;
+    public GraphPlotter mapPane;
     public RouteApp parent;
 
     public Gui(StationMap map, RouteApp parent){
@@ -15,9 +16,8 @@ public class Gui{
         JPanel fullPane= new JPanel();
         fullPane.setLayout(new BorderLayout());
 
-        JPanel mapPane  = new JPanel();
-        //rightBar = new RoutePanel(map.,this);
         leftBar= new SearchPanel(map.getStationNames(),this);
+        mapPane  = new GraphPlotter();
         rightBar= new RoutePanel(this);
 
 
@@ -28,8 +28,6 @@ public class Gui{
         fullPane.add(leftBar,BorderLayout.LINE_START);
         fullPane.add(mapPane,BorderLayout.CENTER);
         fullPane.add(rightBar,BorderLayout.LINE_END);
-
-        JButton b = new JButton("Press!"); 
 
         frame.setContentPane(fullPane);
         //chooserPane.add(b);

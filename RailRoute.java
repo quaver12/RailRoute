@@ -30,6 +30,7 @@ import java.util.Scanner;
     // - audenshaw to wharfside has same issue
 // - ashton moss to newbold has large decimal bug
 // - selecting break it stop does in fact break it (no weight value iirc)
+// - on initial execution, available stations is blank
 
 /**
 * Driver
