@@ -201,14 +201,22 @@ public class GraphPlotter extends JPanel {
                 grid.get(row).add(searchVert);
             }else{ // if it is plotted, we may need to add some padding to make it look nice!
                 System.out.println("may need to adjust whole grid row. Ich bin kaputt");
+                System.out.println("current vert = "+searchVert.getName());
+                //for (ArrayList<Vertex>test:grid)
+                    //System.out.printf("%s",test.get(getX(searchVert)));
                 System.out.println("searchVert x = "+i+" plotted x = "+getX(searchVert));
+
                 if (i<getX(searchVert)){ // if this row is behind the plotted rows
-                    for (int j = 0 ; j< (getX(searchVert)-i) ;j++){ // adjust this row
+
+                    int offset = (getX(searchVert)-i);
+                    for (int j = 0 ; j<offset;j++){ // adjust this row
                         grid.get(row).add(0,paddingtonStation);
                         i++;
                     }
+
                 }else if (i>getX(searchVert)){ // if the plotted rows are behind this row
-                    for (int j = 0 ; j< (i-getX(searchVert)) ;j++) // adjust everysingle one of the plotted rows
+                    int offset = i-getX(searchVert);
+                    for (int j = 0 ; j< offset;j++) // adjust everysingle one of the plotted rows
                         for (ArrayList<Vertex> plottedRow: grid)
                             if (plottedRow!=grid.get(row))
                                 plottedRow.add(0,paddingtonStation);
