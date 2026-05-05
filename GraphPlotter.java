@@ -31,7 +31,6 @@ public class GraphPlotter extends JPanel {
                                                                                           // row: x x x s s s s x
         dedicatedRow = new ArrayList<Graph>();                                            // keep track of which row belongs to which graph
 
-
         // Track which verticies have been plotted so far, and which graphs have been fully plotted so far
         //plottedV = new HashMap<Vertex, Boolean>();
         //for (Vertex v: map.getStations())
@@ -48,7 +47,8 @@ public class GraphPlotter extends JPanel {
 
         grid.add(new ArrayList<Vertex>());
         plotInitialRow(); // plot one initial row
-
+    
+        printGrid();
         // My algorithm logic to take graphs(line) and map each vertex onto a plane:
         //
         // step 1 sort and add   -> sort each graph into lists and add them as rows to the grid (the whole method only works because the graphs are lines)
@@ -60,12 +60,43 @@ public class GraphPlotter extends JPanel {
         //
         //
         //
-        //
-        //
-        //
-        //
-        //
-        //
+        // STEP1 -> sort and add
+
+        for (Graph g:map.getColouredLines()){                                            // for each graph present in the map
+            if (!dedicatedRow.contains(g)){                                             // if this graph has not yet been plotted
+                for(ArrayList<Vertex>referenceRow: grid)                                // for each already plotted graph (row list)
+                    if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=2){          // if that row and g have at least 2 elements in common
+                        plotGraph(g,referenceRow);                                      // plot graph in reference to that row
+                    }
+
+            //if we get to the end a g is still unplotted, do it again for a row with at least 1 element in common
+            //
+            //
+            //
+            //
+            //if it's still un plotted ,just plot it in relation to row 0
+
+            }
+            break;
+        }
+
+
+
+        printGrid();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         //take a plotted & unchecked vertex
         /*
@@ -82,6 +113,40 @@ public class GraphPlotter extends JPanel {
             */
         //repeat from that top for to here, until there are no plotted, unchecked vertices
 
+    }
+
+    private void plotGraph(Graph g, ArrayList<Vertex>referenceRow){
+
+        grid.add(new ArrayList<Vertex>());
+        ArrayList<Vertex> sortedList = getSortedListInRelationTo(g, referenceRow);
+
+        dedicatedRow.add(g);
+
+        int row = dedicatedRow.lastIndexOf(g);
+        for(Vertex v:sortedList)
+            grid.get(row).add(v);
+
+    }
+
+
+    private int commonElementCount(Object[] arr1, Object[] arr2){
+        int count = 0;
+        for(Object i : arr1)
+            for(Object j : arr2)
+                if(i==j)
+                    count++;
+        return count;
+
+    }
+
+    private void printGrid(){
+        //for (ArrayList<Vertex>printRow: grid){
+        for (int i=0;i<grid.size();i++){
+            System.out.printf("row %d:",i);
+            for (Vertex v: grid.get(i))
+                System.out.printf("%s, ",v.getName());
+            System.out.println("");
+        }
     }
 
     private void plotInitialRow(){
@@ -107,12 +172,12 @@ public class GraphPlotter extends JPanel {
         //mark each vertex in this graph as plotted
         for (Vertex v:grid.get(row)){
             System.out.println("- "+v.getName());
-            plottedV.put(v,true);
+            //plottedV.put(v,true);
         }
-        plottedG.put(g,true);
+        //plottedG.put(g,true);
     }
 
-
+/*
     public int getX(Vertex v){
         for (ArrayList<Vertex> row: grid)
             for (int i=0;i<row.size();i++)
@@ -121,8 +186,9 @@ public class GraphPlotter extends JPanel {
                 }
         return -1;
     }
+    */
 
-
+/*
     //private void plotGraph(Graph g, int row){
     private void plotGraph(Graph g, Vertex foundVertex1){
 
@@ -265,7 +331,7 @@ public class GraphPlotter extends JPanel {
         }
 
     }
-
+*/
 
     /**
      * Assuming graph is a straight line, this method gets a sorted list of its vertices. 
@@ -281,8 +347,8 @@ public class GraphPlotter extends JPanel {
         boolean foundLSV = false;
 
         //locate two vertices that both graphToSort & referenceList contain -> use these to decide direction of sortedList
-        Vertex lesserSharedVert = new Vertex ("");
-        Vertex greaterSharedVert = new Vertex ("");
+        Vertex lesserSharedVert = new Vertex ("null");
+        Vertex greaterSharedVert = new Vertex ("null");
 
         for (Vertex v: graphToSort.getVerticies())
             if(referenceList.contains(v)){
