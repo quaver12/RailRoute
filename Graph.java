@@ -153,4 +153,27 @@ public class Graph{
             System.out.printf("\n");
         }
     }
+
+
+    public boolean isLeaf(Vertex vertex){
+        Vertex allowedNeighbour = new Vertex("placeholder");
+        int neighbourCount = 0;
+        for (Vertex v: getVerticies())
+            if (adjacent(vertex,v)){
+                if (neighbourCount == 0){
+                    allowedNeighbour = vertex;
+                    neighbourCount++;
+                } else if (vertex == allowedNeighbour)
+                    ;
+                else 
+                    return false;
+            }
+        if (neighbourCount != 1) 
+            return false;
+        return true;
+    }
+
+
+
+
 }

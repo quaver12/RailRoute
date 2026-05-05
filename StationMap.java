@@ -9,6 +9,10 @@ import java.util.*;
 */
 public class StationMap{
 
+    //constants for searchpath()
+    public static Integer FASTEST = 0; 
+    public static Integer LEASTCHANGES = 1;
+
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
     private ArrayList<Vertex> createdChangeOverVerticies;
@@ -84,6 +88,12 @@ public class StationMap{
             System.out.println(g.getName());
     }
 
+
+    public ArrayList<Graph> getColouredLines(){
+        return colouredLines;
+    }
+
+
     /**
     * Searches this StationMap for a station with the name stationName and returns it.
     *
@@ -97,6 +107,24 @@ public class StationMap{
         return null;
     }
 
+    public boolean isLeaf(Vertex vertex){
+        Vertex allowedNeighbour = new Vertex("placeholder");
+        int neighbourCount = 0;
+        for (Graph g: colouredLines)
+            for (Vertex v: g.getVerticies())
+                if (g.adjacent(vertex,v)){
+                    if (neighbourCount == 0){
+                        allowedNeighbour = vertex;
+                        neighbourCount++;
+                    } else if (vertex == allowedNeighbour)
+                        ;
+                    else 
+                        return false;
+                }
+        if (neighbourCount != 1) 
+            return false;
+        return true;
+    }
 
 
     /**
@@ -222,10 +250,13 @@ public class StationMap{
     * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
     * contains line changes)
     */
-    public Route shortestPath(Vertex fromStation, Vertex toStation){
+    public Route searchPath(Integer pathType, Vertex fromStation, Vertex toStation){
 
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
+
+        Integer lineChangePenalty = 99999*pathType; // if searching for the path with least changes,
+        // apply a penalty to changing lines, during calculation (but then remove it at the end).
 
         Vertex activeVertex = fromStation;
         Graph activeLine = new Graph("Placeholder");
@@ -249,25 +280,34 @@ public class StationMap{
         //execute Dijkstra's algorithm:
         while (activeVertex != toStation){
             // update distance to unvisited neighbours
-            for (Graph g: activeVertex.getParentGraphs()) // for each graph the active vertex is a member of
-                for (Vertex v: g.getVerticies()) // and for each vertex of that graph
-                    if (g.adjacent(activeVertex,v) && !visited.get(v)) // if that vertex is adjacent to the active vertex AND unvisited
+            for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
+                for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
+                    if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
+                        if (g==activeLine){//if no line change is requied
                         //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
-                        if (distanceToSource.get(v)>distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)){
-                            //then replace it with the new one
-                            if (g!=activeLine){
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v);
+                            if (distanceToSource.get(v)>newDistanceToSource){
+                                //then replace it with the new one
+                                route.put(v,activeVertex);
+                                distanceToSource.put(v,newDistanceToSource);
+                            }
+                        } else {// if a line change is required
+                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME+lineChangePenalty;
+                            if (distanceToSource.get(v)>newDistanceToSource){
                                 //if a line change is found in the route, add a 'fake' station vertex so when each station is printed,
                                 //the line changes will be too
                                 Vertex changeLinePlaceholder = new Vertex(" ** Take the "+ g.getName() +" line **");
+
                                 route.put(v,changeLinePlaceholder);
                                 route.put(changeLinePlaceholder,activeVertex);
                                 this.createdChangeOverVerticies.add(changeLinePlaceholder);
-                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME);
-                            } else {
-                                route.put(v,activeVertex);
-                                distanceToSource.put(v,distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v));
+                                distanceToSource.put(v,newDistanceToSource);
                             }
                         }
+                    }
+                }
+            }
+
 
             //then visit the node with the smallest distance to source among unvisited nodes, ready to begin loop again
             //does not check if adjacent at the moment - consider if it should
@@ -288,8 +328,8 @@ public class StationMap{
         //finally, add extra information and data to the route hashmap
         route.start = fromStation;
         route.end = toStation;
-        route.duration = distanceToSource.get(activeVertex);
         route.changeovers = calculateChangeovers(route);
+        route.duration = distanceToSource.get(activeVertex) - ((route.changeovers+1)*lineChangePenalty);
 
         return route;
     }
@@ -309,17 +349,6 @@ public class StationMap{
         }
         return changeovers-1;
     }
-
-    /**
-    * WIP
-    *
-    * @return a route with the least changes
-    */
-    //public Route leastChangeoversPath(){
-        //Route route = new Route();
-        //return route;
-    //}
-
 }
 
 

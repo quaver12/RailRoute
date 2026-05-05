@@ -8,6 +8,7 @@ public class RouteApp{
 
     public RouteApp(File mapFile){
         activeMap = new StationMap(mapFile);
+
         mapGui = new Gui(activeMap, this);
     }
 
@@ -15,13 +16,22 @@ public class RouteApp{
         Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
-        Route route = activeMap.shortestPath(fromStation, toStation);
-        activeMap.printRoute(route);
+        Route route = activeMap.searchPath(StationMap.FASTEST,fromStation, toStation);
+        //activeMap.printRoute(route);
+        displayRouteInfo(route);
     }
 
-    public void leastRouteChangeoversSearch(){
-        System.out.println("leastRouteChangeoversSearch");
+    public void leastChangesSearch(){
+        Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
+        Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
+
+        Route route = activeMap.searchPath(StationMap.LEASTCHANGES,fromStation, toStation);
+        //activeMap.printRoute(route);
+        displayRouteInfo(route);
     }
 
+    public void displayRouteInfo (Route r){
+        mapGui.rightBar.updateInfo(r);
+    }
 
 }
