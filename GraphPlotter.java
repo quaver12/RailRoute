@@ -11,7 +11,7 @@ public class GraphPlotter extends JPanel {
     ArrayList<Graph> dedicatedRow;
     ArrayList<ArrayList<Vertex>> grid;
     Vertex paddingtonStation;
-    int graphLength;
+    //int graphLength;
     StationMap map;
     //HashMap<Vertex, Boolean> plottedV;
     //HashMap<Graph, Boolean> plottedG;
@@ -47,58 +47,72 @@ public class GraphPlotter extends JPanel {
 
         grid.add(new ArrayList<Vertex>());
         plotInitialRow(); // plot one initial row
-    
+
         printGrid();
-        // My algorithm logic to take graphs(line) and map each vertex onto a plane:
-        //
-        // step 1 sort and add   -> sort each graph into lists and add them as rows to the grid (the whole method only works because the graphs are lines)
+
+        // My algorithm logic to take graphs and place each vertex onto a plane - takes advantage of the fact the graphs are lines and assumes that is the case.
+
+        // step 1 sort and add   -> sort each graph into lists and add them as rows to the grid        
         // step 2 match and pad  -> match duplicate stations across rows & add padding so they are all in the same columns
         // step 3 eliminate bad  -> eliminate duplicate copies of stations -> keep only the station in the lowest row
-        //
-        //
-        //
-        //
-        //---------------- STEP1: sort and add -------------------
+
+        //---------------- STEP 1: sort and add -------------------
 
         for (Graph g:map.getColouredLines()){                                                       // for each graph present in the map
             if (!dedicatedRow.contains(g)){                                                         // if this graph has not yet been plotted
                 for(ArrayList<Vertex>referenceRow: grid)                                            // for each already plotted graph (row list)
                     if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=2){  // if that row and g have at least 2 elements in common
-                        plotGraph(g,referenceRow);                                              // plot graph in reference to that row
+                        plotGraph(g,referenceRow);                                                  // plot graph in reference to that row
                         break;
                     }
             if (!dedicatedRow.contains(g)){                                                         // if this graph has still not been plotted
-                 for(ArrayList<Vertex>referenceRow: grid)                                           //do above process again, but just settle for a
+                 for(ArrayList<Vertex>referenceRow: grid)                                           // do above process again, but just settle for a
                     if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=1){  // row with 1 element in common
                         plotGraph(g,referenceRow);
                         break;
                 }
             }
             if (!dedicatedRow.contains(g))                                                          // if this graph has still not been plotted
-                plotGraph(g,grid.get(0));                                                           // just plot it in relation to grid 0
+                plotGraph(g,grid.get(0));                                                           // just plot it in relation to grid[0]
             }
         }
-
-
         printGrid();
 
+        //---------------- STEP 2: match and pad -------------------
 
+        // add padding before & between stations
+        for (ArrayList<Vertex> row1 : grid)
+            for (int i=0 ;i<row1.size(); i++)
+                for (ArrayList<Vertex> row2 : grid)
+                    if (row2!=row1)
+                        for (int j=0 ;j<row2.size(); j++)
+                            if ((row1.get(i)==row2.get(j))&&row1.get(i)!=paddingtonStation)
+                                if (j>i){
+                                    int offset = (j-i);
+                                    //add padding
+                                    for(int n=0; n<offset; n++){
+                                        row1.add(i,paddingtonStation);
+                                    }
+                                }
 
+        // append extra padding to make all rows the same length  -> could be removed to save space? For the minute, helps clarity
+        //
+        int gridLength = 0;                                      // identify the longest row
+        //
+        for (ArrayList<Vertex>row: grid)
+            if (row.size() > gridLength)
+                gridLength = row.size();
 
-        //take a plotted & unchecked vertex
-        /*
-        for (Vertex v: map.getStations())
-            if (plottedV.get(v)&&!checkedV.get(v)){
-                //for each unplotted graph from that vertex
-                for (Graph g: v.getParentGraphs())
-                    if (!plottedG.get(g)){
-                        //plot that graph
-                        plotGraph(g,v);
-                        checkedV.put(v,true);
-                    }
-            }
-            */
-        //repeat from that top for to here, until there are no plotted, unchecked vertices
+        int extraRequired;
+        for (ArrayList<Vertex> row : grid){
+            extraRequired = (gridLength-row.size());
+            for(int i=0; i<extraRequired ; i++)
+                row.add(row.size(),paddingtonStation);
+        }
+
+        System.out.println("gridLength = "+gridLength);
+        printGrid();
+        //---------------- STEP 3: eliminate bad -------------------
 
     }
 
@@ -115,7 +129,7 @@ public class GraphPlotter extends JPanel {
 
     }
 
-
+    // Returns the number of elements that are shared between object lists arr1&2
     private int commonElementCount(Object[] arr1, Object[] arr2){
         int count = 0;
         for(Object i : arr1)
@@ -125,28 +139,35 @@ public class GraphPlotter extends JPanel {
         return count;
     }
 
-    private void printGrid(){
+
+    public void printGrid(){
         System.out.println("Key:");
         for (int i = 0 ; i<map.getStations().size();i++)
             System.out.println(" - "+i+" = "+map.getStations().get(i).getName());
         for (int i=grid.size()-1;i>=0;i--){
-            for (Vertex v: grid.get(i))
-                System.out.printf("%s, ",map.getStations().lastIndexOf(v));
-            System.out.println(" -- row "+i+": "+dedicatedRow.get(i).getName());
+            for (Vertex v: grid.get(i)){
+                if (v == paddingtonStation)
+                    System.out.printf(" x,");
+                else
+                    System.out.printf("%s,",map.getStations().lastIndexOf(v));
+            }
+            System.out.println(" -- row "+i+": "+dedicatedRow.get(i).getName()+ " Length: "+grid.get(i).size());
         }
     }
+
 
     private void plotInitialRow(){
         int row = 0;
         Graph g = map.getColouredLines().get(0);
-        Vertex leaf = new Vertex("");
+
+        Vertex leaf = new Vertex("");                                                   //identifies aleaf within the graph
         for (Vertex v: g.getVerticies())
             if (g.isLeaf(v)){
                 leaf = v;
                 break;
             }
         grid.get(row).add(leaf);
-        // add the next vertex -> just has to be adjacent and not already in the list
+                                                                // add the next vertex -> just has to be adjacent and not already in the list
         for (int i = 0 ;i<g.getVerticies().size();i++)
             for (Vertex v: g.getVerticies())
                 if (g.adjacent(grid.get(row).get(i),v)&&!grid.get(row).contains(v)){
@@ -155,13 +176,7 @@ public class GraphPlotter extends JPanel {
                 }
 
         dedicatedRow.add(g);
-        graphLength += g.getVerticies().size();
-        //mark each vertex in this graph as plotted
-        for (Vertex v:grid.get(row)){
-            System.out.println("- "+v.getName());
-            //plottedV.put(v,true);
-        }
-        //plottedG.put(g,true);
+        //graphLength += g.getVerticies().size();
     }
 
 /*
@@ -323,10 +338,12 @@ public class GraphPlotter extends JPanel {
     /**
      * Assuming graph is a straight line, this method gets a sorted list of its vertices. 
      * It uses another sorted list as reference to estimate which direction the graph will face.
+     * Does not guarantee a graph that is oriented the correct direction, but will always return a 
+     * a sorted list.
      *
-     * @param graphToSort
-     * @param referenceList 
-     * @return
+     * @param graphToSort a graph that is assumed to be a straight line
+     * @param referenceList an already sorted list that the sort uses to orientate itself
+     * @return a sorted list of the graph's vertex elements
      */
     public ArrayList<Vertex> getSortedListRelativeTo(Graph graphToSort, ArrayList<Vertex> referenceList){
 
@@ -334,8 +351,8 @@ public class GraphPlotter extends JPanel {
         boolean foundLSV = false;
 
         //locate two vertices that both graphToSort & referenceList contain -> use these to decide direction of sortedList
-        Vertex lesserSharedVert = new Vertex ("null");
-        Vertex greaterSharedVert = new Vertex ("null");
+        Vertex lesserSharedVert = new Vertex ("");
+        Vertex greaterSharedVert = new Vertex ("");
 
         for (Vertex v: graphToSort.getVerticies())
             if(referenceList.contains(v)){
