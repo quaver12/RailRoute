@@ -58,29 +58,26 @@ public class GraphPlotter extends JPanel {
         //
         //
         //
-        //
-        //
-        // STEP1 -> sort and add
+        //---------------- STEP1: sort and add -------------------
 
-        for (Graph g:map.getColouredLines()){                                            // for each graph present in the map
-            if (!dedicatedRow.contains(g)){                                             // if this graph has not yet been plotted
-                for(ArrayList<Vertex>referenceRow: grid){                                // for each already plotted graph (row list)
-                    System.out.println("gothere");
-                    if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=2){          // if that row and g have at least 2 elements in common
+        for (Graph g:map.getColouredLines()){                                                       // for each graph present in the map
+            if (!dedicatedRow.contains(g)){                                                         // if this graph has not yet been plotted
+                for(ArrayList<Vertex>referenceRow: grid)                                            // for each already plotted graph (row list)
+                    if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=2){  // if that row and g have at least 2 elements in common
                         System.out.println("g2");
-                        plotGraph(g,referenceRow);                                      // plot graph in reference to that row
+                            plotGraph(g,referenceRow);                                              // plot graph in reference to that row
                         break;
                     }
+            if (!dedicatedRow.contains(g)){                                                         // if this graph has still not been plotted
+                 for(ArrayList<Vertex>referenceRow: grid)                                           //do above process again, but just settle for a
+                    if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=1){  // row with 1 element in common
+                        System.out.println("g2");
+                            plotGraph(g,referenceRow);
+                        break;
                 }
-
-            //if we get to the end a g is still unplotted, do it again for a row with at least 1 element in common
-            //
-            //
-            //
-            //
-            //if it's still un plotted ,just plot it in relation to row 0
-
-                break; // temp to run once
+            }
+            if (!dedicatedRow.contains(g))                                                          // if this graph has still not been plotted
+                plotGraph(g,grid.get(0));                                                           // just plot it in relation to grid 0
             }
         }
 
