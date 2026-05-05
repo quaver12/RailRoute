@@ -64,15 +64,13 @@ public class GraphPlotter extends JPanel {
             if (!dedicatedRow.contains(g)){                                                         // if this graph has not yet been plotted
                 for(ArrayList<Vertex>referenceRow: grid)                                            // for each already plotted graph (row list)
                     if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=2){  // if that row and g have at least 2 elements in common
-                        System.out.println("g2");
-                            plotGraph(g,referenceRow);                                              // plot graph in reference to that row
+                        plotGraph(g,referenceRow);                                              // plot graph in reference to that row
                         break;
                     }
             if (!dedicatedRow.contains(g)){                                                         // if this graph has still not been plotted
                  for(ArrayList<Vertex>referenceRow: grid)                                           //do above process again, but just settle for a
                     if (commonElementCount(referenceRow.toArray(),g.getVerticies().toArray())>=1){  // row with 1 element in common
-                        System.out.println("g2");
-                            plotGraph(g,referenceRow);
+                        plotGraph(g,referenceRow);
                         break;
                 }
             }
@@ -107,7 +105,7 @@ public class GraphPlotter extends JPanel {
     private void plotGraph(Graph g, ArrayList<Vertex>referenceRow){
         System.out.println("plotting graph");
         grid.add(new ArrayList<Vertex>());
-        ArrayList<Vertex> sortedList = getSortedListInRelationTo(g, referenceRow);
+        ArrayList<Vertex> sortedList = getSortedListRelativeTo(g, referenceRow);
 
         dedicatedRow.add(g);
 
@@ -125,16 +123,16 @@ public class GraphPlotter extends JPanel {
                 if(i==j)
                     count++;
         return count;
-
     }
 
     private void printGrid(){
-        //for (ArrayList<Vertex>printRow: grid){
-        for (int i=0;i<grid.size();i++){
-            System.out.printf("row %d:",i);
+        System.out.println("Key:");
+        for (int i = 0 ; i<map.getStations().size();i++)
+            System.out.println(" - "+i+" = "+map.getStations().get(i).getName());
+        for (int i=grid.size()-1;i>=0;i--){
             for (Vertex v: grid.get(i))
-                System.out.printf("%s, ",v.getName());
-            System.out.println("");
+                System.out.printf("%s, ",map.getStations().lastIndexOf(v));
+            System.out.println(" -- row "+i+": "+dedicatedRow.get(i).getName());
         }
     }
 
@@ -330,7 +328,7 @@ public class GraphPlotter extends JPanel {
      * @param referenceList 
      * @return
      */
-    public ArrayList<Vertex> getSortedListInRelationTo(Graph graphToSort, ArrayList<Vertex> referenceList){
+    public ArrayList<Vertex> getSortedListRelativeTo(Graph graphToSort, ArrayList<Vertex> referenceList){
 
         Vertex searchVert = new Vertex("");
         boolean foundLSV = false;
