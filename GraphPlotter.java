@@ -13,36 +13,62 @@ public class GraphPlotter extends JPanel {
     Vertex paddingtonStation;
     int graphLength;
     StationMap map;
-    HashMap<Vertex, Boolean> plottedV;
-    HashMap<Graph, Boolean> plottedG;
-    HashMap<Vertex, Boolean> checkedV;
+    //HashMap<Vertex, Boolean> plottedV;
+    //HashMap<Graph, Boolean> plottedG;
+    //HashMap<Vertex, Boolean> checkedV;
 
 
     public GraphPlotter(StationMap mapIn){
-        paddingtonStation = new Vertex(""); // "dummy" station, just to serve as padding for grid
+
+        paddingtonStation = new Vertex("x"); // "dummy" station, just to serve as padding for grid
         map = mapIn;
-        graphLength = 0;
-        dedicatedRow = new ArrayList<Graph>();
-        grid = new ArrayList<ArrayList<Vertex>>();
-        grid.add(new ArrayList<Vertex>()); // initialise only 1 row of grid to begin with
+
+        grid = new ArrayList<ArrayList<Vertex>>();                                        //this grid will hold the x&y location of each vertex: e.g.:
+                                                                                          //  x = dummy station(paddington) s = a station
+                                                                                          // row: x x s x x x x x
+                                                                                          // row: s s x x x x x x 
+                                                                                          // row: x x s s x x x s
+                                                                                          // row: x x x s s s s x
+        dedicatedRow = new ArrayList<Graph>();                                            // keep track of which row belongs to which graph
+
 
         // Track which verticies have been plotted so far, and which graphs have been fully plotted so far
-        plottedV = new HashMap<Vertex, Boolean>();
-        for (Vertex v: map.getStations())
-            plottedV.put(v,false);
+        //plottedV = new HashMap<Vertex, Boolean>();
+        //for (Vertex v: map.getStations())
+        //    plottedV.put(v,false);
 
-        plottedG = new HashMap<Graph, Boolean>();
-        for (Graph g: map.getColouredLines())
-            plottedG.put(g,false);
+        //plottedG = new HashMap<Graph, Boolean>();
+        //for (Graph g: map.getColouredLines())
+        //    plottedG.put(g,false);
 
         // Track which verticies have been checked by program (program will only stop when there are not unchecked verticies)
-        checkedV = new HashMap<Vertex, Boolean>();
-        for (Vertex v: map.getStations())
-            checkedV.put(v,false);
+        //checkedV = new HashMap<Vertex, Boolean>();
+        //for (Vertex v: map.getStations())
+        //    checkedV.put(v,false);
 
+        grid.add(new ArrayList<Vertex>());
         plotInitialRow(); // plot one initial row
 
+        // My algorithm logic to take graphs(line) and map each vertex onto a plane:
+        //
+        // step 1 sort and add   -> sort each graph into lists and add them as rows to the grid (the whole method only works because the graphs are lines)
+        // step 2 match and pad  -> match duplicate stations across rows & add padding so they are all in the same columns
+        // step 3 eliminate bad  -> eliminate duplicate copies of stations -> keep only the station in the lowest row
+        //
+        //
+        //
+        //
+        //
+        //
+        //
+        //
+        //
+        //
+        //
+        //
+
         //take a plotted & unchecked vertex
+        /*
         for (Vertex v: map.getStations())
             if (plottedV.get(v)&&!checkedV.get(v)){
                 //for each unplotted graph from that vertex
@@ -53,6 +79,7 @@ public class GraphPlotter extends JPanel {
                         checkedV.put(v,true);
                     }
             }
+            */
         //repeat from that top for to here, until there are no plotted, unchecked vertices
 
     }
@@ -74,6 +101,7 @@ public class GraphPlotter extends JPanel {
                     grid.get(row).add(v);
                     break;
                 }
+
         dedicatedRow.add(g);
         graphLength += g.getVerticies().size();
         //mark each vertex in this graph as plotted
