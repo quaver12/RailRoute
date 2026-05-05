@@ -8,6 +8,7 @@ public class RouteApp{
 
     public RouteApp(File mapFile){
         activeMap = new StationMap(mapFile);
+
         mapGui = new Gui(activeMap, this);
     }
 

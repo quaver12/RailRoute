@@ -6,7 +6,7 @@ public class Gui{
     
     public SearchPanel leftBar;
     public RoutePanel rightBar;
-    public GraphPlotter mapPane;
+    public GraphPanel mapPane;
     public RouteApp parent;
 
     public Gui(StationMap map, RouteApp parent){
@@ -17,7 +17,7 @@ public class Gui{
         fullPane.setLayout(new BorderLayout());
 
         leftBar= new SearchPanel(map.getStationNames(),this);
-        mapPane  = new GraphPlotter(map);
+        mapPane  = new GraphPanel(map);
         rightBar= new RoutePanel(this);
 
         //leftBar.setPreferredSize(new Dimension(500, 1100));

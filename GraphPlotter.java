@@ -5,8 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
 
-public class GraphPlotter extends JPanel {
-
+public class GraphPlotter {
 
     ArrayList<Graph> dedicatedRow;
     ArrayList<ArrayList<Vertex>> grid;
@@ -27,10 +26,9 @@ public class GraphPlotter extends JPanel {
  
         dedicatedRow = new ArrayList<Graph>();                            // keep track of which row belongs to which graph
 
-        constructGrid();
+        constructGrid();  // maps each station onto the grid based on nearby stations
 
     }
-
 
     private void constructGrid(){
 
