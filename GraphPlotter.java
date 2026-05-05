@@ -238,4 +238,90 @@ public class GraphPlotter extends JPanel {
 
     }
 
+
+    /**
+     * Assuming graph is a straight line, this method gets a sorted list of its vertices. 
+     * It uses another sorted list as reference to estimate which direction the graph will face.
+     *
+     * @param graphToSort
+     * @param referenceList 
+     * @return
+     */
+    public ArrayList<Vertex> getSortedListInRelationTo(Graph graphToSort, ArrayList<Vertex> referenceList){
+
+        Vertex searchVert = new Vertex("");
+        boolean foundLSV = false;
+
+        //locate two vertices that both graphToSort & referenceList contain -> use these to decide direction of sortedList
+        Vertex lesserSharedVert = new Vertex ("");
+        Vertex greaterSharedVert = new Vertex ("");
+
+        for (Vertex v: graphToSort.getVerticies())
+            if(referenceList.contains(v)){
+                lesserSharedVert=v;
+                break;
+            }
+        for (Vertex v: graphToSort.getVerticies())
+            if(referenceList.contains(v)&&v!=lesserSharedVert){
+                greaterSharedVert=v;
+                break;
+            }
+
+        //account for if they don't contain 2 elements
+        //throw error if at least 2 points not shared?
+ 
+        //ensure that greaterSharedVert has a higher x value in the reference list than the lesser shared vert
+        int lesserSharedVertX = referenceList.indexOf(lesserSharedVert);
+        int greaterSharedVertX = referenceList.indexOf(greaterSharedVert);
+        if (lesserSharedVertX>greaterSharedVertX){
+            Vertex temp = greaterSharedVert;
+            greaterSharedVert=lesserSharedVert;
+            lesserSharedVert=temp;
+        }
+
+        // WILL HAVE INTERESTING BEHAVIOUR IF SEARCH STARTS ON LEAF
+        //now traverse from greaterSharedVert to a leaf
+        searchVert = greaterSharedVert;                                    //start at greaterSharedVert
+        ArrayList<Vertex> seen = new ArrayList<Vertex>();                  //keep track of which verticies have been searched
+        seen.add(searchVert);                                              //
+        while (!graphToSort.isLeaf(searchVert)){                           //
+            for (Vertex v: graphToSort.getVerticies()){                    //for every vertex in graph graphToSort
+                if (graphToSort.adjacent(v,searchVert)&&!seen.contains(v)){//find an adjacent vertex (to the current search vert) that you haven't yet seen
+                    searchVert = v;                                        //move to that vertex
+                    seen.add(searchVert);                                  //mark the newly visited vertex as seen
+                    if (searchVert == lesserSharedVert)                    //and check if you passed lesserSharedVert during your travels
+                        foundLSV = true;                                   //
+                }
+            }                                                              //on completetion we should now have a leaf, and know if we passed 
+        }                                                                  //lesserShared vert on the way
+
+        //System.out.println("a leaf was found("+searchVert.getName()+") foundVertex1Found = "+foundVertex1Found);
+        Vertex westLeaf = new Vertex("");
+        if(foundLSV)                                                   // if we did find the lesserSharedVert, then the leaf we've just
+            westLeaf = searchVert;                                     // found is the west leaf
+        else {                                                         // if we didn't pass the lesserSharedVert - the leaf we found must be the east leaf
+            for (Vertex v: graphToSort.getVerticies())                 // so traverse the rest of the graph
+                if (graphToSort.isLeaf(v)&&v!=searchVert){             // and find the only other leaf
+                    westLeaf = v;                                      // we'll assume that's the west leaf
+                    break;
+            }
+        }
+
+        //Now traverse all of graphToSort from the west Leaf to another leaf, adding each vertex to the sorted graph
+        //
+        searchVert = westLeaf;                                             //start at westLeaf
+        seen.clear();                                                      //keep track of which verticies have been searched (reduce reuse recyle)
+        seen.add(searchVert);                                              //
+        while (!graphToSort.isLeaf(searchVert)||(searchVert==westLeaf)){   //
+            for (Vertex v: graphToSort.getVerticies()){                    //for every vertex in graph graphToSort
+                if (graphToSort.adjacent(v,searchVert)&&!seen.contains(v)){//find an adjacent vertex (to the current search vert) that you haven't yet seen
+                    searchVert = v;                                        //move to that vertex
+                    seen.add(searchVert);                                  //mark the newly visited vertex as seen
+                }
+            }                                                              //on completetion seen should now = an ordered list of graphToSort
+        }                                                                  //from west to east leaf
+
+        return seen;
+    }
+
 }

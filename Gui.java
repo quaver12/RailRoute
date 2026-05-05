@@ -20,7 +20,6 @@ public class Gui{
         mapPane  = new GraphPlotter(map);
         rightBar= new RoutePanel(this);
 
-
         //leftBar.setPreferredSize(new Dimension(500, 1100));
         //mapPane.setPreferredSize(new Dimension(200, 100));
         //rightBar.setPreferredSize(new Dimension(200, 100));
