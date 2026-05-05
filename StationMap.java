@@ -107,7 +107,6 @@ public class StationMap{
         return null;
     }
 
-
     public boolean adjacent(Vertex v1, Vertex v2){
         for (Graph g: getColouredLines())
             if (g.adjacent(v1,v2))
