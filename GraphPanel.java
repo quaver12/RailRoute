@@ -12,9 +12,12 @@ public class GraphPanel extends JPanel{
     StationMap map;
     float offset = 2f;
 
+    HashMap<Vertex,Point> vertexLocations; // hashmap of each vertex to an actual x y coodinate
+
     public GraphPanel(StationMap mapIn){
         plotter = new GraphPlotter(mapIn);
         map = mapIn;
+        vertexLocations = new HashMap<Vertex,Point>();
 
         size = this.getSize();
         System.out.println("This graph panel has dimensions: "+getHeight()+"x"+getWidth());
@@ -27,15 +30,18 @@ public class GraphPanel extends JPanel{
         Graphics2D g2d = (Graphics2D) g;
 
         Point p = new Point(0,0);
-        float x=0f ,y=0f;
+        int x=0 ,y=0;
 
         for (Vertex v:map.getStations()){
             if((p = plotter.getPosition(v))!=null){
-                x = (offset+p.x())/((2f*offset)+(float)plotter.getGridWidth())*(float)getHeight();
-                y = (offset+p.y())/((2f*offset)+(float)plotter.getGridHeight())*(float)getHeight();
+                x = (int)((offset+p.x())/((2f*offset)+(float)plotter.getGridWidth())*(float)getHeight());
+                y = (int)((offset+p.y())/((2f*offset)+(float)plotter.getGridHeight())*(float)getHeight());
             }
-            System.out.println("g2d.drawOval("+x+","+y+",30,30");
-            g2d.drawOval((int)x,(int)y,15,15);
+            vertexLocations.put(v,new Point(x,y));
+        }
+
+        for (Vertex v:map.getStations()){
+            g2d.drawOval(vertexLocations.get(v).x(),vertexLocations.get(v).y(),15,15);
         }
 
     }
