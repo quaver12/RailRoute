@@ -20,8 +20,6 @@ public class GraphPanel extends JPanel{
         vertPos = new HashMap<Vertex,Point>();
 
         size = this.getSize();
-        System.out.println("This graph panel has dimensions: "+getHeight()+"x"+getWidth());
-
     }
 
     @Override
@@ -31,10 +29,10 @@ public class GraphPanel extends JPanel{
         Graphics2D g2d = (Graphics2D) g;
 
         calculatePositions();
-        //draw them onto the panel
-        drawEdges(g2d);
+        drawSimpleEdges(g2d);
         drawVerticies(g2d);
     }
+
 
     private void calculatePositions(){
         Point p = new Point(0,0);
@@ -60,7 +58,7 @@ public class GraphPanel extends JPanel{
 
 
     //simple color draw edges atm
-    private void drawEdges(Graphics2D g2d){
+    private void drawSimpleEdges(Graphics2D g2d){
         BasicStroke stroke = new BasicStroke(5);
         g2d.setStroke(stroke);
         g2d.setColor(Color.GRAY);
@@ -72,8 +70,48 @@ public class GraphPanel extends JPanel{
                         g2d.drawLine(vertPos.get(v1).x(),vertPos.get(v1).y(),vertPos.get(v2).x(),vertPos.get(v2).y());
     }
 
+    private void drawColoredEdges(Graphics2D g2d){
+        float lineThickness = 5;
+        BasicStroke stroke = new BasicStroke(lineThickness);
+                                                                                 //when drawing coloured lines between the stations we'll need to 
+                                                                                 //offset the y value of the line a little amount to see each line being drawn
+        int linesDrawn=0;
+
+        g2d.setStroke(stroke);
+        g2d.setColor(Color.GRAY);
 
 
+        for (Vertex v1 : map.getStations()){
+            int lineAmt = v1.getParentGraphs().size();
+            float yOffset = ((lineThickness/2)*(float)((lineAmt/2)-1));
+            for (Vertex v2 : map.getStations()){
+                linesDrawn = 0;
+                if (map.adjacent(v1,v2)){
+                    float v1Y = vertPos.get(v1).y()-yOffset;
+                    float v2Y = vertPos.get(v2).y()-yOffset;
+                    int newV1Y = (int) (v1Y+(linesDrawn*lineThickness));
+                    int newV2Y = (int) (v2Y+(linesDrawn*lineThickness));
+                    g2d.drawLine(vertPos.get(v1).x(),newV1Y,vertPos.get(v2).x(),newV1Y);
+                    linesDrawn++;
+                }
+            }
+        }
+/*
+
+        for(Graph g : map.getColouredLines())
+            for(Vertex v1: g.getVerticies()){
+                int lineAmt = v1.getParentGraphs().size();
+                yOffset = vertPos.get(v1).y()-((lineThickness/2)*((lineAmt/2)-1));
+                for(Vertex v2: g.getVerticies()){
+                    linesDrawn = 0;
+                    if (g.adjacent(v1,v2)){
+
+                        g2d.drawLine(vertPos.get(v1).x(),vertPos.get(v1).y(),vertPos.get(v2).x(),vertPos.get(v2).y());
+                    }
+                }
+            }
+        */
+    }
 
 
 
