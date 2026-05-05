@@ -112,7 +112,19 @@ public class GraphPlotter extends JPanel {
 
         System.out.println("gridLength = "+gridLength);
         printGrid();
+
+
         //---------------- STEP 3: eliminate bad -------------------
+
+        for (ArrayList<Vertex> row1 : grid)
+            for (Vertex v1: row1)
+                for (ArrayList<Vertex> row2 : grid)
+                    if (row2!=row1)
+                        for (int i=0 ;i<row2.size();i++)
+                            if ((v1==row2.get(i))&&(v1!=paddingtonStation))
+                                row2.set(i,paddingtonStation);
+
+        printGrid();
 
     }
 
