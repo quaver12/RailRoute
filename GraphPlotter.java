@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
 
+record Point(int x, int y) {}
+
 public class GraphPlotter {
 
     ArrayList<Graph> dedicatedRow;
@@ -125,6 +127,24 @@ public class GraphPlotter {
         for(Vertex v:sortedList)
             grid.get(row).add(v);
 
+    }
+
+    public int getGridHeight(){
+        return (grid.size());
+    }
+
+    public int getGridWidth(){
+        return grid.get(0).size();
+    }
+
+    public Point getPosition(Vertex v){
+        for (int i=0;i<grid.size();i++)
+            for (int j=0;j<grid.get(i).size();j++)
+                if (grid.get(i).get(j)==v){
+                    Point p = new Point(j,i);
+                    return p;
+            }
+        return null;
     }
 
     // Returns the number of elements that are shared between object lists arr1&2
@@ -265,3 +285,5 @@ public class GraphPlotter {
     }
 
 }
+
+

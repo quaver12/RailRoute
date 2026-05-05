@@ -34,6 +34,8 @@ public class Gui{
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
         frame.pack();
         frame.setVisible(true);
+
+        mapPane.repaint();
     }
 
     public String getFromSearchField(){
