@@ -38,6 +38,8 @@ public class GraphPanel extends JPanel{
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
 
+
+        System.out.println("painting");
         Graphics2D g2d = (Graphics2D) g;
 
         calculatePositions();
@@ -69,6 +71,7 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawVerticies(Graphics2D g2d){
+        System.out.println("drawingVerticies");
         int d=20;
         int vX=0;
         int vY=0;
@@ -92,6 +95,7 @@ public class GraphPanel extends JPanel{
         //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
     }
 
+    /*
     //https://docs.oracle.com/javase/tutorial/2d/advanced/transforming.html
     private void drawVerticalString(Graphics2D g2d, String s, int x, int y){
             System.out.println("drawVerticalString("+s+", "+x+", "+y);
@@ -107,6 +111,25 @@ public class GraphPanel extends JPanel{
             //g2d.drawString(s, x, y);
             g2d.setTransform(saveTransform); // restore the previous transform
     }
+    */
+    //https://docs.oracle.com/javase/tutorial/2d/advanced/transforming.html
+    private void drawVerticalString(Graphics2D g2d, String s, int x, int y){
+            //System.out.println("drawVerticalString("+s+", "+x+", "+y);
+            // this method is really inefficient and feels a bit hacy, but does get the job done
+            // if I get more time, try and write a different one
+
+            AffineTransform saveTransform = g2d.getTransform(); // save the previous transform
+            AffineTransform rotateTransform = new AffineTransform();
+            rotateTransform.setToRotation(Math.toRadians(270), x, y);
+
+            g2d.setTransform(rotateTransform); // restore the previous transform
+            //AffineTransform perpendicular = new AffineTransform();
+            g2d.drawString(s, x, y+580);
+            //g2d.drawString(s, x, y);
+            //g2d.drawString(s, x, y);
+            g2d.setTransform(saveTransform); // restore the previous transform
+    }
+
 
     //simple color draw edges atm
     private void drawSimpleEdges(Graphics2D g2d){
@@ -201,15 +224,13 @@ public class GraphPanel extends JPanel{
 
     }
 
-    public void highlightVertex(Vertex v){
-        if (highlightedVertex1==v){
-            if(highlightedVertex2!=v){
-                highlightedVertex2 = v;
-            }
-        } else{
-            highlightedVertex1=v;
-        }
+    public void highlightVertex1(Vertex v){
+        highlightedVertex1 = v;
+        repaint();
+    }
 
+    public void highlightVertex2(Vertex v){
+        highlightedVertex2 = v;
         repaint();
     }
 

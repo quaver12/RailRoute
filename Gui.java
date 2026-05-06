@@ -35,7 +35,7 @@ public class Gui{
         frame.pack();
         frame.setVisible(true);
 
-        mapPane.repaint();
+        //mapPane.repaint();
     }
 
     public String getFromSearchField(){

@@ -168,11 +168,11 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         Vertex sF1Vertex = this.parent.parent.activeMap.getStationWithName(searchField1.getText());
         Vertex sF2Vertex = this.parent.parent.activeMap.getStationWithName(searchField2.getText());
         if (sF1Vertex != null){
-            this.parent.mapPane.highlightVertex(sF1Vertex);
+            this.parent.mapPane.highlightVertex1(sF1Vertex);
             System.out.println("highlighted a vertex! (sf1)");
         }
         if (sF2Vertex != null){
-            this.parent.mapPane.highlightVertex(sF2Vertex);
+            this.parent.mapPane.highlightVertex2(sF2Vertex);
             System.out.println("highlighted a vertex! (sf1)");
         }
     }
