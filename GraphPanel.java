@@ -89,44 +89,23 @@ public class GraphPanel extends JPanel{
             vY = vertPos.get(v).y();         // get x&y positions of station
             g2d.fillOval(vX-(d/2),vY-(d/2),d,d);                      // draw each station as a circle
             //
-            drawVerticalString(g2d, v.getName(), vX-d, vY-d);          // add the station name just above
+            drawVerticalString(g2d, v.getName(), vX+(d/2), vY-d);          // add the station name just above
             //g2d.drawString(v.getName(), vX-d, vY-d);          // add the station name just above
         }
         //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
     }
 
-    /*
-    //https://docs.oracle.com/javase/tutorial/2d/advanced/transforming.html
+
+
+
     private void drawVerticalString(Graphics2D g2d, String s, int x, int y){
-            System.out.println("drawVerticalString("+s+", "+x+", "+y);
-            // this method is really inefficient and feels a bit hacy, but does get the job done
-            // if I get more time, try and write a different one
-
             AffineTransform saveTransform = g2d.getTransform(); // save the previous transform
-            AffineTransform rotateTransform = saveTransform.getQuadrantRotateInstance(3,x,y);
 
-            g2d.setTransform(rotateTransform); // restore the previous transform
-            //AffineTransform perpendicular = new AffineTransform();
-            g2d.drawString(s, x, y+580);
-            //g2d.drawString(s, x, y);
-            g2d.setTransform(saveTransform); // restore the previous transform
-    }
-    */
-    //https://docs.oracle.com/javase/tutorial/2d/advanced/transforming.html
-    private void drawVerticalString(Graphics2D g2d, String s, int x, int y){
-            //System.out.println("drawVerticalString("+s+", "+x+", "+y);
-            // this method is really inefficient and feels a bit hacy, but does get the job done
-            // if I get more time, try and write a different one
+            g2d.translate(x,y);              //transform and rotate the entire grid to where you want the text drawn
+            g2d.rotate(-Math.PI / 2);
 
-            AffineTransform saveTransform = g2d.getTransform(); // save the previous transform
-            AffineTransform rotateTransform = new AffineTransform();
-            rotateTransform.setToRotation(Math.toRadians(270), x, y);
+            g2d.drawString(s, 0, 0);         //0,0 will now be where you want the text drawn
 
-            g2d.setTransform(rotateTransform); // restore the previous transform
-            //AffineTransform perpendicular = new AffineTransform();
-            g2d.drawString(s, x, y+580);
-            //g2d.drawString(s, x, y);
-            //g2d.drawString(s, x, y);
             g2d.setTransform(saveTransform); // restore the previous transform
     }
 
