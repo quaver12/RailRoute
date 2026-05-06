@@ -16,6 +16,7 @@ public class GraphPanel extends JPanel{
 
     Vertex highlightedVertex1;
     Vertex highlightedVertex2;
+    Route highlightedRoute;
 
     //Graphics2D g2d;
 
@@ -31,6 +32,7 @@ public class GraphPanel extends JPanel{
 
         highlightedVertex1 = null;
         highlightedVertex2 = null;
+        highlightedRoute = null;
 
     }
 
@@ -38,8 +40,6 @@ public class GraphPanel extends JPanel{
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
 
-
-        System.out.println("painting");
         Graphics2D g2d = (Graphics2D) g;
 
         calculatePositions();
@@ -48,6 +48,7 @@ public class GraphPanel extends JPanel{
         drawVerticies(g2d);
 
         drawHighlightedVertices(g2d);
+        drawHighlightedRoute(g2d);
 
         g2d.dispose();
 
@@ -94,8 +95,6 @@ public class GraphPanel extends JPanel{
         }
         //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
     }
-
-
 
 
     private void drawVerticalString(Graphics2D g2d, String s, int x, int y){
@@ -213,5 +212,18 @@ public class GraphPanel extends JPanel{
         repaint();
     }
 
+
+    private void drawHighlightedRoute(Graphics2D g2d){
+        if(this.highlightedRoute==null)
+            return;
+        Vertex activeV = highlightedRoute.start;
+        System.out.println("highlighting route!");
+
+    }
+
+    public void highlightRoute(Route r){
+        this.highlightedRoute=r;
+        repaint();
+    }
 
 }
