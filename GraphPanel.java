@@ -18,8 +18,6 @@ public class GraphPanel extends JPanel{
     Vertex highlightedVertex2;
     Route highlightedRoute;
 
-    //Graphics2D g2d;
-
     HashMap<Vertex,Point> vertPos; // hashmap of each vertex to an actual x y coodinate
 
     public GraphPanel(StationMap mapIn){
@@ -184,20 +182,22 @@ public class GraphPanel extends JPanel{
         int d=30;
         int vX = 0 ;
         int vY = 0 ;
-        g2d.setColor(Color.WHITE);
         System.out.println("highlightVertex called!");
         Vertex v;
+
+        g2d.setColor(Color.WHITE);
 
         if (null!=(v = highlightedVertex1)){
             vX = vertPos.get(v).x();
             vY = vertPos.get(v).y();
             g2d.fillOval(vX-(d/2),vY-(d/2),d,d);
         }
-
         if (null!=(v = highlightedVertex2)){
             vX = vertPos.get(v).x();
             vY = vertPos.get(v).y();
+            g2d.setColor(Color.WHITE);
             g2d.fillOval(vX-(d/2),vY-(d/2),d,d);
+
         }
 
     }
@@ -214,15 +214,26 @@ public class GraphPanel extends JPanel{
 
 
     private void drawHighlightedRoute(Graphics2D g2d){
-        if(this.highlightedRoute==null)
-            return;
-        Vertex activeV = highlightedRoute.start;
-        System.out.println("highlighting route!");
+        if(this.highlightedRoute==null)  //highlightedRoute be null when this class is constructed, 
+            return;                      //so this ensures this method will not run the first time round
+        Vertex v1 = highlightedRoute.end;  // route has to be traversed backwards
+        Vertex v2 = highlightedRoute.get(v1);
 
+        while (v2!=highlightedRoute.start){
+            try{
+                drawSimpleLinesBetween(g2d, v1, v2);
+                v1 = v2;
+                v2 = highlightedRoute.get(v2);
+            }catch(NullPointerException e){ // this will be thrown whenever the route entry is just a "change lines" label
+                //v2 will be a line change tag
+                v2 = highlightedRoute.get(v2); // skip v2 to the next entry
+                //and change the line colour
+            }
+        }
     }
 
     public void highlightRoute(Route r){
-        this.highlightedRoute=r;
+        this.highlightedRoute = r;
         repaint();
     }
 
