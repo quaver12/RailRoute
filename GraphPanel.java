@@ -4,6 +4,7 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
+import java.lang.reflect.*;
 
 public class GraphPanel extends JPanel{
 
@@ -50,13 +51,12 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawVerticies(Graphics2D g2d){
-        g2d.setColor(Color.BLUE);
+        g2d.setColor(Color.BLACK);
         int d = 20;
         for (Vertex v:map.getStations()){
             g2d.fillOval(vertPos.get(v).x()-(d/2),vertPos.get(v).y()-(d/2),d,d);
         }
     }
-
 
     //simple color draw edges atm
     private void drawSimpleEdges(Graphics2D g2d){
@@ -72,7 +72,7 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawColouredEdges(Graphics2D g2d){
-        float lineThickness = 5;
+        float lineThickness = 10;
         BasicStroke stroke = new BasicStroke(lineThickness);
 
         g2d.setStroke(stroke);
@@ -104,10 +104,29 @@ public class GraphPanel extends JPanel{
             int newV2Y = (int) (v2Y+(i*lineThickness));    // each time you do
 
             //change colour depending on which graph is being drawn?
+            setBestMatchingColour(g2d,commonGraphs.get(i).getName());
             g2d.drawLine(vertPos.get(v1).x(),newV1Y,vertPos.get(v2).x(),newV2Y);
 
         }
     }
+
+
+    private void setBestMatchingColour(Graphics2D g2d, String in){
+        for (int i = 0 ; i<in.length() ; i++){
+            try{
+                Field field = Class.forName("java.awt.Color").getField(in.substring(i));
+                Color color = (Color)field.get(null);
+                g2d.setColor(color);
+                return;
+            } catch (Exception e) {
+                ;
+            } 
+        g2d.setColor(Color.BLACK);
+        }
+    }
+
+
+
 
     private void drawSimpleLinesBetween(Vertex v1, Vertex v2, Graphics2D g2d){
         g2d.drawLine(vertPos.get(v1).x(),vertPos.get(v1).y(),vertPos.get(v2).x(),vertPos.get(v2).y());
