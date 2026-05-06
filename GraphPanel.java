@@ -45,7 +45,9 @@ public class GraphPanel extends JPanel{
         for (Vertex v:map.getStations()){
             if((p = plotter.getPosition(v))!=null){
                 x = (int)((offset+p.x())/((2f*offset)+(float)plotter.getGridWidth())*(float)getHeight());
-                y = (int)((offset+p.y())/((2f*offset)+(float)plotter.getGridHeight())*(float)getHeight());
+                y = (int)((offset+p.y())/((2f*offset)+(float)plotter.getGridHeight())*(float)getWidth());
+                //x = (int)((p.x())/((float)plotter.getGridWidth())*(float)getHeight());
+                //y = (int)((p.y())/((float)plotter.getGridHeight())*(float)getHeight());
             }
             vertPos.put(v,new Point(x,y));
         }
