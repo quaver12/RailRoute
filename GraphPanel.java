@@ -12,7 +12,7 @@ public class GraphPanel extends JPanel{
     GraphPlotter plotter;  // handles the logic of turning the graphs to points on a plane
     Dimension size;
     StationMap map;
-    float offset = 2f;
+    float offset = 1f;
 
     HashMap<Vertex,Point> vertPos; // hashmap of each vertex to an actual x y coodinate
 
@@ -44,10 +44,8 @@ public class GraphPanel extends JPanel{
         // calculate the x and y positions on the screen of every vertex
         for (Vertex v:map.getStations()){
             if((p = plotter.getPosition(v))!=null){
-                x = (int)((offset+p.x())/((2f*offset)+(float)plotter.getGridWidth())*(float)getHeight());
-                y = (int)((offset+p.y())/((2f*offset)+(float)plotter.getGridHeight())*(float)getWidth());
-                //x = (int)((p.x())/((float)plotter.getGridWidth())*(float)getHeight());
-                //y = (int)((p.y())/((float)plotter.getGridHeight())*(float)getHeight());
+                x = (int)((offset+p.x())/(offset+(float)plotter.getGridWidth())*(float)getWidth());
+                y = (int)((offset+p.y())/(offset+(float)plotter.getGridHeight())*(float)getHeight());
             }
             vertPos.put(v,new Point(x,y));
         }
