@@ -14,6 +14,9 @@ public class GraphPanel extends JPanel{
     StationMap map;
     float offset = 1f;
 
+    Vertex highlightedVertex1;
+    Vertex highlightedVertex2;
+
     Graphics2D g2d;
 
     HashMap<Vertex,Point> vertPos; // hashmap of each vertex to an actual x y coodinate
@@ -24,6 +27,10 @@ public class GraphPanel extends JPanel{
         vertPos = new HashMap<Vertex,Point>();
 
         size = this.getSize();
+
+        highlightedVertex1 = null;
+        highlightedVertex2 = null;
+
     }
 
     @Override
@@ -36,6 +43,9 @@ public class GraphPanel extends JPanel{
         //drawSimpleEdges(g2d);
         drawColouredEdges();
         drawVerticies();
+        drawHighlightedVertices();
+
+
     }
 
 
@@ -163,14 +173,38 @@ public class GraphPanel extends JPanel{
         g2d.drawLine(vertPos.get(v1).x(),vertPos.get(v1).y(),vertPos.get(v2).x(),vertPos.get(v2).y());
     }
 
+    private void drawHighlightedVertices(){
+        int d=30;
+        int vX = 0 ;
+        int vY = 0 ;
+        g2d.setColor(Color.WHITE);
+        System.out.println("highlightVertex called!");
+        Vertex v;
+
+        if (null!=(v = highlightedVertex1)){
+            vX = vertPos.get(v).x();
+            vY = vertPos.get(v).y();
+            g2d.fillOval(vX-(d/2),vY-(d/2),d,d);
+        }
+
+        if (null!=(v = highlightedVertex2)){
+            vX = vertPos.get(v).x();
+            vY = vertPos.get(v).y();
+            g2d.fillOval(vX-(d/2),vY-(d/2),d,d);
+        }
+
+    }
 
     public void highlightVertex(Vertex v){
+        if (highlightedVertex1==v){
+            if(highlightedVertex2!=v){
+                highlightedVertex2 = v;
+            }
+        } else{
+            highlightedVertex1=v;
+        }
 
-            //vX = vertPos.get(v).x();
-            //vY = vertPos.get(v).y();         // get x&y positions of station
-            //g2d.fillOval(vX-(d/2),vY-(d/2),d,d);
-
-
+        repaint();
     }
 
 

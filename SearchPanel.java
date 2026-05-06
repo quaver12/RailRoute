@@ -164,6 +164,21 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         return searchField2.getText();
     }
 
+    private void highlightVerticiesMatchingSearchFields(){
+        Vertex sF1Vertex = this.parent.parent.activeMap.getStationWithName(searchField1.getText());
+        Vertex sF2Vertex = this.parent.parent.activeMap.getStationWithName(searchField2.getText());
+        if (sF1Vertex != null){
+            this.parent.mapPane.highlightVertex(sF1Vertex);
+            System.out.println("highlighted a vertex! (sf1)");
+        }
+        if (sF2Vertex != null){
+            this.parent.mapPane.highlightVertex(sF2Vertex);
+            System.out.println("highlighted a vertex! (sf1)");
+        }
+    }
+
+
+
     @Override
     public void actionPerformed(ActionEvent e){
 
@@ -198,7 +213,7 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
 
     @Override
     public void focusLost(FocusEvent e) {
-    /*
+            /*
         if (e.getSource()==searchField1)
             searchField1.setBackground(Color.WHITE);
         if (e.getSource()==searchField2)
@@ -225,8 +240,11 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     @Override
     public void keyReleased(KeyEvent e) {
         if (e.getSource() == stationsList)
-                if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                    this.updateSearchFieldToSelection();
+                if (e.getKeyCode() == KeyEvent.VK_ENTER){
+                    this.updateSearchFieldToSelection();  
+                    this.highlightVerticiesMatchingSearchFields();
+                    }
+
 
         // update jlist to reflect contents of activeSearchField
         if (e.getSource() ==activeSearchField){
@@ -263,8 +281,10 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     @Override
     public void mouseClicked(MouseEvent e){
         if (e.getSource() == stationsList)
-            if (e.getClickCount() == 2)
-                updateSearchFieldToSelection();
+            if (e.getClickCount() == 2){
+                this.updateSearchFieldToSelection();
+                this.highlightVerticiesMatchingSearchFields();
+            }
     }
 
 }
