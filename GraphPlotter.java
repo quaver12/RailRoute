@@ -114,6 +114,25 @@ public class GraphPlotter {
         printGrid();
 
 
+        //---------------- Secret extra step: elimintate entirely blank rows -------------------
+        //
+        ArrayList<ArrayList<Vertex>> emptyRows = new ArrayList<ArrayList<Vertex>>(grid.size());  // set every row to being empty initially
+        for (int i = 0;i<grid.size();i++){         // emptyRows is a new array, but each element is a reference to a grid element
+            emptyRows.add(grid.get(i));
+        }
+
+        for (ArrayList<Vertex>row :grid)   // remove every non-empty row from emptyRows
+            for (Vertex v : row)
+                if (v!=paddingtonStation){
+                    emptyRows.remove(row);
+                }
+
+        for (ArrayList<Vertex>row : emptyRows){    // remove every row in emptyRows from grid
+            grid.remove(row);
+        }
+
+        printGrid();
+
     }
 
     private void plotGraph(Graph g, ArrayList<Vertex>referenceRow){
