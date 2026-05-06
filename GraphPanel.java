@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
 import java.lang.reflect.*;
+import java.awt.geom.*; // for affine transform
 
 public class GraphPanel extends JPanel{
 
@@ -51,11 +52,40 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawVerticies(Graphics2D g2d){
+        int d=20;
+        int vX=0;
+        int vY=0;
+
+        //AffineTransform at = new AffineTransform();
+        //at.setToRotation(Math.toRadians(90), 80, 100);
+        //g2.setTransform(at);
+
         g2d.setColor(Color.BLACK);
-        int d = 20;
+        //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
+        g2d.setFont(new Font("Arial", Font.BOLD, 24));
+
         for (Vertex v:map.getStations()){
-            g2d.fillOval(vertPos.get(v).x()-(d/2),vertPos.get(v).y()-(d/2),d,d);
+            vX = vertPos.get(v).x();
+            vY = vertPos.get(v).y();         // get x&y positions of station
+            g2d.fillOval(vX-(d/2),vY-(d/2),d,d);                      // draw each station as a circle
+            drawVerticalString(g2d,v.getName(), vX-d, vY-d);          // add the station name just above
         }
+        //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
+    }
+
+    //https://docs.oracle.com/javase/tutorial/2d/advanced/transforming.html
+    private void drawVerticalString(Graphics2D g2d, String s, int x, int y){
+
+            // this method is really inefficient and feels a bit hacky, but does get the job done
+            // if I get more time, try and write a different one
+
+            AffineTransform saveTransform = g2d.getTransform(); // save the previous transform
+            AffineTransform rotateTransform = saveTransform.getQuadrantRotateInstance(3,x,y);
+
+            g2d.setTransform(rotateTransform); // restore the previous transform
+            //AffineTransform perpendicular = new AffineTransform();
+            g2d.drawString(s, x, y+580);
+            g2d.setTransform(saveTransform); // restore the previous transform
     }
 
     //simple color draw edges atm
