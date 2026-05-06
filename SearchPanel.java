@@ -5,15 +5,20 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.beans.EventHandler;
 
+/**
+ * A search panel contains 3 elements: search bars at the top for searching station names, a scrollable list in the middle to easily see possible stations, and a small selection of buttons at the bottom for selecting certain preferences about the route, and an all important search button.
+ * It also implements event listeners so the elements are able to be interacted with, and interact with the rest of RailRoute.
+ *
+ */
+public class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyListener, MouseListener{
+    // all event listeners can be found at the bottom of file
 
-    // LeftBar Todos:
-//  - actually make it work when you press search
-//  - have "search destination..." be different colour?
-//  - private/public perms?
 
-class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyListener, MouseListener{
+    /**
+     * The Gui instance this object was created by. Useful for action listeners to talk different parts of RailRoute.
+     */
+    public Gui parent; 
 
-    public Gui parent;
     private static String fontName = "Arial";
     private static int fontSize = 30;
     private String[] stations;
@@ -21,8 +26,8 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
 
     //top elements
     private Box searchBars;
-    private JTextField searchField1;
-    private JTextField searchField2;
+    private JTextField searchField1;//top searchbar
+    private JTextField searchField2;//botton searchbar
     private boolean sf1Editted;
     private boolean sf2Editted;
     private JTextField activeSearchField;
@@ -40,75 +45,79 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     private JRadioButton rb2;
     private JButton searchB;
 
+
+    /**
+     * Creates all three elements of the search panel (search bars, list and buttons)
+     *
+     * @param stations the list of all station names (e.g. obtained by calling StationMap.getStationNames())
+     * @param parent the Gui that created this object (helpful so user input with this Gui element can speak with the backend)
+     */
     public SearchPanel(String[] stations, Gui parent){
         this.parent = parent;
 
         activeSearchFieldColour = new Color(201,229,252);
         this.stations = stations;
-        Arrays.sort(this.stations); // make sure in alphabetical
+        Arrays.sort(this.stations);             // make sure list stations appears alphabetical in scroll pane
 
-        //LeftBar is broken into three vertical sections:
-        this.searchBars = searchBarsSetup(); // two search bars to select start and finish stations
-        this.listPane = listPaneSetup(); // a list of stations in the middle
-        this.routePrefs = routePrefsSetup(); // a button select the bottom
+                                                //LeftBar is broken into three vertical sections:
+        this.searchBars = searchBarsSetup();    // two search bars to select start and finish stations
+        this.listPane = listPaneSetup();        // a list of stations in the middle
+        this.routePrefs = routePrefsSetup();    // a button select the bottom
 
         setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
 
         //there may be a better method to do so, but the following dimensions ensure that the 
         //stationsList always fills the screen (vertically), and searchBars + routePrefs are just
-        //pushed to the smallest they can
-        searchBars.setPreferredSize(new Dimension(500, 100));
-        listPane.setPreferredSize(new Dimension(500, 1000000));
-        routePrefs.setPreferredSize(new Dimension(500, 100));
+        //pushed to the smallest they can be
+        this.searchBars.setPreferredSize(new Dimension(500, 100));
+        this.listPane.setPreferredSize(new Dimension(500, 1000000));
+        this.routePrefs.setPreferredSize(new Dimension(500, 100));
 
         add(searchBars);
         add(listPane);
         add(routePrefs);
     }
 
-
-    private Box searchBarsSetup(){
+    private Box searchBarsSetup(){                                  //top segment
 
         searchField1 = new JTextField(20); 
         searchField2 = new JTextField(20); 
-        sf1Editted = false;
-        sf2Editted = false;
+        sf1Editted = false;                                         //false if user currently has entered no text into searchbar: key realsed&typed listeners
+        sf2Editted = false;                                         //use to to know when to fill search bar with reminder text
 
-        searchField1.setText("Search start..."); 
-        searchField2.setText("Search destination..."); 
-
-        activeSearchField = searchField1;
+        activeSearchField = searchField1;                           //so JList knows which search bar to edit when clicking on an entry
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
         searchField1.setFont(bodyFont);
         searchField2.setFont(bodyFont);
+ 
+        searchField1.setText("Search start...");                    //reminder text
+        searchField2.setText("Search destination...");
 
-        Box box = Box.createVerticalBox();
+        Box box = Box.createVerticalBox();                          //stack the search bars vertically
         box.add(searchField1);
         box.add(searchField2);
 
         //setup listeners
-        searchField1.addFocusListener(this);
-        searchField2.addFocusListener(this);
+        searchField1.addFocusListener(this);                        //used to change which search bar is highlighted so it is clear to user
+        searchField2.addFocusListener(this);                        //which one is currently being editted
 
-        searchField1.addKeyListener(this);
-        searchField2.addKeyListener(this);
+        searchField1.addKeyListener(this);                          //used to update JList to match current search entry + filling search
+        searchField2.addKeyListener(this);                          //fields with reminder text
 
         return box;
     }
 
-    private JScrollPane listPaneSetup(){
+    private JScrollPane listPaneSetup(){                            //middle segment
 
-        listModel = new DefaultListModel<String>();
-
-        //read data from array into the list model
-        for (String s: stations)
-            listModel.addElement(s);
+        listModel = new DefaultListModel<String>();                 //String[] stations (class attribute) already holds each of the stations
+        for (String s: this.stations)                               // so listModel maintains which of those stations are currently being
+            listModel.addElement(s);                                // displayed by the JList -> starts off containing all
 
         stationsList = new JList<String>(listModel);
         stationsList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        stationsList.addKeyListener(this); // to register if "enter" key is pressed on a selection
-        stationsList.addMouseListener(this); // to register if selection is clicked
+        stationsList.addKeyListener(this);                          // to register if "enter" key is pressed on a selection
+        stationsList.addMouseListener(this);                        // to register if selection is clicked
 
         Font bodyFont = new Font(fontName, Font.PLAIN, fontSize);
         stationsList.setFont(bodyFont);
@@ -117,9 +126,9 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         return pane;
     }
 
-    private Box routePrefsSetup(){
-        //route preferences (radiobuttons)
-        rb1 = new JRadioButton("Fastest route");
+    private Box routePrefsSetup(){                                  //bottom third -> allows user to select route preferences + importantly the search button
+
+        rb1 = new JRadioButton("Fastest route");                    //make buttons
         rb2 = new JRadioButton("Least changeovers");
         searchB = new JButton("Search...");
 
@@ -128,14 +137,14 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         rb2.setFont(bodyFont);
         searchB.setFont(bodyFont);
 
-        ButtonGroup bg = new ButtonGroup();
+        ButtonGroup bg = new ButtonGroup();                         //ensures that only 1 radio button can be on at a time
         bg.add(rb1);
         bg.add(rb2);
 
-        rb1.setSelected(true); // set top option to selected by default
+        rb1.setSelected(true);                                      // set top option to selected by default
         this.currentPathPref = 0;
 
-        Box radioButtons = Box.createVerticalBox();
+        Box radioButtons = Box.createVerticalBox(); 
         radioButtons.add(rb1);
         radioButtons.add(rb2);
 
@@ -156,50 +165,65 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         activeSearchField.setText(stationsList.getSelectedValue());
     }
 
+
+
+
+    /**
+     * Identifies the current contents of the top search
+     * bar ("Search start..."): useful when search button is pressed.
+     *
+     * @return the contents of the 'from' search bar
+     */
     public String getFromSearchField(){
         return searchField1.getText();
     }
 
+    /**
+     * Identifies the current contents of the bottom search
+     * bar ("Search destination..."): useful when search button is pressed.
+     *
+     * @return the contents of the 'to' search bar
+     */
     public String getToSearchField(){
         return searchField2.getText();
     }
 
+    // if this is being used in parallel with a MapPanel for visually graphic a map,
+    // this method will cause the map to highligh the vertices with names matching
+    // the contents of the current searchField.
+    //
+    // might be worth adding error checking to see if the mapPane instance actually exists
     private void highlightVerticiesMatchingSearchFields(){
+        //
         Vertex sF1Vertex = this.parent.parent.activeMap.getStationWithName(searchField1.getText());
         Vertex sF2Vertex = this.parent.parent.activeMap.getStationWithName(searchField2.getText());
         if (sF1Vertex != null){
             this.parent.mapPane.highlightVertex1(sF1Vertex);
-            System.out.println("highlighted a vertex! (sf1)");
         }
         if (sF2Vertex != null){
             this.parent.mapPane.highlightVertex2(sF2Vertex);
-            System.out.println("highlighted a vertex! (sf1)");
         }
     }
 
-
+    // ------------------------------------------------------ EVENT LISTENERS ------------------------------------------------------
 
     @Override
-    public void actionPerformed(ActionEvent e){
+    public void actionPerformed(ActionEvent e){      // handles search preference radiobuttons being selected & search button being clicked
 
-        if (e.getSource() == rb1)
+        if (e.getSource() == rb1)                                   //"fastest route" being selected
             currentPathPref = 0;
-        if (e.getSource() == rb2)
+        if (e.getSource() == rb2)                                   //"least changes" being selected
             currentPathPref = 1;
-        if (e.getSource() == searchB){ // search has been clicked
-            String fromStation = searchField1.getText();
-            String toStation = searchField2.getText();
-
+        if (e.getSource() == searchB){                              // search button being clicked
             if (currentPathPref==0)
-                this.parent.parent.fastestPathSearch();
+                this.parent.parent.fastestPathSearch();                     // causes appropriate search method of RailApp to be called
             if (currentPathPref==1)
                 this.parent.parent.leastChangesSearch();
         }
     }
 
-    //focusGained and Lost listeners highlight focussed search field
     @Override
-    public void focusGained(FocusEvent e) {
+    public void focusGained(FocusEvent e) {                    // handles highlighting & un highlighting of appropriate searchField
 
         activeSearchField.setBackground(Color.WHITE);
 
@@ -211,18 +235,14 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
         activeSearchField.setBackground(activeSearchFieldColour);
     }
 
-    @Override
+    @Override // some overrides just necessary so I can implement the rest of the listener
     public void focusLost(FocusEvent e) {
-            /*
-        if (e.getSource()==searchField1)
-            searchField1.setBackground(Color.WHITE);
-        if (e.getSource()==searchField2)
-            searchField2.setBackground(Color.WHITE);
-        */
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {
+    public void keyTyped(KeyEvent e) {             // handles deleting reminder text when user starts to type
+        //
+        // notable removes reminder text before the typed characters get added to the searchfields
         if (e.getSource()==searchField1&&!sf1Editted){
             searchField1.setText("");
             sf1Editted = true;
@@ -238,34 +258,32 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
             }
 
     @Override
-    public void keyReleased(KeyEvent e) {
+    public void keyReleased(KeyEvent e) {  // handles enter being pressed while using the JList & the JList shrinking to match the search field as user types
         if (e.getSource() == stationsList)
-                if (e.getKeyCode() == KeyEvent.VK_ENTER){
-                    this.updateSearchFieldToSelection();  
-                    this.highlightVerticiesMatchingSearchFields();
+                if (e.getKeyCode() == KeyEvent.VK_ENTER){                          //(the same as double clicking)pressing enter while using the stations 
+                    this.updateSearchFieldToSelection();                           //JList causes the active search field to fill with the enters selection
+                    this.highlightVerticiesMatchingSearchFields();                 //causes the correct vertex to highlight on the visual map
                     }
 
-
-        // update jlist to reflect contents of activeSearchField
-        if (e.getSource() ==activeSearchField){
-            listModel.clear();
+        if (e.getSource() == activeSearchField){                                   // update jlist to reflect contents of activeSearchField
+            listModel.clear();                                                              //clear the JList model each time the user types a key
             for (String s: stations)
-                if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))
-                    listModel.addElement(s);
+                if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))    //refill it with every entry that could match the current 
+                    listModel.addElement(s);                                                //searchField contents
 
-            //after that, if search bar is empty add in the search reminder text
-            if(0==activeSearchField.getText().compareTo("")){
-                if (activeSearchField==searchField1){
+            if(0==activeSearchField.getText().compareTo("")){                               //after that, if search bar is empty 
+                if (activeSearchField==searchField1){                                       //then add back in the search reminder text
                     activeSearchField.setText("Search start...");
-                    sf1Editted = false;
+                    sf1Editted = false;                                                     //resetting editted variables
                 } else if (activeSearchField==searchField2){
                     activeSearchField.setText("Search destination...");
                     sf2Editted = false;
-                    activeSearchField.setCaretPosition(0);
+                    activeSearchField.setCaretPosition(0);                                  //and the cursor position
                 }
             }
         }
     }
+
     @Override
     public void mousePressed(MouseEvent e){
     }
@@ -278,13 +296,13 @@ class SearchPanel extends JPanel implements ActionListener, FocusListener, KeyLi
     @Override
     public void mouseExited(MouseEvent e){
     }
+
     @Override
-    public void mouseClicked(MouseEvent e){
+    public void mouseClicked(MouseEvent e){                     //handles double clicking on a JList entry (does same as pressing enter)
         if (e.getSource() == stationsList)
-            if (e.getClickCount() == 2){
-                this.updateSearchFieldToSelection();
-                this.highlightVerticiesMatchingSearchFields();
+            if (e.getClickCount() == 2){                                       //if it was a double click
+                this.updateSearchFieldToSelection();                           //make the current search field match the double clicked selection
+                this.highlightVerticiesMatchingSearchFields();                 //cause the correct vertex to highlight on the visual map
             }
     }
-
 }

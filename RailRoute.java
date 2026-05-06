@@ -12,14 +12,10 @@ import java.util.Scanner;
 // - unify naming for
 //  - coloured lines
 //  - vertex -> station
-// - Swing ui
-// - evaulate big O of different methods?
 // - adding better returning/tracking of errors
 // - try throw exceptions?
 // - change file read in from using error codes to using exceptions
 // - reduce imports to only required packages
-// - create algorithm to display map of stations
-// - complete leastchangeoverspath
 // - set program "look and feel"
 // - complete all javadoc comments
 
@@ -33,21 +29,24 @@ import java.util.Scanner;
 // - on initial execution, available stations is blank
 
 /**
-* Driver
+* RailRoute!
+*
+* 
+*
 */
 public class RailRoute {
 
     /**
-    * main method
+    * 
     *
-    * @param args input arguments
+    * @param args you are able to input a .csv file of map data as 
     */
     public static void main (String[] args) {
         String fileName;
         File dataFile;
         Scanner userInput = new Scanner(System.in);
 
-        //get the csv file path -> either from input args or promt user
+        //get the csv file path -> either from input args or prompt user
         if(args.length>0)
             fileName = args[0];
         else{
