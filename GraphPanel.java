@@ -14,6 +14,8 @@ public class GraphPanel extends JPanel{
     StationMap map;
     float offset = 1f;
 
+    Graphics2D g2d;
+
     HashMap<Vertex,Point> vertPos; // hashmap of each vertex to an actual x y coodinate
 
     public GraphPanel(StationMap mapIn){
@@ -28,12 +30,12 @@ public class GraphPanel extends JPanel{
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
 
-        Graphics2D g2d = (Graphics2D) g;
+        g2d = (Graphics2D) g;
 
         calculatePositions();
         //drawSimpleEdges(g2d);
-        drawColouredEdges(g2d);
-        drawVerticies(g2d);
+        drawColouredEdges();
+        drawVerticies();
     }
 
 
@@ -44,6 +46,8 @@ public class GraphPanel extends JPanel{
         // calculate the x and y positions on the screen of every vertex
         for (Vertex v:map.getStations()){
             if((p = plotter.getPosition(v))!=null){
+                //x = (int)((offset+p.x())/((float)plotter.getGridWidth())*(float)getWidth());
+                //y = (int)((offset+p.y())/((float)plotter.getGridHeight())*(float)getHeight());
                 x = (int)((offset+p.x())/(offset+(float)plotter.getGridWidth())*(float)getWidth());
                 y = (int)((offset+p.y())/(offset+(float)plotter.getGridHeight())*(float)getHeight());
             }
@@ -51,7 +55,7 @@ public class GraphPanel extends JPanel{
         }
     }
 
-    private void drawVerticies(Graphics2D g2d){
+    private void drawVerticies(){
         int d=20;
         int vX=0;
         int vY=0;
@@ -68,13 +72,13 @@ public class GraphPanel extends JPanel{
             vX = vertPos.get(v).x();
             vY = vertPos.get(v).y();         // get x&y positions of station
             g2d.fillOval(vX-(d/2),vY-(d/2),d,d);                      // draw each station as a circle
-            drawVerticalString(g2d,v.getName(), vX-d, vY-d);          // add the station name just above
+            drawVerticalString(v.getName(), vX-d, vY-d);          // add the station name just above
         }
         //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
     }
 
     //https://docs.oracle.com/javase/tutorial/2d/advanced/transforming.html
-    private void drawVerticalString(Graphics2D g2d, String s, int x, int y){
+    private void drawVerticalString(String s, int x, int y){
 
             // this method is really inefficient and feels a bit hacky, but does get the job done
             // if I get more time, try and write a different one
@@ -89,7 +93,7 @@ public class GraphPanel extends JPanel{
     }
 
     //simple color draw edges atm
-    private void drawSimpleEdges(Graphics2D g2d){
+    private void drawSimpleEdges(){
         BasicStroke stroke = new BasicStroke(5);
         g2d.setStroke(stroke);
         g2d.setColor(Color.GRAY);
@@ -101,7 +105,7 @@ public class GraphPanel extends JPanel{
                         g2d.drawLine(vertPos.get(v1).x(),vertPos.get(v1).y(),vertPos.get(v2).x(),vertPos.get(v2).y());
     }
 
-    private void drawColouredEdges(Graphics2D g2d){
+    private void drawColouredEdges(){
         float lineThickness = 10;
         BasicStroke stroke = new BasicStroke(lineThickness);
 
@@ -112,11 +116,11 @@ public class GraphPanel extends JPanel{
             for (Vertex v2 : map.getStations())
                 if(map.adjacent(v1,v2))
                     //drawSimpleLinesBetween(v1,v2,g2d);
-                    drawColouredLinesBetween(v1,v2,lineThickness,g2d);
+                    drawColouredLinesBetween(v1,v2,lineThickness);
 
     }
 
-    private void drawColouredLinesBetween(Vertex v1, Vertex v2, float lineThickness, Graphics2D g2d){
+    private void drawColouredLinesBetween(Vertex v1, Vertex v2, float lineThickness){
 
         // identify the common graphs of both verticies
         ArrayList<Graph> commonGraphs = new ArrayList<Graph>();
@@ -134,14 +138,14 @@ public class GraphPanel extends JPanel{
             int newV2Y = (int) (v2Y+(i*lineThickness));    // each time you do
 
             //change colour depending on which graph is being drawn?
-            setBestMatchingColour(g2d,commonGraphs.get(i).getName());
+            setBestMatchingColour(commonGraphs.get(i).getName());
             g2d.drawLine(vertPos.get(v1).x(),newV1Y,vertPos.get(v2).x(),newV2Y);
 
         }
     }
 
 
-    private void setBestMatchingColour(Graphics2D g2d, String in){
+    private void setBestMatchingColour(String in){
         for (int i = 0 ; i<in.length() ; i++){
             try{
                 Field field = Class.forName("java.awt.Color").getField(in.substring(i));
@@ -155,11 +159,19 @@ public class GraphPanel extends JPanel{
         }
     }
 
-
-
-
-    private void drawSimpleLinesBetween(Vertex v1, Vertex v2, Graphics2D g2d){
+    private void drawSimpleLinesBetween(Vertex v1, Vertex v2){
         g2d.drawLine(vertPos.get(v1).x(),vertPos.get(v1).y(),vertPos.get(v2).x(),vertPos.get(v2).y());
     }
+
+
+    public void highlightVertex(Vertex v){
+
+            //vX = vertPos.get(v).x();
+            //vY = vertPos.get(v).y();         // get x&y positions of station
+            //g2d.fillOval(vX-(d/2),vY-(d/2),d,d);
+
+
+    }
+
 
 }
