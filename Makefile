@@ -1,10 +1,10 @@
 JAVAC = javac
-JAVA_FILES = *.java
+JAVA_FILES = src/*.java src/backend/*.java src/frontend/*.java
 
-all: Driver.class
+all: RailRoute.class
 
-Driver.class: $(JAVA_FILES)
-	$(JAVAC) $(JAVA_FILES)
+RailRoute.class: $(JAVA_FILES)
+	$(JAVAC) $(JAVA_FILES) -d build
 
 javadoc:
 	javadoc -d doc *.java
