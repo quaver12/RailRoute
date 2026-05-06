@@ -131,8 +131,12 @@ public class Graph{
     * @return true if verticies are connected, false if not
     */
     public boolean adjacent(Vertex from, Vertex to){
-        if ((0f!=graph.get(to.getIndex(this)).get(from.getIndex(this))) || (0f!=graph.get(from.getIndex(this)).get(to.getIndex(this))))
-            return true;
+        try{
+            if ((0f!=graph.get(to.getIndex(this)).get(from.getIndex(this))) || (0f!=graph.get(from.getIndex(this)).get(to.getIndex(this))))
+                return true;
+        } catch (NullPointerException e){ // if the vertices can't be found at all
+            return false;  // then it'll also be false
+        }
         return false;
     }
 

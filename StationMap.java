@@ -107,6 +107,13 @@ public class StationMap{
         return null;
     }
 
+    public boolean adjacent(Vertex v1, Vertex v2){
+        for (Graph g: getColouredLines())
+            if (g.adjacent(v1,v2))
+                return true;
+        return false;
+    }
+
     public boolean isLeaf(Vertex vertex){
         Vertex allowedNeighbour = new Vertex("placeholder");
         int neighbourCount = 0;

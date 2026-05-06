@@ -17,6 +17,7 @@ public class RouteApp{
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
         Route route = activeMap.searchPath(StationMap.FASTEST,fromStation, toStation);
+
         //activeMap.printRoute(route);
         displayRouteInfo(route);
     }
@@ -26,12 +27,14 @@ public class RouteApp{
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
         Route route = activeMap.searchPath(StationMap.LEASTCHANGES,fromStation, toStation);
+
         //activeMap.printRoute(route);
         displayRouteInfo(route);
     }
 
     public void displayRouteInfo (Route r){
         mapGui.rightBar.updateInfo(r);
+        mapGui.mapPane.highlightRoute(r);
     }
 
 }
