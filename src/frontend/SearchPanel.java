@@ -39,6 +39,8 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
     private DefaultListModel<String> listModel;
     private String listSelection;
 
+    public RightClickPopup menu; // for handling rightclickign list -> to report station closure
+
     //bottom elements
     private Box routePrefs;
     private JRadioButton rb1;
@@ -165,8 +167,9 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         activeSearchField.setText(stationsList.getSelectedValue());
     }
 
-
-
+    public String getListEntryAt(int index){
+        return listModel.getElementAt(index);
+    }
 
     /**
      * Identifies the current contents of the top search
@@ -284,6 +287,7 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         }
     }
 
+
     @Override
     public void mousePressed(MouseEvent e){
     }
@@ -303,6 +307,12 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
             if (e.getClickCount() == 2){                                       //if it was a double click
                 this.updateSearchFieldToSelection();                           //make the current search field match the double clicked selection
                 this.highlightVerticiesMatchingSearchFields();                 //cause the correct vertex to highlight on the visual map
+            }
+            if (SwingUtilities.isRightMouseButton(e)){                         //if it was a right click
+                int listEntryClicked = stationsList.locationToIndex(e.getPoint());
+                //System.out.println(listEntryClicked);
+                menu = new RightClickPopup(this, listEntryClicked);                              //deploy the little pop up menu
+                menu.show(stationsList,e.getX(),e.getY()+10);   
             }
     }
 }
