@@ -14,9 +14,10 @@ public class RightClickPopup extends JPopupMenu implements MouseListener{
     public RightClickPopup(SearchPanel parent, int listEntryClicked){
         this.listEntryClicked = listEntryClicked;
         this.parent = parent;
+
         l = new JLabel("Report "+parent.getListEntryAt(this.listEntryClicked)+" as closed");
-        l.setFont( new Font("Arial", Font.PLAIN, 20));
-        //l.setPreferredSize(new Dimension(250, 40));
+        l.setFont( new Font("Arial", Font.PLAIN, 25));
+
         add(l);
         addMouseListener(this);
 
@@ -36,7 +37,14 @@ public class RightClickPopup extends JPopupMenu implements MouseListener{
     }
     @Override
     public void mouseClicked(MouseEvent e){
-        System.out.println(listEntryClicked+"clicked!");
+        //System.out.println(listEntryClicked+"clicked!");
+
+        String stationName = parent.getListEntryAt(this.listEntryClicked);                     //get name of station to be closed
+        Vertex station = this.parent.parent.parent.activeMap.getStationWithName(stationName);  //get the actual station vertex
+        this.parent.parent.parent.closeStation(station);                                       //close that station
+        //System.out.println("closing "+stationName+":"+station);
+
+
     }
 
 }

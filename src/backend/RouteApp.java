@@ -6,10 +6,13 @@ public class RouteApp{
     public StationMap activeMap;
     public Gui mapGui;
 
-    public RouteApp(File mapFile){
-        activeMap = new StationMap(mapFile);
+    private ArrayList<Vertex> closedStations;
 
+    public RouteApp(File mapFile){
+        closedStations = new ArrayList<Vertex>();
+        activeMap = new StationMap(mapFile);
         mapGui = new Gui(activeMap, this);
+
     }
 
     public void fastestPathSearch(){
@@ -35,6 +38,11 @@ public class RouteApp{
     public void displayRouteInfo (Route r){
         mapGui.rightBar.updateInfo(r);
         mapGui.mapPane.highlightRoute(r);
+    }
+
+    public void closeStation (Vertex v){
+        this.closedStations.add(v);
+        mapGui.mapPane.closeStation(v);
     }
 
 }

@@ -18,6 +18,8 @@ public class GraphPanel extends JPanel{
     Vertex highlightedVertex2;
     Route highlightedRoute;
 
+    ArrayList<Vertex> closedStations;
+
     HashMap<Vertex,Point> vertPos; // hashmap of each vertex to an actual x y coodinate
 
     public GraphPanel(StationMap mapIn){
@@ -26,11 +28,13 @@ public class GraphPanel extends JPanel{
         map = mapIn;
         vertPos = new HashMap<Vertex,Point>();
 
+
         size = this.getSize();
 
         highlightedVertex1 = null;
         highlightedVertex2 = null;
         highlightedRoute = null;
+        closedStations = new ArrayList<Vertex>();
 
     }
 
@@ -47,6 +51,7 @@ public class GraphPanel extends JPanel{
 
         drawHighlightedVertices(g2d);
         drawHighlightedRoute(g2d);
+        drawClosedStations(g2d);
 
         g2d.dispose();
 
@@ -202,17 +207,6 @@ public class GraphPanel extends JPanel{
 
     }
 
-    public void highlightVertex1(Vertex v){
-        highlightedVertex1 = v;
-        repaint();
-    }
-
-    public void highlightVertex2(Vertex v){
-        highlightedVertex2 = v;
-        repaint();
-    }
-
-
     private void drawHighlightedRoute(Graphics2D g2d){
         if(this.highlightedRoute==null)  //highlightedRoute be null when this class is constructed, 
             return;                      //so this ensures this method will not run the first time round
@@ -232,9 +226,42 @@ public class GraphPanel extends JPanel{
         }
     }
 
+
+    private void drawClosedStations(Graphics2D g2d){
+        g2d.setColor(Color.RED);
+        int crossSize = 10;
+        int vX=0, vY=0;
+        for (Vertex v : closedStations){
+            vY = vertPos.get(v).y();
+            vX = vertPos.get(v).x();
+            g2d.drawLine(vX-crossSize,vY-crossSize,vX+crossSize,vY+crossSize);
+            g2d.drawLine(vX-crossSize,vY+crossSize,vX+crossSize,vY-crossSize);
+        }
+    }
+
+
+    public void highlightVertex1(Vertex v){
+        highlightedVertex1 = v;
+        repaint();
+    }
+
+    public void highlightVertex2(Vertex v){
+        highlightedVertex2 = v;
+        repaint();
+    }
+
     public void highlightRoute(Route r){
         this.highlightedRoute = r;
         repaint();
     }
 
+    public void closeStation(Vertex v){
+        this.closedStations.add(v);
+        repaint();
+    }
+
+    public void reopenStation(Vertex v){
+        this.closedStations.remove(v);
+        repaint();
+    }
 }
