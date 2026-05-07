@@ -29,6 +29,8 @@ public class StationMap{
     public static Integer FASTEST = 0; 
     public static Integer LEASTCHANGES = 1;
 
+    private int attemptsLeft;
+
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
     private ArrayList<Vertex> createdChangeOverVerticies;
@@ -279,9 +281,7 @@ public class StationMap{
     * @throws NoValidRouteException when a valid route from fromStation to toStation cannot be found.
     * contains line changes)
     */
-    public Route searchPath(Integer pathType, Vertex fromStation, Vertex toStation) throws StationClosureException , NoValidRouteException{
-
-
+    public Route searchPath(Integer pathType, Vertex fromStation, Vertex toStation) throws StationClosureException, NoValidRouteException {
 
         // check if either input stations are closed
         if (closedStations.contains(fromStation)){
@@ -319,56 +319,66 @@ public class StationMap{
         Route route = new Route(stations.size());
         boolean validNeighbourFound;
 
-        //execute Dijkstra's algorithm:
-        while (activeVertex != toStation){
-            // update distance to unvisited neighbours
-            validNeighbourFound = false;
-            for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
-                for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
-                    if (g.adjacent(activeVertex,v) && !visited.get(v) && !closedStations.contains(v)){ // if that vertex is adjacent to the active vertex AND unvisited AND that station is not closed
-                        validNeighbourFound = true;
-                        if (g==activeLine){//if no line change is requied
-                        //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
-                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v);
-                            if (distanceToSource.get(v)>newDistanceToSource){
-                                //then replace it with the new one
-                                route.put(v,activeVertex);
-                                distanceToSource.put(v,newDistanceToSource);
-                            }
-                        } else {// if a line change is required
-                            Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME+lineChangePenalty;
-                            if (distanceToSource.get(v)>newDistanceToSource){
-                                //if a line change is found in the route, add a 'fake' station vertex so when each station is printed,
-                                //the line changes will be too
-                                Vertex changeLinePlaceholder = new Vertex(" ** Take the "+ g.getName() +" line **");
+        attemptsLeft=stations.size();
 
-                                route.put(v,changeLinePlaceholder);
-                                route.put(changeLinePlaceholder,activeVertex);
-                                this.createdChangeOverVerticies.add(changeLinePlaceholder);
-                                distanceToSource.put(v,newDistanceToSource);
+        //execute Dijkstra's algorithm:
+        try{
+            while (activeVertex != toStation){ // reset attempts ensures this does not get stuck in a loop
+
+                if (--attemptsLeft <= 0)
+                    throw new NoValidRouteException("Tried all available options");
+
+                // update distance to unvisited neighbours
+                validNeighbourFound = true;
+                for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
+                    for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
+                        if (g.adjacent(activeVertex,v) && !visited.get(v) && !closedStations.contains(v)){ // if that vertex is adjacent to the active vertex AND unvisited AND that station is not closed
+ 
+                            attemptsLeft=stations.size();   // reset search attempts
+                            //
+                            if (g==activeLine){//if no line change is requied
+                            //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
+                                Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v);
+                                if (distanceToSource.get(v)>newDistanceToSource){
+                                    //then replace it with the new one
+                                    route.put(v,activeVertex);
+                                    distanceToSource.put(v,newDistanceToSource);
+                                }
+                            } else {// if a line change is required
+                                Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v)+CHANGEOVERTIME+lineChangePenalty;
+                                if (distanceToSource.get(v)>newDistanceToSource){
+                                    //if a line change is found in the route, add a 'fake' station vertex so when each station is printed,
+                                    //the line changes will be too
+                                    Vertex changeLinePlaceholder = new Vertex(" ** Take the "+ g.getName() +" line **");
+
+                                    route.put(v,changeLinePlaceholder);
+                                    route.put(changeLinePlaceholder,activeVertex);
+                                    this.createdChangeOverVerticies.add(changeLinePlaceholder);
+                                    distanceToSource.put(v,newDistanceToSource);
+                                }
                             }
                         }
                     }
                 }
+
+                //then visit the node with the smallest distance to source among unvisited nodes, ready to begin loop again
+                //does not check if adjacent at the moment - consider if it should
+                //also update activeLine if the colouredLine has changed
+                Float smallestYet = VERYFARAWAY;
+                for (Graph g: colouredLines)
+                    for (Vertex v : g.getVerticies())
+                        if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
+                            smallestYet = distanceToSource.get(v);
+                            activeVertex = v;
+                            activeLine = g;
+                        }
+                //finally, mark the newly visited vertex as such
+                visited.put(activeVertex,true);
             }
 
-            if (validNeighbourFound == false)
-                throw new NoValidRouteException("Cannot identify a valid unvisited neighbour of "+activeVertex.getName());
-
-            //then visit the node with the smallest distance to source among unvisited nodes, ready to begin loop again
-            //does not check if adjacent at the moment - consider if it should
-            //also update activeLine if the colouredLine has changed
-            Float smallestYet = VERYFARAWAY;
-            for (Graph g: colouredLines)
-                for (Vertex v : g.getVerticies())
-                    if (distanceToSource.get(v)<smallestYet && !visited.get(v)) {  // not yet checking if adjacent
-                        smallestYet = distanceToSource.get(v);
-                        activeVertex = v;
-                        activeLine = g;
-                    }
-            //finally, mark the newly visited vertex as such
-            visited.put(activeVertex,true);
-        }
+        }catch(NoValidRouteException ne){
+                throw new NoValidRouteException("Cannot identify a valid unvisited neighbour of "+activeVertex.getName()+": "+ne.getMessage());
+            }
 
         System.out.println("gothere!");
 
