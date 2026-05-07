@@ -29,7 +29,7 @@ public class Gui{
         leftBar = new SearchPanel(this);   //holds the search bar & station list
         rightBar = new RoutePanel(this);                         //holds the route when the user searches for one
         middleBar = new JPanel();                                //holds the graph visuals and station closure info
-        menuBar = new TopMenuBar();
+        menuBar = new TopMenuBar(this);
 
         mapPane = new GraphPanel();
         bottomBar = new StationClosurePanel(this);
@@ -51,8 +51,8 @@ public class Gui{
     }
 
     public void loadMap(StationMap map){
-
-
+        leftBar.loadMap(map);
+        mapPane.drawMap(map);
 
     }
 

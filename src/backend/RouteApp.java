@@ -11,6 +11,23 @@ public class RouteApp{
         mapGui = new Gui(activeMap, this);       // begin the GUI
     }
 
+    public void openMapData(File f){
+        switch(activeMap.processCsv(f)) {
+          case 0:
+            System.out.println("File read in successfully!");
+            break;
+          case 1:
+            System.out.println("File read in, but some data may have been lost.");
+            break;
+          case -1:
+            System.out.println("Unable to process that file.");
+            return;
+        }
+
+        mapGui.loadMap(activeMap);
+
+    }
+
     public void fastestPathSearch(){
         Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());

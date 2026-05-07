@@ -78,10 +78,9 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         add(routePrefs);
     }
 
-    public void loadMap(String[] stations){
-        this.stations = stations;
+    public void loadMap(StationMap map){
+        this.stations = map.getStationNames();
         Arrays.sort(this.stations);             // make sure list stations appears alphabetical in scroll pane
-
 
     }
 
