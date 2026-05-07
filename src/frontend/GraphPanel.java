@@ -114,7 +114,7 @@ public class GraphPanel extends JPanel{
 
     //simple color draw edges atm
     private void drawSimpleEdges(Graphics2D g2d){
-        BasicStroke stroke = new BasicStroke(5);
+        BasicStroke stroke = new BasicStroke(5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
         g2d.setStroke(stroke);
         g2d.setColor(Color.GRAY);
 
@@ -127,7 +127,7 @@ public class GraphPanel extends JPanel{
 
     private void drawColouredEdges(Graphics2D g2d){
         float lineThickness = 10;
-        BasicStroke stroke = new BasicStroke(lineThickness);
+        BasicStroke stroke = new BasicStroke(lineThickness, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 
         g2d.setStroke(stroke);
         //g2d.setColor(Color.GRAY);
@@ -194,28 +194,41 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawHighlightedRoute(Graphics2D g2d){
+        int lineThickness = 30;
+
+        BasicStroke stroke = new BasicStroke(lineThickness, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+        BasicStroke bStroke = new BasicStroke(lineThickness+10, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+        Color lineColor = Color.BLACK;
+        Color border = Color.WHITE;
 
         ColorMatcher cm = new ColorMatcher();
 
         if(this.highlightedRoute==null)  //highlightedRoute be null when this class is constructed, 
             return;                      //so this ensures this method will not run the first time round
-        Vertex v1 = highlightedRoute.start;  // route has to be traversed backwards
+        Vertex v1 = highlightedRoute.start;
         Vertex v2 = highlightedRoute.get(v1);
 
-        while (v2!=highlightedRoute.end){
+        while (v2!=highlightedRoute.end){ // traverseing route
             try{
+                g2d.setColor(border);                       //draw white line outline
+                g2d.setStroke(bStroke);
                 drawSimpleLinesBetween(g2d, v1, v2);
+
+                g2d.setColor(lineColor);                    //then coloured inside
+                g2d.setStroke(stroke);
+                drawSimpleLinesBetween(g2d, v1, v2);
+
                 v1 = v2;
                 v2 = highlightedRoute.get(v2);
+
             }catch(NullPointerException e){ // this will be thrown whenever the route entry is just a "change lines" label
-                //v2 will be a line change tag
-                //g2d.setColor(Color.WHITE); 
-                g2d.setColor(cm.extractColor(v2.getName()));  // this will work, but only once routes are changed to being able to be traversed
-                                                                // forwards instead of backwards
-                v2 = highlightedRoute.get(v2); // skip v2 to the next entry
-                //and change the line colour
+                                            // which will have data about what colour the line should be.
+
+                lineColor=cm.extractColor(v2.getName());
+                v2 = highlightedRoute.get(v2); // skip v2 to the next entry and change the line colour
             }
         }
+
     }
 
 
