@@ -16,6 +16,7 @@ public class Gui{
     public GraphPanel mapPane;
     public JPanel middleBar;
     public StationClosurePanel bottomBar;
+    public TopMenuBar menuBar;
 
     public RouteApp parent; // useful when methods in this class want to call methods higher in the heirearchy
 
@@ -28,6 +29,7 @@ public class Gui{
         leftBar = new SearchPanel(map.getStationNames(),this);   //holds the search bar & station list
         rightBar = new RoutePanel(this);                         //holds the route when the user searches for one
         middleBar = new JPanel();                                //holds the graph visuals and station closure info
+        menuBar = new TopMenuBar();
 
         mapPane = new GraphPanel(map);
         bottomBar = new StationClosurePanel(this);
@@ -43,6 +45,7 @@ public class Gui{
         frame.setContentPane(fullPane);                         //package everything up & make visible
         frame.setTitle("RailRoute");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+        frame.setJMenuBar(menuBar);
         frame.pack();
         frame.setVisible(true);
     }
