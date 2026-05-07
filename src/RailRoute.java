@@ -42,6 +42,9 @@ public class RailRoute {
     * @param args you are able to input a .csv file of map data as 
     */
     public static void main (String[] args) {
+        //add back in entering file path from command line if you have enough time
+
+        /*
         String fileName;
         File dataFile;
         Scanner userInput = new Scanner(System.in);
@@ -65,7 +68,8 @@ public class RailRoute {
                 fileName = userInput.nextLine();
             }
         }
-        RouteApp r = new RouteApp(dataFile);
+        */
+        RouteApp r = new RouteApp();
     }
 }
 

@@ -54,13 +54,11 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
      * @param stations the list of all station names (e.g. obtained by calling StationMap.getStationNames())
      * @param parent the Gui that created this object (helpful so user input with this Gui element can speak with the backend)
      */
-    public SearchPanel(String[] stations, Gui parent){
+    public SearchPanel(Gui parent){
         this.parent = parent;
+        this.stations = new String[0];
 
         activeSearchFieldColour = new Color(201,229,252);
-        this.stations = stations;
-        Arrays.sort(this.stations);             // make sure list stations appears alphabetical in scroll pane
-
                                                 //LeftBar is broken into three vertical sections:
         this.searchBars = searchBarsSetup();    // two search bars to select start and finish stations
         this.listPane = listPaneSetup();        // a list of stations in the middle
@@ -79,6 +77,14 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         add(listPane);
         add(routePrefs);
     }
+
+    public void loadMap(String[] stations){
+        this.stations = stations;
+        Arrays.sort(this.stations);             // make sure list stations appears alphabetical in scroll pane
+
+
+    }
+
 
     private Box searchBarsSetup(){                                  //top segment
 
@@ -197,6 +203,9 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
     //
     // might be worth adding error checking to see if the mapPane instance actually exists
     private void highlightVerticiesMatchingSearchFields(){
+        //
+        // ADD ERROR CHECKING HERE
+        //
         //
         Vertex sF1Vertex = this.parent.parent.activeMap.getStationWithName(searchField1.getText());
         Vertex sF2Vertex = this.parent.parent.activeMap.getStationWithName(searchField2.getText());

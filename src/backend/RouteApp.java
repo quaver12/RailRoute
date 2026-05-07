@@ -6,10 +6,9 @@ public class RouteApp{
     public StationMap activeMap;
     public Gui mapGui;
 
-    public RouteApp(File mapFile){
-        activeMap = new StationMap(mapFile);
-        mapGui = new Gui(activeMap, this);
-
+    public RouteApp(){
+        activeMap = new StationMap();            // construct the StationMap, ready for user to load data into
+        mapGui = new Gui(activeMap, this);       // begin the GUI
     }
 
     public void fastestPathSearch(){
@@ -24,8 +23,6 @@ public class RouteApp{
         } catch (NoValidRouteException re){
             System.out.println("Cannot find valid route: "+re.getMessage());
         }
-
-        //activeMap.printRoute(route);
     }
 
     public void leastChangesSearch(){
@@ -40,8 +37,6 @@ public class RouteApp{
         } catch (NoValidRouteException re){
             System.out.println("Cannot find valid route: "+re.getMessage());
         }
-
-        //activeMap.printRoute(route);
     }
 
     public void displayRouteInfo (Route r){

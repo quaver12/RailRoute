@@ -22,20 +22,22 @@ public class GraphPanel extends JPanel{
 
     HashMap<Vertex,Point> vertPos; // hashmap of each vertex to an actual x y coodinate
 
-    public GraphPanel(StationMap mapIn){
-
-        plotter = new GraphPlotter(mapIn);
-        map = mapIn;
-        vertPos = new HashMap<Vertex,Point>();
-
-
+    public GraphPanel(){
         size = this.getSize();
+    }
+
+    public void drawMap(StationMap map){
+        this.map = map;
+
+        plotter = new GraphPlotter(map);
+        vertPos = new HashMap<Vertex,Point>();
 
         highlightedVertex1 = null;
         highlightedVertex2 = null;
         highlightedRoute = null;
         closedStations = new ArrayList<Vertex>();
 
+        repaint();
     }
 
     @Override
@@ -43,15 +45,21 @@ public class GraphPanel extends JPanel{
         super.paintComponent(g);
 
         Graphics2D g2d = (Graphics2D) g;
+        try{
+            calculatePositions();
+            //drawSimpleEdges(g2d);
+            drawColouredEdges(g2d);
+            drawVerticies(g2d);
 
-        calculatePositions();
-        //drawSimpleEdges(g2d);
-        drawColouredEdges(g2d);
-        drawVerticies(g2d);
-
-        drawHighlightedRoute(g2d);
-        drawHighlightedVertices(g2d);
-        drawClosedStations(g2d);
+            drawHighlightedRoute(g2d);
+            drawHighlightedVertices(g2d);
+            drawClosedStations(g2d);
+        } catch(NullPointerException ne){
+            System.out.println("unable to draw graph");
+            g2d.setFont(new Font("Arial", Font.BOLD, 100));
+            g2d.setColor(new Color(224,224,224));
+            g2d.drawString("Unable to load map", getWidth()/2-490, getHeight()/2);
+        }
 
         g2d.dispose();
 

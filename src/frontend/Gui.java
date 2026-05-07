@@ -26,12 +26,12 @@ public class Gui{
         JPanel fullPane= new JPanel();                          // to hold the three sub-panes
         fullPane.setLayout(new BorderLayout());
 
-        leftBar = new SearchPanel(map.getStationNames(),this);   //holds the search bar & station list
+        leftBar = new SearchPanel(this);   //holds the search bar & station list
         rightBar = new RoutePanel(this);                         //holds the route when the user searches for one
         middleBar = new JPanel();                                //holds the graph visuals and station closure info
         menuBar = new TopMenuBar();
 
-        mapPane = new GraphPanel(map);
+        mapPane = new GraphPanel();
         bottomBar = new StationClosurePanel(this);
 
         middleBar.setLayout(new BorderLayout());
@@ -48,6 +48,12 @@ public class Gui{
         frame.setJMenuBar(menuBar);
         frame.pack();
         frame.setVisible(true);
+    }
+
+    public void loadMap(StationMap map){
+
+
+
     }
 
     /**

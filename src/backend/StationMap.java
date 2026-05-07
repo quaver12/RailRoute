@@ -42,12 +42,10 @@ public class StationMap{
     *
     * @param filePath the file path to the .csv to be imported into the StationMap
     */
-    public StationMap(File mapData) {
+    public StationMap() {
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
-
         closedStations = new ArrayList<Vertex>();
-
         createdChangeOverVerticies = new ArrayList<Vertex>();
 
         //used to identify extra info once a route has been calculated (e.g. shortestPath)
@@ -57,6 +55,8 @@ public class StationMap{
         //routeDuration = new Vertex("routeChangeovers");
 
         //for future: should I do this using return codes, or should I be throwing exceptions?
+        //
+        /*
         switch(processCsv(mapData)) {
           case 0:
             System.out.println("File read in successfully!");
@@ -68,10 +68,15 @@ public class StationMap{
             System.out.println("Unable to process that file.");
             break;
         }
+
+        */
         //printStations();
         //for (Graph g : colouredLines)
             //g.print();
     }
+
+    
+
 
     /**
     * Get each station(vertex) that is present in this map
@@ -167,7 +172,6 @@ public class StationMap{
     public int processCsv(File f){
         int returnCode = 0;
         try (Scanner fileReader = new Scanner(f)){
-
 
             Graph currentLine = new Graph("NULL");
             while(fileReader.hasNextLine()){
