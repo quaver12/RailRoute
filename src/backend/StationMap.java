@@ -312,7 +312,7 @@ public class StationMap{
             // update distance to unvisited neighbours
             for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
                 for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
-                    if (g.adjacent(activeVertex,v) && !visited.get(v)){ // if that vertex is adjacent to the active vertex AND unvisited
+                    if (g.adjacent(activeVertex,v) && !visited.get(v) && !closedStations.contains(v)){ // if that vertex is adjacent to the active vertex AND unvisited AND that station is not closed
                         if (g==activeLine){//if no line change is requied
                         //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
                             Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v);
