@@ -30,7 +30,7 @@ public class Gui{
         middleBar = new JPanel();                                //holds the graph visuals and station closure info
 
         mapPane = new GraphPanel(map);
-        bottomBar = new StationClosurePanel();
+        bottomBar = new StationClosurePanel(this);
 
         middleBar.setLayout(new BorderLayout());
         middleBar.add(mapPane,BorderLayout.CENTER);

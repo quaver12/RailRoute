@@ -39,7 +39,7 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
     private DefaultListModel<String> listModel;
     private String listSelection;
 
-    public RightClickPopup menu; // for handling rightclickign list -> to report station closure
+    public CloseStationPopup menu; // for handling rightclickign list -> to report station closure
 
     //bottom elements
     private Box routePrefs;
@@ -311,7 +311,7 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
             if (SwingUtilities.isRightMouseButton(e)){                         //if it was a right click
                 int listEntryClicked = stationsList.locationToIndex(e.getPoint());
                 //System.out.println(listEntryClicked);
-                menu = new RightClickPopup(this, listEntryClicked);                              //deploy the little pop up menu
+                menu = new CloseStationPopup(this, listEntryClicked);                              //deploy the little pop up menu
                 menu.show(stationsList,e.getX(),e.getY()+10);   
             }
     }

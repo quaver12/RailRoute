@@ -6,7 +6,6 @@ public class RouteApp{
     public StationMap activeMap;
     public Gui mapGui;
 
-
     public RouteApp(File mapFile){
         activeMap = new StationMap(mapFile);
         mapGui = new Gui(activeMap, this);
@@ -53,6 +52,11 @@ public class RouteApp{
     public void closeStation (Vertex v){
         mapGui.mapPane.closeStation(v);
         activeMap.closeStation(v);
+        mapGui.bottomBar.closeStation(v);
+    }
+
+    public void reopenStation(Vertex v){
+        mapGui.bottomBar.reopenStation(v);
     }
 
 }

@@ -5,13 +5,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
 
-public class RightClickPopup extends JPopupMenu implements MouseListener{
+public class CloseStationPopup extends JPopupMenu implements MouseListener{
 
     private SearchPanel parent;
     private JLabel l;
     private int listEntryClicked;
 
-    public RightClickPopup(SearchPanel parent, int listEntryClicked){
+    public CloseStationPopup(SearchPanel parent, int listEntryClicked){
         this.listEntryClicked = listEntryClicked;
         this.parent = parent;
 
