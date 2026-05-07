@@ -14,6 +14,8 @@ public class Gui{
     public SearchPanel leftBar; //all of these extend JPanel
     public RoutePanel rightBar;
     public GraphPanel mapPane;
+    public JPanel middleBar;
+    public StationClosurePanel bottomBar;
 
     public RouteApp parent; // useful when methods in this class want to call methods higher in the heirearchy
 
@@ -23,17 +25,19 @@ public class Gui{
         JPanel fullPane= new JPanel();                          // to hold the three sub-panes
         fullPane.setLayout(new BorderLayout());
 
-        leftBar= new SearchPanel(map.getStationNames(),this);   //holds the search bar & station list
-        mapPane= new GraphPanel(map);                           //holds the visualisation of the graph
-        rightBar= new RoutePanel(this);                         //holds the route when the user searches for one
-        //stationClosureBar= new();
+        leftBar = new SearchPanel(map.getStationNames(),this);   //holds the search bar & station list
+        rightBar = new RoutePanel(this);                         //holds the route when the user searches for one
+        middleBar = new JPanel();                                //holds the graph visuals and station closure info
 
-        //leftBar.setPreferredSize(new Dimension(500, 1100));
-        //mapPane.setPreferredSize(new Dimension(200, 100));
-        //rightBar.setPreferredSize(new Dimension(200, 100));
+        mapPane = new GraphPanel(map);
+        bottomBar = new StationClosurePanel();
+
+        middleBar.setLayout(new BorderLayout());
+        middleBar.add(mapPane,BorderLayout.CENTER);
+        middleBar.add(bottomBar,BorderLayout.PAGE_END);
 
         fullPane.add(leftBar,BorderLayout.LINE_START);          //sort out each pane's location
-        fullPane.add(mapPane,BorderLayout.CENTER);
+        fullPane.add(middleBar,BorderLayout.CENTER);
         fullPane.add(rightBar,BorderLayout.LINE_END);
 
         frame.setContentPane(fullPane);                         //package everything up & make visible
