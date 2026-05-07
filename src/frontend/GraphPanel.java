@@ -195,7 +195,7 @@ public class GraphPanel extends JPanel{
 
     private void drawHighlightedRoute(Graphics2D g2d){
 
-        //ColorMatcher cm = new ColorMatcher();
+        ColorMatcher cm = new ColorMatcher();
 
         if(this.highlightedRoute==null)  //highlightedRoute be null when this class is constructed, 
             return;                      //so this ensures this method will not run the first time round
@@ -209,8 +209,8 @@ public class GraphPanel extends JPanel{
                 v2 = highlightedRoute.get(v2);
             }catch(NullPointerException e){ // this will be thrown whenever the route entry is just a "change lines" label
                 //v2 will be a line change tag
-                g2d.setColor(Color.WHITE); 
-                //g2d.setColor(cm.extractColor(v2.getName()));  // this will work, but only once routes are changed to being able to be traversed
+                //g2d.setColor(Color.WHITE); 
+                g2d.setColor(cm.extractColor(v2.getName()));  // this will work, but only once routes are changed to being able to be traversed
                                                                 // forwards instead of backwards
                 v2 = highlightedRoute.get(v2); // skip v2 to the next entry
                 //and change the line colour
