@@ -49,8 +49,8 @@ public class GraphPanel extends JPanel{
         drawColouredEdges(g2d);
         drawVerticies(g2d);
 
-        drawHighlightedVertices(g2d);
         drawHighlightedRoute(g2d);
+        drawHighlightedVertices(g2d);
         drawClosedStations(g2d);
 
         g2d.dispose();
@@ -194,10 +194,17 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawHighlightedRoute(Graphics2D g2d){
-        int lineThickness = 30;
+        drawHighlightedRoutePart(g2d,true);
+        drawHighlightedRoutePart(g2d,false);
+    }
+
+    private void drawHighlightedRoutePart(Graphics2D g2d,boolean drawBorderOnly){
+
+        int lineThickness = 25;
 
         BasicStroke stroke = new BasicStroke(lineThickness, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
         BasicStroke bStroke = new BasicStroke(lineThickness+10, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+
         Color lineColor = Color.BLACK;
         Color border = Color.WHITE;
 
@@ -208,15 +215,17 @@ public class GraphPanel extends JPanel{
         Vertex v1 = highlightedRoute.start;
         Vertex v2 = highlightedRoute.get(v1);
 
-        while (v2!=highlightedRoute.end){ // traverseing route
+        while (v1!=highlightedRoute.end){ // traverseing route
             try{
-                g2d.setColor(border);                       //draw white line outline
-                g2d.setStroke(bStroke);
-                drawSimpleLinesBetween(g2d, v1, v2);
-
-                g2d.setColor(lineColor);                    //then coloured inside
-                g2d.setStroke(stroke);
-                drawSimpleLinesBetween(g2d, v1, v2);
+                if(drawBorderOnly){
+                    g2d.setColor(border);                       //draw white line outline
+                    g2d.setStroke(bStroke);
+                    drawSimpleLinesBetween(g2d, v1, v2);
+                } else{
+                    g2d.setColor(lineColor);                    //then coloured inside
+                    g2d.setStroke(stroke);
+                    drawSimpleLinesBetween(g2d, v1, v2);
+                }
 
                 v1 = v2;
                 v2 = highlightedRoute.get(v2);
@@ -233,6 +242,8 @@ public class GraphPanel extends JPanel{
 
 
     private void drawClosedStations(Graphics2D g2d){
+        BasicStroke stroke = new BasicStroke(10, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+        g2d.setStroke(stroke);
         g2d.setColor(Color.RED);
         int crossSize = 10;
         int vX=0, vY=0;
