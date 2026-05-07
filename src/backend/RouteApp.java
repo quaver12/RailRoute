@@ -56,6 +56,8 @@ public class RouteApp{
     }
 
     public void reopenStation(Vertex v){
+        mapGui.mapPane.reopenStation(v);
+        activeMap.reopenStation(v);
         mapGui.bottomBar.reopenStation(v);
     }
 

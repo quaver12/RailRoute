@@ -38,8 +38,18 @@ public class StationClosurePanel extends JPanel implements MouseListener{
         JScrollPane scrollPane = new JScrollPane(stationsList);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 
+
+        Box labels = Box.createVerticalBox(); 
+        JLabel label1 = new JLabel("Right click a station in left list to report");
+        JLabel label2 = new JLabel("station closure or here to reopen it. Closures: ");
+        label1.setFont(new Font(fontName, Font.PLAIN, fontSize-3));
+        label2.setFont(new Font(fontName, Font.PLAIN, fontSize-3));
+        labels.add(label1);
+        labels.add(label2);
+
         setLayout(new BorderLayout());
         add(scrollPane,BorderLayout.CENTER);
+        add(labels,BorderLayout.LINE_START);
 
 
     }
@@ -74,7 +84,7 @@ public class StationClosurePanel extends JPanel implements MouseListener{
         if (SwingUtilities.isRightMouseButton(e)){                                              //if it was a right click
             int listEntryClicked = stationsList.locationToIndex(e.getPoint());
             menu = new ReopenStationPopup(this, listEntryClicked);                              //deploy the little pop up menu
-            menu.show(stationsList,e.getX()+50,e.getY()+10);
+            menu.show(stationsList,e.getX()+50,e.getY()-50);
         }
     }
 

@@ -43,7 +43,7 @@ public class CloseStationPopup extends JPopupMenu implements MouseListener{
         Vertex station = this.parent.parent.parent.activeMap.getStationWithName(stationName);  //get the actual station vertex
         this.parent.parent.parent.closeStation(station);                                       //close that station
         //System.out.println("closing "+stationName+":"+station);
-
+        this.setVisible(false);
 
     }
 
