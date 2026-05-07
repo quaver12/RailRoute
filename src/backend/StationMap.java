@@ -388,6 +388,7 @@ public class StationMap{
         route.changeovers = calculateChangeovers(route);
         route.duration = distanceToSource.get(activeVertex) - ((route.changeovers+1)*lineChangePenalty);
 
+        route.setPositiveTraversal(); // after doing dijkstra's the route will only be mapped to be traversable from end to start, so this reverses that
         return route;
     }
 
