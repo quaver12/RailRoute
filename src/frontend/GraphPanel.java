@@ -142,6 +142,8 @@ public class GraphPanel extends JPanel{
 
     private void drawColouredLinesBetween(Graphics2D g2d, Vertex v1, Vertex v2, float lineThickness){
 
+        ColorMatcher cm = new ColorMatcher();
+
         // identify the common graphs of both verticies
         ArrayList<Graph> commonGraphs = new ArrayList<Graph>();
         for(Graph g : v1.getParentGraphs())
@@ -157,25 +159,9 @@ public class GraphPanel extends JPanel{
             int newV1Y = (int) (v1Y+(i*lineThickness));    // then draw each line, but increase the y value by (lineThickness) 
             int newV2Y = (int) (v2Y+(i*lineThickness));    // each time you do
 
-            //change colour depending on which graph is being drawn?
-            setBestMatchingColour(g2d, commonGraphs.get(i).getName());
+            g2d.setColor(cm.extractColor(commonGraphs.get(i).getName()));   //change colour depending on which graph is being drawn
             g2d.drawLine(vertPos.get(v1).x(),newV1Y,vertPos.get(v2).x(),newV2Y);
 
-        }
-    }
-
-
-    private void setBestMatchingColour(Graphics2D g2d, String in){
-        for (int i = 0 ; i<in.length() ; i++){
-            try{
-                Field field = Class.forName("java.awt.Color").getField(in.substring(i));
-                Color color = (Color)field.get(null);
-                g2d.setColor(color);
-                return;
-            } catch (Exception e) {
-                ;
-            } 
-        g2d.setColor(Color.BLACK);
         }
     }
 
@@ -208,6 +194,9 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawHighlightedRoute(Graphics2D g2d){
+
+        ColorMatcher cm = new ColorMatcher();
+
         if(this.highlightedRoute==null)  //highlightedRoute be null when this class is constructed, 
             return;                      //so this ensures this method will not run the first time round
         Vertex v1 = highlightedRoute.end;  // route has to be traversed backwards
@@ -220,6 +209,9 @@ public class GraphPanel extends JPanel{
                 v2 = highlightedRoute.get(v2);
             }catch(NullPointerException e){ // this will be thrown whenever the route entry is just a "change lines" label
                 //v2 will be a line change tag
+ 
+                g2d.setColor(cm.extractColor(v2.getName()));  // so use it to change the color of the highlighted line
+                
                 v2 = highlightedRoute.get(v2); // skip v2 to the next entry
                 //and change the line colour
             }

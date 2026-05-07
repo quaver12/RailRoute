@@ -47,10 +47,11 @@ public class ColorMatcher{
      * @return a Color most suitable to the input string, or black if a colour can't be identified
      */
     public Color extractColor(String s){
+        System.out.println("Extracting colour from '"+s+"'");
         Color c;
-        for (int i = 0 ; i<s.length() ; i++)          // for each possible substring within the string
-            for (int j = 0 ; j<s.length() ; j++)
-                if(null!=(c = colorMap.get(s.toLowerCase())))
+        for (int i = 0 ; i<=s.length() ; i++)          // for each possible substring within the string
+            for (int j = i+1 ; j<=s.length() ; j++)
+                if((c=colorMap.get(s.toLowerCase().substring(i,j)))!=null)  //if possible, return the Color mapping of that string
                     return c;
         return Color.BLACK;
     }
