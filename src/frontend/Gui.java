@@ -26,6 +26,7 @@ public class Gui{
         leftBar= new SearchPanel(map.getStationNames(),this);   //holds the search bar & station list
         mapPane= new GraphPanel(map);                           //holds the visualisation of the graph
         rightBar= new RoutePanel(this);                         //holds the route when the user searches for one
+        //stationClosureBar= new();
 
         //leftBar.setPreferredSize(new Dimension(500, 1100));
         //mapPane.setPreferredSize(new Dimension(200, 100));

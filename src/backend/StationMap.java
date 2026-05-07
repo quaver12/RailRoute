@@ -2,12 +2,21 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
 
+
+class StationClosureException extends Exception {
+    public StationClosureException (String m) {
+        super(m);  
+    }
+}
+
+
 /**
 * The StationMap class represents a map of train/tram stations. This map can contain multiple different tram/railway lines,
 * and stations are able to be added to multiple lines at once. This class also has methods to compute different paths between
 * the stations.
 */
 public class StationMap{
+
 
     //constants for searchpath()
     public static Integer FASTEST = 0; 
@@ -16,6 +25,7 @@ public class StationMap{
     private ArrayList<Vertex> stations;
     private ArrayList<Graph> colouredLines;
     private ArrayList<Vertex> createdChangeOverVerticies;
+    private ArrayList<Vertex> closedStations;
 
     /**
     * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
@@ -26,6 +36,9 @@ public class StationMap{
     public StationMap(File mapData) {
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
+
+        closedStations = new ArrayList<Vertex>();
+
         createdChangeOverVerticies = new ArrayList<Vertex>();
 
         //used to identify extra info once a route has been calculated (e.g. shortestPath)
@@ -257,7 +270,17 @@ public class StationMap{
     * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
     * contains line changes)
     */
-    public Route searchPath(Integer pathType, Vertex fromStation, Vertex toStation){
+    public Route searchPath(Integer pathType, Vertex fromStation, Vertex toStation) throws StationClosureException{
+
+        // check if either input stations are closed
+        if (closedStations.contains(fromStation)){
+            System.out.println("Cannot compute path: "+ fromStation.getName()+" is currently closed");
+            throw new StationClosureException(fromStation.getName()+" is currently closed");
+        }
+        if (closedStations.contains(toStation)){
+            System.out.println("Cannot compute path: "+ toStation.getName()+" is currently closed");
+            throw new StationClosureException(toStation.getName()+" is currently closed");
+        }
 
         Float VERYFARAWAY = 99999999f;
         Float CHANGEOVERTIME= 2f;
@@ -339,6 +362,14 @@ public class StationMap{
         route.duration = distanceToSource.get(activeVertex) - ((route.changeovers+1)*lineChangePenalty);
 
         return route;
+    }
+
+    public void closeStation(Vertex v){
+        this.closedStations.add(v);
+    }
+
+    public void reopenStation(Vertex v){
+        this.closedStations.remove(v);
     }
 
     //pretty sure this is hugely inefficent, but it should

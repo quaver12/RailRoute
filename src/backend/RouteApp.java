@@ -6,10 +6,8 @@ public class RouteApp{
     public StationMap activeMap;
     public Gui mapGui;
 
-    private ArrayList<Vertex> closedStations;
 
     public RouteApp(File mapFile){
-        closedStations = new ArrayList<Vertex>();
         activeMap = new StationMap(mapFile);
         mapGui = new Gui(activeMap, this);
 
@@ -19,20 +17,28 @@ public class RouteApp{
         Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
-        Route route = activeMap.searchPath(StationMap.FASTEST,fromStation, toStation);
+        try{
+            Route route = activeMap.searchPath(StationMap.FASTEST,fromStation, toStation);
+            displayRouteInfo(route);
+        } catch (StationClosureException se){
+            System.out.println("Cannot search: "+se.getMessage());
+        }
 
         //activeMap.printRoute(route);
-        displayRouteInfo(route);
     }
 
     public void leastChangesSearch(){
         Vertex fromStation = activeMap.getStationWithName(mapGui.getFromSearchField());
         Vertex toStation = activeMap.getStationWithName(mapGui.getToSearchField());
 
-        Route route = activeMap.searchPath(StationMap.LEASTCHANGES,fromStation, toStation);
+        try{
+            Route route = activeMap.searchPath(StationMap.LEASTCHANGES,fromStation, toStation);
+            displayRouteInfo(route);
+        } catch (StationClosureException se){
+            System.out.println("Cannot search: "+se.getMessage());
+        }
 
         //activeMap.printRoute(route);
-        displayRouteInfo(route);
     }
 
     public void displayRouteInfo (Route r){
@@ -41,8 +47,8 @@ public class RouteApp{
     }
 
     public void closeStation (Vertex v){
-        this.closedStations.add(v);
         mapGui.mapPane.closeStation(v);
+        activeMap.closeStation(v);
     }
 
 }
