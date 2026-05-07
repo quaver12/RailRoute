@@ -3,6 +3,13 @@ import java.io.FileNotFoundException;
 import java.util.*;
 
 
+class NoValidRouteException extends Exception {
+    public NoValidRouteException (String m) {
+        super(m);  
+    }
+}
+
+
 class StationClosureException extends Exception {
     public StationClosureException (String m) {
         super(m);  
@@ -268,9 +275,13 @@ public class StationMap{
     * @param fromStation the station vertex you would like begin the path finder from
     * @param toStation the station vertex you would like end the path finder at
     * @return a HashMap mapping each vertex to the vertex that comes before it in the route (also
+    * @throws StationClosureException when either entered vertex parameters are currently 'closed'
+    * @throws NoValidRouteException when a valid route from fromStation to toStation cannot be found.
     * contains line changes)
     */
-    public Route searchPath(Integer pathType, Vertex fromStation, Vertex toStation) throws StationClosureException{
+    public Route searchPath(Integer pathType, Vertex fromStation, Vertex toStation) throws StationClosureException , NoValidRouteException{
+
+
 
         // check if either input stations are closed
         if (closedStations.contains(fromStation)){
@@ -306,13 +317,16 @@ public class StationMap{
         //it in the route -> use that vertex as input the get the vertex that came before, etc. - until result = null
         //HashMap<Vertex,Vertex> route = new HashMap<Vertex,Vertex>(stations.size());
         Route route = new Route(stations.size());
+        boolean validNeighbourFound;
 
         //execute Dijkstra's algorithm:
         while (activeVertex != toStation){
             // update distance to unvisited neighbours
+            validNeighbourFound = false;
             for (Graph g: activeVertex.getParentGraphs()){ // for each graph the active vertex is a member of
                 for (Vertex v: g.getVerticies()){ // and for each vertex of that graph
                     if (g.adjacent(activeVertex,v) && !visited.get(v) && !closedStations.contains(v)){ // if that vertex is adjacent to the active vertex AND unvisited AND that station is not closed
+                        validNeighbourFound = true;
                         if (g==activeLine){//if no line change is requied
                         //if the current distanceToSource value for that vertex is higher than the new one we've jsut discovered,
                             Float newDistanceToSource = distanceToSource.get(activeVertex)+g.getEdge(activeVertex,v);
@@ -338,6 +352,8 @@ public class StationMap{
                 }
             }
 
+            if (validNeighbourFound == false)
+                throw new NoValidRouteException("Cannot identify a valid unvisited neighbour of "+activeVertex.getName());
 
             //then visit the node with the smallest distance to source among unvisited nodes, ready to begin loop again
             //does not check if adjacent at the moment - consider if it should
@@ -354,6 +370,7 @@ public class StationMap{
             visited.put(activeVertex,true);
         }
 
+        System.out.println("gothere!");
 
         //finally, add extra information and data to the route hashmap
         route.start = fromStation;

@@ -22,6 +22,8 @@ public class RouteApp{
             displayRouteInfo(route);
         } catch (StationClosureException se){
             System.out.println("Cannot search: "+se.getMessage());
+        } catch (NoValidRouteException re){
+            System.out.println("Cannot find valid route: "+re.getMessage());
         }
 
         //activeMap.printRoute(route);
@@ -36,6 +38,8 @@ public class RouteApp{
             displayRouteInfo(route);
         } catch (StationClosureException se){
             System.out.println("Cannot search: "+se.getMessage());
+        } catch (NoValidRouteException re){
+            System.out.println("Cannot find valid route: "+re.getMessage());
         }
 
         //activeMap.printRoute(route);
