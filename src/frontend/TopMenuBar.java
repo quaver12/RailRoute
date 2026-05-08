@@ -1,7 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-
+/**
+ * The top menu contains file drop down menu for importing map data into RailRoute
+ */
 public class TopMenuBar extends JMenuBar{
 
     private JMenuItem mapImport;
@@ -9,6 +11,11 @@ public class TopMenuBar extends JMenuBar{
     private JMenu file;
     public Gui parent;
 
+
+    /**
+     * Initialise and draw the top menu bar
+     * @param parent the object that created this TopMenuBar
+     */
     public TopMenuBar(Gui parent){
         this.parent = parent;
 
@@ -33,7 +40,7 @@ public class TopMenuBar extends JMenuBar{
 
         walkImport = new JMenuItem(new AbstractAction("Import walking data") {
             public void actionPerformed(ActionEvent e) {
-                System.out.println("bam");
+                parent.makePopup("This option is not yet available.");
             }
         });
 

@@ -2,13 +2,16 @@ import java.awt.Color;
 import java.lang.String;
 import java.util.HashMap;
 
-    /**
-     * Helps for converting strings to Colors, and strings containing colors within them, to colors.
-     */
+/**
+ * Helps for converting strings to Colors, and strings containing colors within them, to colors.
+ */
 public class ColorMatcher{
 
     private HashMap<String,Color> colorMap;
 
+    /*
+     *Class constructor
+     */
     public ColorMatcher(){
         //I'm sure there hash got to be a better method of doing this, but I do not 
         //yet know how - this works and is better than a giant switch statement

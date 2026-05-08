@@ -1,10 +1,10 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.*;
 
+/**
+ * The small pop up that appears when you right click a station in the bottom bar
+ */
 public class ReopenStationPopup extends JPopupMenu implements MouseListener{
 
     private StationClosurePanel parent;
