@@ -5,7 +5,7 @@ Journey planner for train and tram station networks.
 
 ![RailRoute](https://github.com/quaver12/RailRoute/blob/main/image.png)
 
-
+## Installation
 ```
 git clone https://github.com/quaver12/RailRoute.git
 cd RailRoute
@@ -18,9 +18,8 @@ run with:
 or
 ```java RailRoute map_data.csv```
 
+Use the file tab at the top to import map data.
 
-##Station Closures
+## Station Closures
 Right clicking a station in the left station list allows for reporting station closures.
 Right click that statiion in the bottom bar can then reopen that station.
-
-
