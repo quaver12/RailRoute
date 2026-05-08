@@ -1,13 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
-//import java.util.*;
 
 /**
  * The swing GUI front end of RailRoute - contains a left search panel for searching stations,
  * a right panel for seeing routes once calculated, and a centre pane for a graph visualiser.
- *
- * @param map the map to be visualised & interacted with
- * @parent the RouteApp that created this object
 */
 public class Gui{
 
@@ -20,7 +16,6 @@ public class Gui{
     public TopMenuBar menuBar;
 
     public RouteApp parent; // useful when methods in this class want to call methods higher in the heirearchy
-
 
     /**
      * Initialise the gui and start a window with blank components (no map data).

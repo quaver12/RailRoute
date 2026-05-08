@@ -4,9 +4,13 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
-import java.lang.reflect.*;
-import java.awt.geom.*; // for affine transform
+import java.awt.geom.AffineTransform;
 
+
+
+/**
+ * Draws a graph / network on graphs.
+ */
 public class GraphPanel extends JPanel{
 
     GraphPlotter plotter;  // handles the logic of turning the graphs to points on a plane
@@ -29,7 +33,7 @@ public class GraphPanel extends JPanel{
     public void drawMap(StationMap map){
         this.map = map;
 
-        plotter = new GraphPlotter(map);
+        plotter = new GraphPlotter(map);           //handles the location of each station in a grid
         vertPos = new HashMap<Vertex,Point>();
 
         highlightedVertex1 = null;
@@ -65,7 +69,6 @@ public class GraphPanel extends JPanel{
 
     }
 
-
     private void calculatePositions(){
         Point p = new Point(0,0);
         int x=0 ,y=0;
@@ -83,28 +86,20 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawVerticies(Graphics2D g2d){
-        //System.out.println("drawingVerticies");
         int d=20;
         int vX=0;
         int vY=0;
 
-        //AffineTransform at = new AffineTransform();
-        //at.setToRotation(Math.toRadians(90), 80, 100);
-        //g2.setTransform(at);
-
         g2d.setColor(Color.BLACK);
-        //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
         g2d.setFont(new Font("Arial", Font.BOLD, 24));
 
         for (Vertex v:map.getStations()){
             vX = vertPos.get(v).x();
-            vY = vertPos.get(v).y();         // get x&y positions of station
+            vY = vertPos.get(v).y();                                  // get x&y positions of station
             g2d.fillOval(vX-(d/2),vY-(d/2),d,d);                      // draw each station as a circle
             //
-            drawVerticalString(g2d, v.getName(), vX+(d/2), vY-d);          // add the station name just above
-            //g2d.drawString(v.getName(), vX-d, vY-d);          // add the station name just above
+            drawVerticalString(g2d, v.getName(), vX+(d/2), vY-d);     // add the station name just above
         }
-        //g2d.rotate(Math.toRadians(90), 100, 100); // so the 
     }
 
 
@@ -262,7 +257,6 @@ public class GraphPanel extends JPanel{
             g2d.drawLine(vX-crossSize,vY+crossSize,vX+crossSize,vY-crossSize);
         }
     }
-
 
     public void highlightVertex1(Vertex v){
         highlightedVertex1 = v;

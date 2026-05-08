@@ -1,10 +1,10 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.*;
 
+/**
+ * The small pop up that appears when you right click a station in the left bar
+ */
 public class CloseStationPopup extends JPopupMenu implements MouseListener{
 
     private SearchPanel parent;
@@ -36,7 +36,7 @@ public class CloseStationPopup extends JPopupMenu implements MouseListener{
     public void mouseExited(MouseEvent e){
     }
     @Override
-    public void mouseClicked(MouseEvent e){
+    public void mouseClicked(MouseEvent e){    //clicking on this element will close the station
         //System.out.println(listEntryClicked+"clicked!");
 
         String stationName = parent.getListEntryAt(this.listEntryClicked);                     //get name of station to be closed

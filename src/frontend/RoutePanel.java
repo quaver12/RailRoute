@@ -1,16 +1,12 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
 
-
-    // LeftBar Todos:
-//  - actually make it work when you press search
-//  - have "search destination..." be different colour?
-//  - private/public perms?
-
+/**
+ *
+ */
 class RoutePanel extends JPanel {
 
     public Gui parent;
