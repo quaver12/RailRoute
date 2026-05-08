@@ -3,25 +3,25 @@ import java.io.FileNotFoundException;
 import java.util.*;
 
 
-class WrongFileTypeException extends Exception {
+class WrongFileTypeException extends Exception {  //processCsv()
     public WrongFileTypeException (String m) {
         super(m);  
     }
 }
 
-class ReadFailException extends Exception {
+class ReadFailException extends Exception {  //procesCsv()
     public ReadFailException (String m) {
         super(m);  
     }
 }
 
-class NoValidRouteException extends Exception {
+class NoValidRouteException extends Exception {  //searchPath()
     public NoValidRouteException (String m) {
         super(m);  
     }
 }
 
-class StationClosureException extends Exception {
+class StationClosureException extends Exception { //searchPath()
     public StationClosureException (String m) {
         super(m);  
     }
@@ -248,6 +248,7 @@ public class StationMap{
                 //Separate out each field of csv file line
                 //Stores each field as string in csvLinePart array.
                 int fromIndex = 0;
+
                 int toIndex = line.indexOf(',');
                 for (int i = 0 ; i<3 ; i++){
                     if (fromIndex==toIndex)
@@ -260,6 +261,7 @@ public class StationMap{
                     else
                         toIndex=line.length();
                 }
+
 
                 //If the line is in the form string,null,null, then string will be assumed to be the
                 //name of a colouredLine. Therefore, add new graph to colouredLine with that name

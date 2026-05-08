@@ -78,12 +78,15 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         add(routePrefs);
     }
 
+    /**
+     * Load information about a new StationMap into the SearchPanel
+     * @param map map to load
+     */
     public void loadMap(StationMap map){
         this.stations = map.getStationNames();
         Arrays.sort(this.stations);             // make sure list stations appears alphabetical in scroll pane
         refreshList();
     }
-
 
     private Box searchBarsSetup(){                                  //top segment
 
@@ -166,6 +169,9 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         return fullBox;
     }
 
+    /**
+     *
+     */
     public void refreshList(){
         searchField1.setText("");
         searchField1.setText("");
@@ -174,6 +180,10 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         searchField2.setText("Search destination...");
     }
 
+
+    /**
+     * Update the list to only contain elements that the active search field could be searching for.
+     */
     public void listSyncToSearchField(){
         listModel.clear();                                                              //clear the JList model each time the user types a key
             for (String s: stations)
@@ -198,6 +208,10 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         activeSearchField.setText(stationsList.getSelectedValue());
     }
 
+    /**
+     * Get the entry of the displayed JList closest to an index
+     * @param index the location of the JList entry to get
+     */
     public String getListEntryAt(int index){
         return listModel.getElementAt(index);
     }
