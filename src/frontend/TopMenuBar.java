@@ -25,7 +25,7 @@ public class TopMenuBar extends JMenuBar{
 
                 int returnVal = chooser.showOpenDialog(null);
                 if(returnVal == JFileChooser.APPROVE_OPTION) {
-                    parent.parent.openMapData(chooser.getSelectedFile());
+                    parent.parent.importMapData(chooser.getSelectedFile());
                 }
 
             }

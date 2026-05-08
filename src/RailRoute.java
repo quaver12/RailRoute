@@ -2,68 +2,49 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-// Questions
-// - this.exampleMethod() or exampleMethod() ?
-// - should you wirte javadoc comments for private methods?
-// - is my method (primary of storing a bunch of arrays/hashmaps of verticies & graphs) inefficient?
-// - graph VertexCount - calculated or attribute
-
-// TODOS
-// - unify naming for
-//  - coloured lines
-//  - vertex -> station
-// - adding better returning/tracking of errors
-// - try throw exceptions?
-// - change file read in from using error codes to using exceptions
-// - reduce imports to only required packages
-// - set program "look and feel"
-// - complete all javadoc comments
-
-
-// BUGS
+// KNOWN BUGS
 // - processcsv will fail if there are blank lines in csv
-// - west didsbury to cemetary road -> displays "change to light blue line" twice --> should be fixed but test more
-    // - audenshaw to wharfside has same issue
-// - ashton moss to newbold has large decimal bug
-// - selecting break it stop does in fact break it (no weight value iirc)
-// - on initial execution, available stations is blank
+// - some routes will display the same *change line* notice twice in a row
+//     - west didsbury to cemetary road
+//     - audenshaw to wharfside has same issue
+// - using the route with least changes preference can result in the time having a large decimal
+//     - ashton moss to newbold
+// - whenever you load a map, the available stations is (usually) blank
 
 /**
-* RailRoute!
+* RailRoute! Plan your trips around rail networks easiy.
 *
-* 
+* Just launch with 'java RailRoute' from the command line, or pass a .csv data file as parameter: 'java RailRoute map_data.csv'
 *
 */
 public class RailRoute {
 
     /**
-    * 
+    * Begin the RouteApp. Inputting a .csv filepath as parameter when launcing railroute
+    * will open the app with that file loaded, or running without a parameter will just 
+    * enter the default blank routeapp.
     *
-    * @param args you are able to input a .csv file of map data as 
+    * @param args (optional) filepath to .csv containing map data
     */
     public static void main (String[] args) {
-        //add back in entering file path from command line if you have enough time
         RouteApp r;
 
         String fileName;
         File dataFile;
         Scanner userInput = new Scanner(System.in);
 
-        //get the csv file path -> either from input args or prompt user
         if(args.length==0)
-            r = new RouteApp();
+            r = new RouteApp();  // run routeapp normally
         else{
-
-            fileName = args[0];
+            // if user has ran RailRoute with a filepath parameter
+            fileName = args[0]; //verify that file's existence
             dataFile = new File(fileName);
-            //verify that file's existence
             try (Scanner fileVerify = new Scanner(dataFile)){
                 fileVerify.hasNextLine(); // check if FileNotFoundException is thrown
-                r = new RouteApp(dataFile);
+                r = new RouteApp(dataFile); // launch routeapp & open that file from startup
 
             }catch(FileNotFoundException e){
-                //System.out.println("File cannot be found, launching normally");
-                r = new RouteApp();
+                r = new RouteApp();// run routeapp normally
             }
         }
     }

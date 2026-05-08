@@ -7,7 +7,7 @@ RailRoute.class: $(JAVA_FILES)
 	$(JAVAC) $(JAVA_FILES) -d build
 
 javadoc:
-	javadoc -d doc *.java
+	javadoc -d doc $(JAVA_FILES)
 
 clean:
-	rm -f *.class
+	rm -f build/*.class

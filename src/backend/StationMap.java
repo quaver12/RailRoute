@@ -3,12 +3,23 @@ import java.io.FileNotFoundException;
 import java.util.*;
 
 
+class WrongFileTypeException extends Exception {
+    public WrongFileTypeException (String m) {
+        super(m);  
+    }
+}
+
+class ReadFailException extends Exception {
+    public ReadFailException (String m) {
+        super(m);  
+    }
+}
+
 class NoValidRouteException extends Exception {
     public NoValidRouteException (String m) {
         super(m);  
     }
 }
-
 
 class StationClosureException extends Exception {
     public StationClosureException (String m) {
@@ -18,63 +29,38 @@ class StationClosureException extends Exception {
 
 
 /**
-* The StationMap class represents a map of train/tram stations. This map can contain multiple different tram/railway lines,
-* and stations are able to be added to multiple lines at once. This class also has methods to compute different paths between
-* the stations.
+* The StationMap class represents a map of train/tram stations. This map can contain multiple different tram/railway lines
+* and stations are able to be added to multiple lines at once. This class includes methods for using stations and lines
+* including importing them from files and calculating paths between stations.
 */
 public class StationMap{
 
-
-    //constants for searchpath()
+    /**
+     * Constant to pass into StationMap.searchpath() to calculate the fastest route between stations
+     */
     public static Integer FASTEST = 0; 
+
+    /**
+     * Constant to pass into StationMap.searchpath() to calculate the route with least changes between stations.
+     */
     public static Integer LEASTCHANGES = 1;
 
     private int attemptsLeft;
 
-    private ArrayList<Vertex> stations;
-    private ArrayList<Graph> colouredLines;
-    private ArrayList<Vertex> createdChangeOverVerticies;
-    private ArrayList<Vertex> closedStations;
+    private ArrayList<Vertex> stations; // each station present
+    private ArrayList<Graph> colouredLines; // each line is an individual graph, which are then (in practice) subgraphs to StationMap
+    private ArrayList<Vertex> createdChangeOverVerticies; // used in the route calculating process to hold 'dummy' vertices with line change information
+    private ArrayList<Vertex> closedStations; // a list of stations that cannot be visited when planning a route
 
     /**
-    * Class Constructor - takes the filepath to a .csv file and creates a map of stations and
-    * train/tram lines connecting them.
-    *
-    * @param filePath the file path to the .csv to be imported into the StationMap
+     * Initialise a new StationMap object.
     */
     public StationMap() {
         stations = new ArrayList<Vertex>();
         colouredLines = new ArrayList<Graph>();
         closedStations = new ArrayList<Vertex>();
         createdChangeOverVerticies = new ArrayList<Vertex>();
-
-        //used to identify extra info once a route has been calculated (e.g. shortestPath)
-        //routeStart = new Vertex("routeStart");
-        //routeEnd = new Vertex("routeEnd");
-        //routeDuration = new Vertex("routeDuration");
-        //routeDuration = new Vertex("routeChangeovers");
-
-        //for future: should I do this using return codes, or should I be throwing exceptions?
-        //
-        /*
-        switch(processCsv(mapData)) {
-          case 0:
-            System.out.println("File read in successfully!");
-            break;
-          case 1:
-            System.out.println("File read in, but some data may have been lost.");
-            break;
-          case -1:
-            System.out.println("Unable to process that file.");
-            break;
-        }
-
-        */
-        //printStations();
-        //for (Graph g : colouredLines)
-            //g.print();
     }
-
 
     /**
     * Get each station(vertex) that is present in this map
@@ -113,7 +99,9 @@ public class StationMap{
             System.out.println(g.getName());
     }
 
-
+    /**
+    * Gets each line that has been added to the map. Lines are graphs that hold verticies(stations)
+    */
     public ArrayList<Graph> getColouredLines(){
         return colouredLines;
     }
@@ -132,6 +120,16 @@ public class StationMap{
         return null;
     }
 
+
+    /**
+     *  Checks whether two stations are adjacent in the Map - this method checks
+     *  if they are adjacent across multiple lines, unlike Graph.adacent().
+     *
+     *  @param v1 station being checked
+     *  @param v2 station being checked
+     *  @return true if stations are adjacent, false if not (or if either station cannot be identified)
+     *
+     */
     public boolean adjacent(Vertex v1, Vertex v2){
         for (Graph g: getColouredLines())
             if (g.adjacent(v1,v2))
@@ -139,25 +137,90 @@ public class StationMap{
         return false;
     }
 
+
+    /**
+     * Checks whether a station is a 'leaf'/'the end of a line' (has only 1 neighbour in total).
+     * @param vertex station to be checked
+     * @return true if station is a leaf, false if it is not/cannot be identified
+     */
     public boolean isLeaf(Vertex vertex){
-        Vertex allowedNeighbour = new Vertex("placeholder");
-        int neighbourCount = 0;
-        for (Graph g: colouredLines)
+        //this could probably be re-written using StationMap.adjacent() instead of Graph.adjacent()
+        //now that it exists
+        Vertex allowedNeighbour = new Vertex("placeholder");  
+        int neighbourCount = 0;                            // want to end up with only 1 neighbour
+        for (Graph g: colouredLines)                       // checks every possible station
             for (Vertex v: g.getVerticies())
-                if (g.adjacent(vertex,v)){
+                if (g.adjacent(vertex,v)){                 // are the adjacent?
                     if (neighbourCount == 0){
-                        allowedNeighbour = vertex;
-                        neighbourCount++;
-                    } else if (vertex == allowedNeighbour)
+                        allowedNeighbour = vertex;         // if they are, save that vertex
+                        neighbourCount++;                  // and increment neighbourCount
+                    } else if (vertex == allowedNeighbour) // accounts for seeing same vertex multiple times
                         ;
                     else 
-                        return false;
+                        return false;                      // drop out straight away if neighbourCount will exceed 1
                 }
         if (neighbourCount != 1) 
             return false;
-        return true;
+        return true;                                       // after all that if we're still here, vertex must be a leaf
     }
 
+    /**
+     * Add a station to the list of closed stations: these stations 
+     * will be be permitted not be visited when calculating a route.
+     *
+     * @param v the station to be closed
+     */
+    public void closeStation(Vertex v){
+        this.closedStations.add(v);
+    }
+
+    /**
+     * Remove an existing closed stations from the closed stations list.
+     *
+     * @param v the station to be reopened
+     */
+    public void reopenStation(Vertex v){
+        this.closedStations.remove(v);
+    }
+
+
+    /**
+    * After calculating a route (eg shortestPath), this prints the route to the console inclduing all stations
+    * and line changes.
+    *
+    * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
+    */
+    public void printRoute(Route route){
+        printRoutePart(route, route.end);
+        System.out.println("Journey from "+route.start.getName()+" to "+route.end.getName());
+        System.out.println("Duration: "+route.duration+" minutes with "+route.changeovers+" changeover(s)");
+    }
+    //only called from printRoute -> just done recursively to flip the way it prints the stations if need be
+    private void printRoutePart(Route r, Vertex fromStation){
+        if (r.get(fromStation) != null)
+            printRoutePart(r, r.get(fromStation));
+        System.out.println(" - "+ fromStation.getName());
+    }
+
+    //this gets called by searchPath to embed extra data into a route
+    //pretty sure this is hugely inefficent, but it should
+    //only ever have to be ran once for each route being made
+    //
+    //returns the amount of line changes in a route
+    //and -1 on failure
+    private Integer calculateChangeovers(Route route){
+        Integer changeovers = 0;
+        Vertex activeVertex = route.end;
+        while (route.get(activeVertex)!=null){
+            for (Vertex v: this.createdChangeOverVerticies)
+                if (0==v.getName().compareTo(activeVertex.getName())){
+                    changeovers++;
+                break;
+                }
+            activeVertex = route.get(activeVertex);
+        }
+        return changeovers-1;
+    }
 
     /**
     * Takes a .csv file input and processes it, identifying each station, edge, and coloured Line
@@ -165,9 +228,15 @@ public class StationMap{
     * - colouredLine fomat in csv: "colour,,").
     *
     * @param f the .csv file containing map data
-    * @return 0 on success reading entire file, 1 if one or more lines of the csv have failed to be read in correctly, or -1 on fail
+    * @return 0 on success reading entire file, 1 if one or more lines of the csv have failed to be read in correctly
+    * @throws ReadFailException if unpassable error occurs during file read. use ReadFailException.getMessage() for more info about fail
+    * @throws WrongFileTypeException if the file passed in is not of type .csv
     */
-    public int processCsv(File f){
+    public int processCsv(File f) throws ReadFailException, WrongFileTypeException {
+
+        if (!f.getName().contains(".csv"))
+            throw new WrongFileTypeException(f.getName()+" not of filetype: .csv");
+
         int returnCode = 0;
         try (Scanner fileReader = new Scanner(f)){
 
@@ -243,32 +312,12 @@ public class StationMap{
                 }
             }
             return returnCode;
+        } catch (FileNotFoundException ex){
+            throw new ReadFailException("File not found");
+        } catch (IndexOutOfBoundsException ie){
+            throw new ReadFailException("Error during line parsing: current map may be partially or incorrectly initialised.");
         }
-        catch (FileNotFoundException ex){
-            System.out.println("File not found");
-            return -1;
-        }
     }
-
-    /**
-    * After calculating a route (eg shortestPath), this prints the route, inclduing all stations
-    * and line changes.
-    *
-    * @param route the sequence of verticies, calculated by a pathfinding algorithm (eg shortestPath())
-    */
-    public void printRoute(Route route){
-        printRoutePart(route, route.end);
-        System.out.println("Journey from "+route.start.getName()+" to "+route.end.getName());
-        System.out.println("Duration: "+route.duration+" minutes with "+route.changeovers+" changeover(s)");
-    }
-
-    //only called from printRoute -> just done recursively to flip the way it prints the stations
-    private void printRoutePart(Route r, Vertex fromStation){
-        if (r.get(fromStation) != null)
-            printRoutePart(r, r.get(fromStation));
-        System.out.println(" - "+ fromStation.getName());
-    }
-
 
     /**
     * Implements Dijkstra's algorithm to locate the shortest path between two stations; returns
@@ -391,30 +440,4 @@ public class StationMap{
         route.setPositiveTraversal(); // after doing dijkstra's the route will only be mapped to be traversable from end to start, so this reverses that
         return route;
     }
-
-    public void closeStation(Vertex v){
-        this.closedStations.add(v);
-    }
-
-    public void reopenStation(Vertex v){
-        this.closedStations.remove(v);
-    }
-
-    //pretty sure this is hugely inefficent, but it should
-    //only ever have to be ran once for each route being made
-    private Integer calculateChangeovers(Route route){
-        Integer changeovers = 0;
-        Vertex activeVertex = route.end;
-        while (route.get(activeVertex)!=null){
-            for (Vertex v: this.createdChangeOverVerticies)
-                if (0==v.getName().compareTo(activeVertex.getName())){
-                    changeovers++;
-                break;
-                }
-            activeVertex = route.get(activeVertex);
-        }
-        return changeovers-1;
-    }
 }
-
-

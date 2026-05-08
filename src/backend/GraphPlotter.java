@@ -4,13 +4,20 @@ import java.util.*;
 
 record Point(int x, int y) {}
 
+/**
+ * Graph plotting class for mapping raw information about graphs and vertices onto 2d space.
+ */
 public class GraphPlotter {
 
-    ArrayList<Graph> dedicatedRow;
-    ArrayList<ArrayList<Vertex>> grid;
-    Vertex paddingtonStation;
-    StationMap map;
+    private ArrayList<Graph> dedicatedRow;
+    private ArrayList<ArrayList<Vertex>> grid;
+    private Vertex paddingtonStation;
+    private StationMap map;
 
+    /**
+     * Creates
+     *
+     */
     public GraphPlotter(StationMap mapIn){
 
         paddingtonStation = new Vertex("x"); // "dummy" station, just to serve as padding for grid
