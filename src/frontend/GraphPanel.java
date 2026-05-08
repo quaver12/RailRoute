@@ -18,20 +18,26 @@ public class GraphPanel extends JPanel{
     Vertex highlightedVertex2;
     Route highlightedRoute;
 
+    ArrayList<Vertex> closedStations;
+
     HashMap<Vertex,Point> vertPos; // hashmap of each vertex to an actual x y coodinate
 
-    public GraphPanel(StationMap mapIn){
-
-        plotter = new GraphPlotter(mapIn);
-        map = mapIn;
-        vertPos = new HashMap<Vertex,Point>();
-
+    public GraphPanel(){
         size = this.getSize();
+    }
+
+    public void drawMap(StationMap map){
+        this.map = map;
+
+        plotter = new GraphPlotter(map);
+        vertPos = new HashMap<Vertex,Point>();
 
         highlightedVertex1 = null;
         highlightedVertex2 = null;
         highlightedRoute = null;
+        closedStations = new ArrayList<Vertex>();
 
+        repaint();
     }
 
     @Override
@@ -39,14 +45,21 @@ public class GraphPanel extends JPanel{
         super.paintComponent(g);
 
         Graphics2D g2d = (Graphics2D) g;
+        try{
+            calculatePositions();
+            //drawSimpleEdges(g2d);
+            drawColouredEdges(g2d);
+            drawVerticies(g2d);
 
-        calculatePositions();
-        //drawSimpleEdges(g2d);
-        drawColouredEdges(g2d);
-        drawVerticies(g2d);
-
-        drawHighlightedVertices(g2d);
-        drawHighlightedRoute(g2d);
+            drawHighlightedRoute(g2d);
+            drawHighlightedVertices(g2d);
+            drawClosedStations(g2d);
+        } catch(NullPointerException ne){
+            //System.out.println("unable to draw graph");
+            g2d.setFont(new Font("Arial", Font.BOLD, 100));
+            g2d.setColor(new Color(224,224,224));
+            g2d.drawString("Unable to load map", getWidth()/2-490, getHeight()/2);
+        }
 
         g2d.dispose();
 
@@ -70,7 +83,7 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawVerticies(Graphics2D g2d){
-        System.out.println("drawingVerticies");
+        //System.out.println("drawingVerticies");
         int d=20;
         int vX=0;
         int vY=0;
@@ -109,7 +122,7 @@ public class GraphPanel extends JPanel{
 
     //simple color draw edges atm
     private void drawSimpleEdges(Graphics2D g2d){
-        BasicStroke stroke = new BasicStroke(5);
+        BasicStroke stroke = new BasicStroke(5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
         g2d.setStroke(stroke);
         g2d.setColor(Color.GRAY);
 
@@ -122,7 +135,7 @@ public class GraphPanel extends JPanel{
 
     private void drawColouredEdges(Graphics2D g2d){
         float lineThickness = 10;
-        BasicStroke stroke = new BasicStroke(lineThickness);
+        BasicStroke stroke = new BasicStroke(lineThickness, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 
         g2d.setStroke(stroke);
         //g2d.setColor(Color.GRAY);
@@ -136,6 +149,8 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawColouredLinesBetween(Graphics2D g2d, Vertex v1, Vertex v2, float lineThickness){
+
+        ColorMatcher cm = new ColorMatcher();
 
         // identify the common graphs of both verticies
         ArrayList<Graph> commonGraphs = new ArrayList<Graph>();
@@ -152,25 +167,9 @@ public class GraphPanel extends JPanel{
             int newV1Y = (int) (v1Y+(i*lineThickness));    // then draw each line, but increase the y value by (lineThickness) 
             int newV2Y = (int) (v2Y+(i*lineThickness));    // each time you do
 
-            //change colour depending on which graph is being drawn?
-            setBestMatchingColour(g2d, commonGraphs.get(i).getName());
+            g2d.setColor(cm.extractColor(commonGraphs.get(i).getName()));   //change colour depending on which graph is being drawn
             g2d.drawLine(vertPos.get(v1).x(),newV1Y,vertPos.get(v2).x(),newV2Y);
 
-        }
-    }
-
-
-    private void setBestMatchingColour(Graphics2D g2d, String in){
-        for (int i = 0 ; i<in.length() ; i++){
-            try{
-                Field field = Class.forName("java.awt.Color").getField(in.substring(i));
-                Color color = (Color)field.get(null);
-                g2d.setColor(color);
-                return;
-            } catch (Exception e) {
-                ;
-            } 
-        g2d.setColor(Color.BLACK);
         }
     }
 
@@ -182,7 +181,7 @@ public class GraphPanel extends JPanel{
         int d=30;
         int vX = 0 ;
         int vY = 0 ;
-        System.out.println("highlightVertex called!");
+        //System.out.println("highlightVertex called!");
         Vertex v;
 
         g2d.setColor(Color.WHITE);
@@ -202,6 +201,69 @@ public class GraphPanel extends JPanel{
 
     }
 
+    private void drawHighlightedRoute(Graphics2D g2d){
+        drawHighlightedRoutePart(g2d,true);
+        drawHighlightedRoutePart(g2d,false);
+    }
+
+    private void drawHighlightedRoutePart(Graphics2D g2d,boolean drawBorderOnly){
+
+        int lineThickness = 25;
+
+        BasicStroke stroke = new BasicStroke(lineThickness, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+        BasicStroke bStroke = new BasicStroke(lineThickness+10, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+
+        Color lineColor = Color.BLACK;
+        Color border = Color.WHITE;
+
+        ColorMatcher cm = new ColorMatcher();
+
+        if(this.highlightedRoute==null)  //highlightedRoute be null when this class is constructed, 
+            return;                      //so this ensures this method will not run the first time round
+        Vertex v1 = highlightedRoute.start;
+        Vertex v2 = highlightedRoute.get(v1);
+
+        while (v1!=highlightedRoute.end){ // traverseing route
+            try{
+                if(drawBorderOnly){
+                    g2d.setColor(border);                       //draw white line outline
+                    g2d.setStroke(bStroke);
+                    drawSimpleLinesBetween(g2d, v1, v2);
+                } else{
+                    g2d.setColor(lineColor);                    //then coloured inside
+                    g2d.setStroke(stroke);
+                    drawSimpleLinesBetween(g2d, v1, v2);
+                }
+
+                v1 = v2;
+                v2 = highlightedRoute.get(v2);
+
+            }catch(NullPointerException e){ // this will be thrown whenever the route entry is just a "change lines" label
+                                            // which will have data about what colour the line should be.
+
+                lineColor=cm.extractColor(v2.getName());
+                v2 = highlightedRoute.get(v2); // skip v2 to the next entry and change the line colour
+            }
+        }
+
+    }
+
+
+    private void drawClosedStations(Graphics2D g2d){
+        BasicStroke stroke = new BasicStroke(10, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+        g2d.setStroke(stroke);
+        g2d.setColor(Color.RED);
+        int crossSize = 10;
+        int vX=0, vY=0;
+        for (Vertex v : closedStations){
+            vY = vertPos.get(v).y();
+            vX = vertPos.get(v).x();
+            g2d.drawLine(vX-crossSize,vY-crossSize,vX+crossSize,vY+crossSize);
+            g2d.drawLine(vX-crossSize,vY+crossSize,vX+crossSize,vY-crossSize);
+        }
+    }
+
+
     public void highlightVertex1(Vertex v){
         highlightedVertex1 = v;
         repaint();
@@ -212,29 +274,18 @@ public class GraphPanel extends JPanel{
         repaint();
     }
 
-
-    private void drawHighlightedRoute(Graphics2D g2d){
-        if(this.highlightedRoute==null)  //highlightedRoute be null when this class is constructed, 
-            return;                      //so this ensures this method will not run the first time round
-        Vertex v1 = highlightedRoute.end;  // route has to be traversed backwards
-        Vertex v2 = highlightedRoute.get(v1);
-
-        while (v2!=highlightedRoute.start){
-            try{
-                drawSimpleLinesBetween(g2d, v1, v2);
-                v1 = v2;
-                v2 = highlightedRoute.get(v2);
-            }catch(NullPointerException e){ // this will be thrown whenever the route entry is just a "change lines" label
-                //v2 will be a line change tag
-                v2 = highlightedRoute.get(v2); // skip v2 to the next entry
-                //and change the line colour
-            }
-        }
-    }
-
     public void highlightRoute(Route r){
         this.highlightedRoute = r;
         repaint();
     }
 
+    public void closeStation(Vertex v){
+        this.closedStations.add(v);
+        repaint();
+    }
+
+    public void reopenStation(Vertex v){
+        this.closedStations.remove(v);
+        repaint();
+    }
 }

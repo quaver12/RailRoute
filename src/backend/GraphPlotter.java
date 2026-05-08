@@ -1,19 +1,23 @@
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.*;
 
 record Point(int x, int y) {}
 
+/**
+ * Graph plotting class for mapping raw information about graphs and vertices onto 2d space.
+ */
 public class GraphPlotter {
 
-    ArrayList<Graph> dedicatedRow;
-    ArrayList<ArrayList<Vertex>> grid;
-    Vertex paddingtonStation;
-    StationMap map;
+    private ArrayList<Graph> dedicatedRow;
+    private ArrayList<ArrayList<Vertex>> grid;
+    private Vertex paddingtonStation;
+    private StationMap map;
 
+    /**
+     * Creates
+     *
+     */
     public GraphPlotter(StationMap mapIn){
 
         paddingtonStation = new Vertex("x"); // "dummy" station, just to serve as padding for grid
@@ -63,7 +67,7 @@ public class GraphPlotter {
                 plotGraph(g,grid.get(0));                                                           // just plot it in relation to grid[0]
             }
         }
-        printGrid();
+        //printGrid();
 
         //---------------- STEP 2: match and pad -------------------
 
@@ -97,8 +101,8 @@ public class GraphPlotter {
                 row.add(row.size(),paddingtonStation); 
         }
 
-        System.out.println("gridLength = "+gridLength);
-        printGrid();
+        //System.out.println("gridLength = "+gridLength);
+        //printGrid();
 
 
         //---------------- STEP 3: eliminate bad -------------------
@@ -111,7 +115,7 @@ public class GraphPlotter {
                             if ((v1==row2.get(i))&&(v1!=paddingtonStation))
                                 row2.set(i,paddingtonStation);
 
-        printGrid();
+        //printGrid();
 
 
         //---------------- Secret extra step: elimintate entirely blank rows -------------------
@@ -131,12 +135,11 @@ public class GraphPlotter {
             grid.remove(row);
         }
 
-        printGrid();
+        //printGrid();
 
     }
 
     private void plotGraph(Graph g, ArrayList<Vertex>referenceRow){
-        System.out.println("plotting graph");
         grid.add(new ArrayList<Vertex>());
         ArrayList<Vertex> sortedList = getSortedListRelativeTo(g, referenceRow);
 

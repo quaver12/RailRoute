@@ -72,15 +72,15 @@ class RoutePanel extends JPanel {
 
     public void updateInfo(Route r){
         listModel.clear();
-        updateInfoPart(r, r.end);
+        updateInfoPart(r, r.start);
         header.setText("Journey from "+r.start.getName()+" to "+r.end.getName());
         footer.setText("Duration: "+r.duration+" minutes with "+r.changeovers+" changeover(s)");
     }
 
     private void updateInfoPart(Route r, Vertex fromStation){
+        listModel.addElement(" - "+fromStation.getName());
         if (r.get(fromStation) != null)
             updateInfoPart(r, r.get(fromStation));
-        listModel.addElement(" - "+fromStation.getName());
         //System.out.println(" - "+ fromStation.getName());
     }
 /*

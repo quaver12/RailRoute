@@ -158,7 +158,11 @@ public class Graph{
         }
     }
 
-
+    /**
+     * Checks whether a station is a 'leaf'/'the end of a line' (has only 1 neighbour in total) within this graph
+     * @param vertex station to be checked
+     * @return true if station is a leaf, false if it is not/cannot be identified
+     */
     public boolean isLeaf(Vertex vertex){
         Vertex allowedNeighbour = new Vertex("placeholder");
         int neighbourCount = 0;
@@ -176,8 +180,5 @@ public class Graph{
             return false;
         return true;
     }
-
-
-
 
 }

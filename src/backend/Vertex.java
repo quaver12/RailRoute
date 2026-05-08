@@ -1,4 +1,6 @@
-import java.util.*; //maybe specify exacts
+import java.lang.String;
+import java.util.HashMap;
+import java.util.Set;
 
 /**
 * The Vertex class represents one vertex of a graph using an adjacency matrix
@@ -9,7 +11,6 @@ import java.util.*; //maybe specify exacts
 */
 public class Vertex{
 
-    public int x;
     private String name;
     private HashMap<Graph, Integer> graphIndicies;
 
