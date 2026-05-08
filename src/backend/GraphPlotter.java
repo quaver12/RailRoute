@@ -60,7 +60,7 @@ public class GraphPlotter {
                 plotGraph(g,grid.get(0));                                                           // just plot it in relation to grid[0]
             }
         }
-        printGrid();
+        //printGrid();
 
         //---------------- STEP 2: match and pad -------------------
 
@@ -94,8 +94,8 @@ public class GraphPlotter {
                 row.add(row.size(),paddingtonStation); 
         }
 
-        System.out.println("gridLength = "+gridLength);
-        printGrid();
+        //System.out.println("gridLength = "+gridLength);
+        //printGrid();
 
 
         //---------------- STEP 3: eliminate bad -------------------
@@ -108,7 +108,7 @@ public class GraphPlotter {
                             if ((v1==row2.get(i))&&(v1!=paddingtonStation))
                                 row2.set(i,paddingtonStation);
 
-        printGrid();
+        //printGrid();
 
 
         //---------------- Secret extra step: elimintate entirely blank rows -------------------
@@ -128,12 +128,11 @@ public class GraphPlotter {
             grid.remove(row);
         }
 
-        printGrid();
+        //printGrid();
 
     }
 
     private void plotGraph(Graph g, ArrayList<Vertex>referenceRow){
-        System.out.println("plotting graph");
         grid.add(new ArrayList<Vertex>());
         ArrayList<Vertex> sortedList = getSortedListRelativeTo(g, referenceRow);
 

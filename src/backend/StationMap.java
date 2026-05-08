@@ -382,8 +382,6 @@ public class StationMap{
                 throw new NoValidRouteException("Cannot identify a valid unvisited neighbour of "+activeVertex.getName()+": "+ne.getMessage());
             }
 
-        System.out.println("gothere!");
-
         //finally, add extra information and data to the route hashmap
         route.start = fromStation;
         route.end = toStation;

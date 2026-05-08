@@ -14,7 +14,7 @@ public class TopMenuBar extends JMenuBar{
 
         file = new JMenu("File");
         Font f = new Font("Arial", Font.PLAIN, 30);
-        Font f2 = new Font("Arial", Font.PLAIN, 50);
+        Font f2 = new Font("Arial", Font.PLAIN, 100);
 
         mapImport = new JMenuItem(new AbstractAction("Import map data") {
             public void actionPerformed(ActionEvent e) {
@@ -34,7 +34,6 @@ public class TopMenuBar extends JMenuBar{
         walkImport = new JMenuItem(new AbstractAction("Import walking data") {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("bam");
-                // Button pressed logic goes here
             }
         });
 

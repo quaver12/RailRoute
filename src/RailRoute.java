@@ -62,7 +62,7 @@ public class RailRoute {
                 r = new RouteApp(dataFile);
 
             }catch(FileNotFoundException e){
-                System.out.println("File cannot be found, launching normally");
+                //System.out.println("File cannot be found, launching normally");
                 r = new RouteApp();
             }
         }

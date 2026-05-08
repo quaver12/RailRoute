@@ -60,7 +60,7 @@ public class Gui{
 
     public void makePopup(String messageIn){
         JOptionPane alert = new JOptionPane();
-        alert.showInternalMessageDialog(null, messageIn, "map import", JOptionPane.INFORMATION_MESSAGE);
+        alert.showInternalMessageDialog(null, messageIn, "RailRoute", JOptionPane.INFORMATION_MESSAGE);
     }
 
     /**

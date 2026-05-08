@@ -55,7 +55,7 @@ public class GraphPanel extends JPanel{
             drawHighlightedVertices(g2d);
             drawClosedStations(g2d);
         } catch(NullPointerException ne){
-            System.out.println("unable to draw graph");
+            //System.out.println("unable to draw graph");
             g2d.setFont(new Font("Arial", Font.BOLD, 100));
             g2d.setColor(new Color(224,224,224));
             g2d.drawString("Unable to load map", getWidth()/2-490, getHeight()/2);
@@ -83,7 +83,7 @@ public class GraphPanel extends JPanel{
     }
 
     private void drawVerticies(Graphics2D g2d){
-        System.out.println("drawingVerticies");
+        //System.out.println("drawingVerticies");
         int d=20;
         int vX=0;
         int vY=0;
@@ -181,7 +181,7 @@ public class GraphPanel extends JPanel{
         int d=30;
         int vX = 0 ;
         int vY = 0 ;
-        System.out.println("highlightVertex called!");
+        //System.out.println("highlightVertex called!");
         Vertex v;
 
         g2d.setColor(Color.WHITE);

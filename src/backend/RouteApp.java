@@ -43,9 +43,9 @@ public class RouteApp{
             Route route = activeMap.searchPath(StationMap.FASTEST,fromStation, toStation);
             displayRouteInfo(route);
         } catch (StationClosureException se){
-            System.out.println("Cannot search: "+se.getMessage());
+            mapGui.makePopup("Cannot search: "+se.getMessage());
         } catch (NoValidRouteException re){
-            System.out.println("Cannot find valid route: "+re.getMessage());
+            mapGui.makePopup("Cannot find valid route: "+re.getMessage());
         }
     }
 
