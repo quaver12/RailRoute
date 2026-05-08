@@ -23,7 +23,6 @@ public class StationClosurePanel extends JPanel implements MouseListener{
         String fontName = "Arial";
         int fontSize = 30;
 
-
         listModel = new DefaultListModel<String>();
 
         stationsList = new JList<String>(listModel);
@@ -52,6 +51,10 @@ public class StationClosurePanel extends JPanel implements MouseListener{
         add(labels,BorderLayout.LINE_START);
 
 
+    }
+
+    public void emptyStationClosures(){
+        listModel.clear();
     }
 
     public void closeStation(Vertex v){
