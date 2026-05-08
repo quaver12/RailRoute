@@ -7,17 +7,18 @@ public class RouteApp{
     public Gui mapGui;
 
     public RouteApp(){
-        activeMap = new StationMap();            // construct the StationMap, ready for user to load data into
-        mapGui = new Gui(activeMap, this);       // begin the GUI
+        mapGui = new Gui(this);       // begin the GUI
     }
 
     public RouteApp(File f){
-        activeMap = new StationMap();            // construct the StationMap, ready for user to load data into
-        mapGui = new Gui(activeMap, this);       // begin the GUI
+        mapGui = new Gui(this);       // begin the GUI
         openMapData(f);
     }
 
     public void openMapData(File f){
+
+        activeMap = new StationMap();
+
         switch(activeMap.processCsv(f)) {
           case 0:
             mapGui.makePopup("File read in successfully!");

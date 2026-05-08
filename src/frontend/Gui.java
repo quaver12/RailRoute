@@ -21,7 +21,7 @@ public class Gui{
 
     public RouteApp parent; // useful when methods in this class want to call methods higher in the heirearchy
 
-    public Gui(StationMap map, RouteApp parent){
+    public Gui(RouteApp parent){
         this.parent = parent;
         frame = new JFrame();
         JPanel fullPane= new JPanel();                          // to hold the three sub-panes

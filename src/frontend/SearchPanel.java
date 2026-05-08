@@ -81,7 +81,7 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
     public void loadMap(StationMap map){
         this.stations = map.getStationNames();
         Arrays.sort(this.stations);             // make sure list stations appears alphabetical in scroll pane
-
+        refreshList();
     }
 
 
@@ -164,6 +164,32 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
         searchB.addActionListener(this);
 
         return fullBox;
+    }
+
+    public void refreshList(){
+        searchField1.setText("");
+        searchField1.setText("");
+        listSyncToSearchField();
+        searchField1.setText("Search start...");                    //reminder text
+        searchField2.setText("Search destination...");
+    }
+
+    public void listSyncToSearchField(){
+        listModel.clear();                                                              //clear the JList model each time the user types a key
+            for (String s: stations)
+                if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))    //refill it with every entry that could match the current 
+                    listModel.addElement(s);                                                //searchField contents
+
+            if(0==activeSearchField.getText().compareTo("")){                               //after that, if search bar is empty 
+                if (activeSearchField==searchField1){                                       //then add back in the search reminder text
+                    activeSearchField.setText("Search start...");
+                    sf1Editted = false;                                                     //resetting editted variables
+                } else if (activeSearchField==searchField2){
+                    activeSearchField.setText("Search destination...");
+                    sf2Editted = false;
+                    activeSearchField.setCaretPosition(0);                                  //and the cursor position
+                }
+            }
     }
 
     // called by mouseListener and KeyListener to fill a search field
@@ -277,24 +303,9 @@ public class SearchPanel extends JPanel implements ActionListener, FocusListener
                     }
 
         if (e.getSource() == activeSearchField){                                   // update jlist to reflect contents of activeSearchField
-            listModel.clear();                                                              //clear the JList model each time the user types a key
-            for (String s: stations)
-                if (s.toLowerCase().contains(activeSearchField.getText().toLowerCase()))    //refill it with every entry that could match the current 
-                    listModel.addElement(s);                                                //searchField contents
-
-            if(0==activeSearchField.getText().compareTo("")){                               //after that, if search bar is empty 
-                if (activeSearchField==searchField1){                                       //then add back in the search reminder text
-                    activeSearchField.setText("Search start...");
-                    sf1Editted = false;                                                     //resetting editted variables
-                } else if (activeSearchField==searchField2){
-                    activeSearchField.setText("Search destination...");
-                    sf2Editted = false;
-                    activeSearchField.setCaretPosition(0);                                  //and the cursor position
-                }
-            }
+            listSyncToSearchField();
         }
     }
-
 
     @Override
     public void mousePressed(MouseEvent e){
