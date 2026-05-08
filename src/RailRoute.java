@@ -43,33 +43,29 @@ public class RailRoute {
     */
     public static void main (String[] args) {
         //add back in entering file path from command line if you have enough time
+        RouteApp r;
 
-        /*
         String fileName;
         File dataFile;
         Scanner userInput = new Scanner(System.in);
 
         //get the csv file path -> either from input args or prompt user
-        if(args.length>0)
-            fileName = args[0];
+        if(args.length==0)
+            r = new RouteApp();
         else{
-            System.out.println("Please enter file path to map data csv:");
-            fileName = userInput.nextLine();
-        }
 
-        while (true){
+            fileName = args[0];
             dataFile = new File(fileName);
             //verify that file's existence
             try (Scanner fileVerify = new Scanner(dataFile)){
                 fileVerify.hasNextLine(); // check if FileNotFoundException is thrown
-                break;
+                r = new RouteApp(dataFile);
+
             }catch(FileNotFoundException e){
-                System.out.println("File cannot be found, please enter file path again:");
-                fileName = userInput.nextLine();
+                System.out.println("File cannot be found, launching normally");
+                r = new RouteApp();
             }
         }
-        */
-        RouteApp r = new RouteApp();
     }
 }
 

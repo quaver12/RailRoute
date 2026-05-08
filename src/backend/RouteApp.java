@@ -11,16 +11,22 @@ public class RouteApp{
         mapGui = new Gui(activeMap, this);       // begin the GUI
     }
 
+    public RouteApp(File f){
+        activeMap = new StationMap();            // construct the StationMap, ready for user to load data into
+        mapGui = new Gui(activeMap, this);       // begin the GUI
+        openMapData(f);
+    }
+
     public void openMapData(File f){
         switch(activeMap.processCsv(f)) {
           case 0:
-            System.out.println("File read in successfully!");
+            mapGui.makePopup("File read in successfully!");
             break;
           case 1:
-            System.out.println("File read in, but some data may have been lost.");
+            mapGui.makePopup("File read in, but some data may have been lost.");
             break;
           case -1:
-            System.out.println("Unable to process that file.");
+            mapGui.makePopup("Unable to process that file.");
             return;
         }
 

@@ -11,6 +11,7 @@ import java.util.*;
 */
 public class Gui{
 
+    public JFrame frame;
     public SearchPanel leftBar; //all of these extend JPanel
     public RoutePanel rightBar;
     public GraphPanel mapPane;
@@ -22,7 +23,7 @@ public class Gui{
 
     public Gui(StationMap map, RouteApp parent){
         this.parent = parent;
-        JFrame frame = new JFrame();
+        frame = new JFrame();
         JPanel fullPane= new JPanel();                          // to hold the three sub-panes
         fullPane.setLayout(new BorderLayout());
 
@@ -54,6 +55,12 @@ public class Gui{
         leftBar.loadMap(map);
         mapPane.drawMap(map);
 
+    }
+
+
+    public void makePopup(String messageIn){
+        JOptionPane alert = new JOptionPane();
+        alert.showInternalMessageDialog(null, messageIn, "map import", JOptionPane.INFORMATION_MESSAGE);
     }
 
     /**
