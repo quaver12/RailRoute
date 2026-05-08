@@ -10,13 +10,12 @@ record Point(int x, int y) {}
 public class GraphPlotter {
 
     private ArrayList<Graph> dedicatedRow;
-    private ArrayList<ArrayList<Vertex>> grid;
+    private ArrayList<ArrayList<Vertex>> grid;        //This grid will hold the final x,y mapping of each station
     private Vertex paddingtonStation;
     private StationMap map;
 
     /**
-     * Creates
-     *
+     * Takes a StationMap, and constructs GraphPlotter.grid based on that information.
      */
     public GraphPlotter(StationMap mapIn){
 
@@ -151,14 +150,26 @@ public class GraphPlotter {
 
     }
 
+    /**
+     * Get how many elements the grid contains vertically.
+     * @return the height
+     */
     public int getGridHeight(){
         return (grid.size());
     }
-
+    
+    /**
+     * Get how many elements the plotted grid contains horizontally.
+     * @return the width
+     */
     public int getGridWidth(){
         return grid.get(0).size();
     }
 
+    /**
+     * Find the location of a vertex within the plotted grid
+     * @return the x and y location of that vertex within the grid, or null if not present
+     */
     public Point getPosition(Vertex v){
         for (int i=0;i<grid.size();i++)
             for (int j=0;j<grid.get(i).size();j++)
@@ -180,6 +191,9 @@ public class GraphPlotter {
     }
 
 
+    /**
+     * Print the current grid to the console.
+     */
     public void printGrid(){
         System.out.println("Key:");
         for (int i = 0 ; i<map.getStations().size();i++)
@@ -220,9 +234,9 @@ public class GraphPlotter {
     }
 
     /**
-     * Assuming graph is a straight line, this method gets a sorted list of its vertices. 
-     * It uses another sorted list as reference to estimate which direction the graph will face.
-     * Does not guarantee a graph that is oriented the correct direction, but will always return a 
+     * Assuming graph is a straight line, this method gets a sorted list of its vertices - 
+     * it uses another sorted list as reference to estimate which direction the graph will face - 
+     * does not guarantee a graph that is oriented the correct direction, but will always return a 
      * a sorted list.
      *
      * @param graphToSort a graph that is assumed to be a straight line
