@@ -1,0 +1,21 @@
+From ,To ,Time (mins)
+yellow,,
+Cartmel,Lonsdale,5
+Lonsdale,Pendle,5
+Pendle,Grizedale,5
+Grizedale,Fylde,5
+Fylde,Furness,5
+Furness,Bowland,5
+Bowland,County,2
+blue,,
+Lonsdale,Pendle,1
+green,,
+Pendle,Grizedale,1
+lightblue,,
+Grizedale,Fylde,1
+red,,
+Fylde,Furness,1
+pink,,
+Furness,Bowland,1
+white,,
+Bowland,County,1
